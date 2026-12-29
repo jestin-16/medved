@@ -1,0 +1,47 @@
+{% extends 'learning/base.html' %}
+{% block title %}Virtual Simulations{% endblock %}
+{% block content %}
+<div class="kicker">Experiential clinical &amp; procedural learning</div>
+<h1>Virtual simulations</h1>
+<p class="section-note">Practise step-by-step clinical reasoning and healthcare procedures using fictional scenarios with immediate feedback.</p>
+
+<form method="get" class="library-filter">
+  <select name="discipline" aria-label="Filter by discipline">
+    <option value="">All disciplines</option>
+    <option value="medicine" {% if discipline == 'medicine' %}selected{% endif %}>Medicine</option>
+    <option value="nursing" {% if discipline == 'nursing' %}selected{% endif %}>Nursing</option>
+    <option value="allied_health" {% if discipline == 'allied_health' %}selected{% endif %}>Allied Health Sciences</option>
+    <option value="foundations" {% if discipline == 'foundations' %}selected{% endif %}>Foundations</option>
+  </select>
+  <select name="mode" aria-label="Filter by simulation mode">
+    <option value="">All scenario types</option>
+    <option value="case_study" {% if mode == 'case_study' %}selected{% endif %}>Case-based scenario</option>
+    <option value="procedure" {% if mode == 'procedure' %}selected{% endif %}>Step-by-step procedure</option>
+    <option value="practical_demo" {% if mode == 'practical_demo' %}selected{% endif %}>Virtual practical demonstration</option>
+  </select>
+  <button type="submit">Filter</button>
+  {% if discipline or mode %}<a class="button ghost" href="{% url 'simulations' %}">Clear</a>{% endif %}
+</form>
+
+<div class="home-grid">
+  {% for row in rows %}
+    <article class="home-card">
+      <div class="card-kicker">{{ row.sim.get_discipline_display }} · {{ row.sim.get_mode_display }}</div>
+      <h3>{{ row.sim.title }}</h3>
+      <p>{{ row.sim.overview }}</p>
+      <p class="muted-text">{{ row.sim.steps.count }} step{{ row.sim.steps.count|pluralize }}{% if row.sim.atlas_topic %} · Linked 3D model: {{ row.sim.get_atlas_topic_display }}{% endif %}</p>
+      {% if row.latest %}
+        <p><span class="pill {% if row.latest.completed %}pill-completed{% else %}pill-pending{% endif %}">{% if row.latest.completed %}Last score: {{ row.latest.score }}/{{ row.latest.max_score }}{% else %}In progress{% endif %}</span></p>
+      {% endif %}
+      <div class="card-actions">
+        <a class="button" href="{% url 'simulation_detail' row.sim.pk %}">Open scenario →</a>
+        {% if row.sim.atlas_topic %}
+          <a class="button secondary" href="{% url 'atlas' %}?model={{ row.sim.atlas_topic }}">Inspect 3D</a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <div class="dash-card"><p class="empty-note">No published simulations match your filter yet.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

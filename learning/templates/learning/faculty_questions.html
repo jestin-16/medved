@@ -19,13 +19,18 @@
     <h2>Questions ({{ questions|length }})</h2>
     {% for q in questions %}
       <div class="question-item">
-        <div class="card-kicker">{{ q.objective }}</div>
+        <div class="card-kicker">{{ q.get_question_type_display }} · {{ q.objective }}</div>
         <h3>{{ forloop.counter }}. {{ q.prompt }}</h3>
-        <ul class="option-preview">
-          <li {% if q.correct == 'A' %}class="is-correct"{% endif %}><strong>A:</strong> {{ q.option_a }}</li>
-          <li {% if q.correct == 'B' %}class="is-correct"{% endif %}><strong>B:</strong> {{ q.option_b }}</li>
-          <li {% if q.correct == 'C' %}class="is-correct"{% endif %}><strong>C:</strong> {{ q.option_c }}</li>
-        </ul>
+        {% if q.question_type == 'structured' %}
+          <p><strong>Key concepts:</strong> {{ q.expected_keywords }}</p>
+          <p><strong>Model answer:</strong> {{ q.model_answer }}</p>
+        {% else %}
+          <ul class="option-preview">
+            <li {% if q.correct == 'A' %}class="is-correct"{% endif %}><strong>A:</strong> {{ q.option_a }}</li>
+            <li {% if q.correct == 'B' %}class="is-correct"{% endif %}><strong>B:</strong> {{ q.option_b }}</li>
+            <li {% if q.correct == 'C' %}class="is-correct"{% endif %}><strong>C:</strong> {{ q.option_c }}</li>
+          </ul>
+        {% endif %}
         <p class="muted-text"><strong>Explanation:</strong> {{ q.explanation }}</p>
         <div class="card-actions">
           <a class="button ghost" href="{% url 'faculty_question_edit' q.pk %}">Edit</a>

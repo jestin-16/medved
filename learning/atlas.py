@@ -158,6 +158,23 @@ def _atlas_data():
     )
 
 
+def preview_data(keys):
+    """Send only geometry offsets for the featured studies, without the search index."""
+    data = _atlas_data()
+    studies = {key: data["studies"][key] for key in keys}
+    parts = {i: data["parts"][i] for group in studies.values() for i in group}
+    return {"studies": studies, "parts": parts}
+
+
+@lru_cache(maxsize=1)
+def atlas_counts():
+    parts = _atlas_data()["parts"]
+    return {
+        "meshes": f"{len(parts):,}",
+        "systems": len({part[1] for part in parts.values()}),
+    }
+
+
 @lru_cache(maxsize=1)
 def model_keys():
     data = _atlas_data()

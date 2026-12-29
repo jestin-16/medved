@@ -1,3 +1,5 @@
+import math
+import re
 from collections import Counter
 
 from django import forms
@@ -11,17 +13,20 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
+from .assistant import student_recommendations
 from .atlas import resolve_bookmark
 from .forms import AdminCourseCreateForm, FacultyLessonForm, QuestionForm
 from .models import (
     Attempt,
     Course,
+    CourseResource,
     FacultyApplication,
     Lesson,
     LessonProgress,
     PracticeRun,
     Question,
     RoleAuditEntry,
+    Simulation,
 )
 from .roles import (
     FACULTY_GROUP_NAME,
@@ -197,6 +202,10 @@ def student_dashboard(request):
             "attempts": attempts,
             "objectives_to_review": objectives_to_review[:10],
             "runs": request.user.practice_runs.order_by("-pk")[:10],
+            "sim_attempts": request.user.simulation_attempts.select_related(
+                "simulation"
+            )[:10],
+            "recommendations": student_recommendations(request.user),
             "saved_models": saved_models,
             "latest_application": request.user.faculty_applications.first(),
         },
@@ -291,11 +300,21 @@ def faculty_dashboard(request):
             }
         )
 
+    assigned_sims = list(
+        Simulation.objects.filter(course__in=assigned_courses)
+        .select_related("course")
+        .prefetch_related("steps")
+        .order_by("course__title", "title")
+    )
+    resource_count = CourseResource.objects.filter(course__in=assigned_courses).count()
+
     return render(
         request,
         "learning/dashboard_faculty.html",
         {
             "course_cards": course_cards,
+            "assigned_sims": assigned_sims,
+            "resource_count": resource_count,
             "stats": {
                 "courses": len(assigned_courses),
                 "students": len(total_students),
@@ -764,11 +783,40 @@ def lesson(request, pk):
                 return redirect("lesson", pk=obj.pk)
             progress.save(update_fields=["last_viewed"])
 
+    resources = list(
+        CourseResource.objects.filter(
+            Q(lesson=obj) | (Q(course=obj.course) & Q(atlas_topic=obj.atlas_topic) if obj.atlas_topic else Q(pk__in=[]))
+        )
+        .distinct()
+        .order_by("-created")
+    )
     return render(
         request,
         "learning/lesson.html",
-        {"lesson": obj, "enrolled": enrolled, "progress": progress},
+        {
+            "lesson": obj,
+            "enrolled": enrolled,
+            "progress": progress,
+            "resources": resources,
+        },
     )
+
+
+def _evaluate_structured_answer(question, response_text):
+    raw_kw = [
+        k.strip().lower()
+        for k in (question.expected_keywords or "").split(",")
+        if k.strip()
+    ]
+    norm_text = re.sub(r"\s+", " ", (response_text or "").lower())
+    matched = [kw for kw in raw_kw if kw in norm_text]
+    missing = [kw for kw in raw_kw if kw not in norm_text]
+    if raw_kw:
+        needed = max(1, math.ceil(len(raw_kw) * 0.5))
+        passed = len(matched) >= needed
+    else:
+        passed = len(norm_text.strip()) >= 12
+    return passed, matched, missing
 
 
 @require_http_methods(["GET", "POST"])
@@ -781,24 +829,52 @@ def quiz(request, pk):
     questions = list(lesson.questions.order_by("pk"))
     form = forms.Form(request.POST if request.method == "POST" else None)
     for q in questions:
-        form.fields[str(q.pk)] = forms.ChoiceField(
-            label=q.prompt, choices=q.options.items(), widget=forms.RadioSelect
-        )
+        if q.question_type == Question.TYPE_STRUCTURED:
+            form.fields[str(q.pk)] = forms.CharField(
+                label=q.prompt,
+                widget=forms.Textarea(
+                    attrs={"rows": 3, "placeholder": "Write your structured response…"}
+                ),
+            )
+        else:
+            form.fields[str(q.pk)] = forms.ChoiceField(
+                label=q.prompt, choices=q.options.items(), widget=forms.RadioSelect
+            )
 
     if questions and form.is_valid():
         answers = []
         for q in questions:
-            selected = form.cleaned_data[str(q.pk)]
-            answers.append(
-                {
-                    "objective": q.objective,
-                    "prompt": q.prompt,
-                    "selected": q.options[selected],
-                    "correct": q.options[q.correct],
-                    "passed": selected == q.correct,
-                    "explanation": q.explanation,
-                }
-            )
+            if q.question_type == Question.TYPE_STRUCTURED:
+                response_text = form.cleaned_data[str(q.pk)].strip()
+                passed, matched, missing = _evaluate_structured_answer(
+                    q, response_text
+                )
+                answers.append(
+                    {
+                        "type": "structured",
+                        "objective": q.objective,
+                        "prompt": q.prompt,
+                        "selected": response_text,
+                        "correct": q.model_answer,
+                        "matched_keywords": matched,
+                        "missing_keywords": missing,
+                        "passed": passed,
+                        "explanation": q.explanation,
+                    }
+                )
+            else:
+                selected = form.cleaned_data[str(q.pk)]
+                answers.append(
+                    {
+                        "type": "mcq",
+                        "objective": q.objective,
+                        "prompt": q.prompt,
+                        "selected": q.options[selected],
+                        "correct": q.options[q.correct],
+                        "passed": selected == q.correct,
+                        "explanation": q.explanation,
+                    }
+                )
         score = sum(a["passed"] for a in answers)
         if enrolled:
             with transaction.atomic():

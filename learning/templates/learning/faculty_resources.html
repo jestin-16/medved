@@ -1,0 +1,55 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Course resources{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Faculty content management</div>
+    <h1>Course resources &amp; 3D attachments</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
+</div>
+
+<div class="dash-grid-2">
+  <section class="dash-card form-card">
+    <h2>Add or upload resource</h2>
+    <p class="section-note">Attach study notes, documents, or references to a course, lesson, or 3D atlas structure. Resources marked approved are indexed for the AI Study Assistant.</p>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="field-row">
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <label class="checkbox-inline">{{ field }} {{ field.label }}</label>
+          {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          {% endif %}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit">Save resource</button>
+    </form>
+  </section>
+
+  <section class="dash-card">
+    <h2>Existing resources ({{ resources|length }})</h2>
+    {% for r in resources %}
+      <div class="question-item">
+        <div class="card-kicker">{{ r.course.title }} · {{ r.get_resource_type_display }}{% if r.atlas_topic %} · 3D: {{ r.get_atlas_topic_display }}{% endif %}</div>
+        <h3>{{ r.title }}</h3>
+        {% if r.summary %}<p>{{ r.summary }}</p>{% endif %}
+        <p class="muted-text">AI RAG: {% if r.approved_for_ai %}Approved{% else %}Excluded{% endif %}{% if r.lesson %} · Lesson: {{ r.lesson.title }}{% endif %}</p>
+        <div class="card-actions">
+          {% if r.file %}<a class="button secondary" href="{% url 'resource_download' r.pk %}">Download</a>{% endif %}
+          <form method="post" action="{% url 'faculty_resource_delete' r.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="button danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p class="empty-note">No resources uploaded for your courses yet.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

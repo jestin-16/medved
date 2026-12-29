@@ -7,3 +7,4 @@ tmp/
 .ruff_cache/
 node_modules/
 staticfiles/
+media/

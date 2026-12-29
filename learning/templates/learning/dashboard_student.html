@@ -165,6 +165,56 @@
 </div>
 
 <div class="dash-grid-2">
+  <section class="dash-card" aria-labelledby="recs-heading">
+    <div class="section-row">
+      <h2 id="recs-heading">Recommended next steps</h2>
+      <a href="{% url 'assistant' %}">Open AI Study Assistant →</a>
+    </div>
+    {% if recommendations %}
+      <ul class="review-list">
+        {% for rec in recommendations %}
+          <li>
+            <strong>{{ rec.title }}</strong>
+            <div class="muted-text">{{ rec.reason }}</div>
+            <div class="review-links">
+              <a href="{{ rec.url }}">{{ rec.action }} →</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-note">Complete a quiz, simulation, or 3D practice round to see tailored study recommendations, or ask the <a href="{% url 'assistant' %}">AI Study Assistant</a>.</p>
+    {% endif %}
+  </section>
+
+  <section class="dash-card" aria-labelledby="sims-heading">
+    <div class="section-row">
+      <h2 id="sims-heading">Simulation history</h2>
+      <a href="{% url 'simulations' %}">Browse simulations →</a>
+    </div>
+    {% if sim_attempts %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Scenario</th><th>Status</th><th>Score</th><th>Debrief</th></tr></thead>
+          <tbody>
+            {% for sa in sim_attempts %}
+              <tr>
+                <td>{{ sa.simulation.title }}</td>
+                <td>{% if sa.completed %}<span class="pill pill-completed">Completed</span>{% else %}<span class="pill pill-pending">In progress</span>{% endif %}</td>
+                <td>{{ sa.score }}/{{ sa.max_score }}</td>
+                <td>{% if sa.completed %}<a href="{% url 'simulation_attempt_detail' sa.pk %}">Review →</a>{% else %}<a href="{% url 'simulation_play' sa.simulation_id %}">Resume →</a>{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-note">No virtual simulations attempted yet. <a href="{% url 'simulations' %}">Try a clinical or procedural scenario →</a></p>
+    {% endif %}
+  </section>
+</div>
+
+<div class="dash-grid-2">
   <section class="dash-card" aria-labelledby="practice-heading">
     <div class="section-row">
       <h2 id="practice-heading">3D practice history</h2>

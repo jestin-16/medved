@@ -1,0 +1,185 @@
+{% extends 'learning/base.html' %}
+{% block title %}AI Study Assistant{% endblock %}
+{% block content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Grounded RAG · Approved coursework only</div>
+    <h1>AI Study Assistant</h1>
+    <p class="section-note">Ask anatomy or course questions grounded in approved lessons, uploaded resources, and 3D atlas guides. Coursework support only — never personal medical advice.</p>
+  </div>
+  {% if user.is_authenticated %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="new_session"><button type="submit" class="button secondary">New study chat</button></form>
+  {% endif %}
+</div>
+
+<div class="assistant-grid">
+  <section class="dash-card assistant-chat">
+    <div class="section-row">
+      <h2>Ask a coursework question</h2>
+      {% if sessions %}
+        <form method="get" class="inline-search">
+          <select name="session" onchange="this.form.submit()" aria-label="Switch chat session">
+            {% for s in sessions %}
+              <option value="{{ s.pk }}" {% if session and s.pk == session.pk %}selected{% endif %}>{{ s.title }} ({{ s.messages.count }})</option>
+            {% endfor %}
+          </select>
+        </form>
+      {% endif %}
+    </div>
+
+    <div class="chat-feed" aria-live="polite">
+      {% if chat_messages %}
+        {% for m in chat_messages %}
+          <article class="chat-msg chat-{{ m.role }}">
+            <div class="card-kicker">{% if m.role == 'user' %}You{% else %}MEDVED Assistant ({{ m.engine }}){% endif %}</div>
+            <div class="chat-body">{{ m.content|linebreaks }}</div>
+            {% if m.citations %}
+              <div class="citations">
+                <strong>Cited sources:</strong>
+                <ul>
+                  {% for c in m.citations %}
+                    <li><a href="{{ c.url }}">{{ c.title }}</a> <span class="muted-text">({{ c.kind }} · relevance {{ c.score }})</span></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% elif guest_reply %}
+        <article class="chat-msg chat-user"><div class="card-kicker">You</div><p>{{ guest_reply.prompt }}</p></article>
+        <article class="chat-msg chat-assistant">
+          <div class="card-kicker">MEDVED Assistant ({{ guest_reply.engine }})</div>
+          <div class="chat-body">{{ guest_reply.answer|linebreaks }}</div>
+          {% if guest_reply.citations %}
+            <div class="citations">
+              <strong>Cited sources:</strong>
+              <ul>
+                {% for c in guest_reply.citations %}
+                  <li><a href="{{ c.url }}">{{ c.title }}</a> <span class="muted-text">({{ c.kind }})</span></li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </article>
+      {% else %}
+        <p class="empty-note">Ask a question like “Which chamber pumps blood into the systemic circulation?” or “What does the sagittal plane separate?”</p>
+      {% endif %}
+    </div>
+
+    <form method="post" class="chat-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="ask">
+      {% if session %}<input type="hidden" name="session_id" value="{{ session.pk }}">{% endif %}
+      {% if enrolled_courses %}
+        <div class="field-row">
+          <label for="scope-course">Course filter (optional)</label>
+          <select id="scope-course" name="course_id" class="form-control">
+            <option value="">All accessible courses &amp; 3D atlas</option>
+            {% for c in enrolled_courses %}<option value="{{ c.pk }}">{{ c.title }}</option>{% endfor %}
+          </select>
+        </div>
+      {% endif %}
+      <div class="field-row">
+        <label for="tutor-prompt">Your question</label>
+        <textarea id="tutor-prompt" name="prompt" rows="2" class="form-control" placeholder="Ask about an anatomical structure, plane, or course concept…" required></textarea>
+      </div>
+      <button type="submit">Ask assistant</button>
+    </form>
+  </section>
+
+  <aside class="assistant-tools">
+    <section class="dash-card">
+      <h2>Summarize or generate quiz</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="field-row">
+          <label for="source-ref">Select approved lesson or resource</label>
+          <select id="source-ref" name="source_ref" class="form-control" required>
+            {% for l in accessible_lessons %}
+              <option value="lesson:{{ l.pk }}">Lesson: {{ l.title }} ({{ l.course.title }})</option>
+            {% endfor %}
+            {% for r in accessible_resources %}
+              <option value="resource:{{ r.pk }}">Resource: {{ r.title }} ({{ r.course.title }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="card-actions">
+          <button type="submit" name="action" value="summarize" class="button secondary">Summarize key points</button>
+          <button type="submit" name="action" value="generate_questions">Generate practice quiz</button>
+        </div>
+      </form>
+
+      {% if summary_result %}
+        <div class="status-banner status-approved" style="margin-top:16px;">
+          <h3>Summary: {{ summary_result.title }}</h3>
+          <ul>
+            {% for b in summary_result.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+          {% if summary_result.tip %}<p><strong>Study tip:</strong> {{ summary_result.tip }}</p>{% endif %}
+        </div>
+      {% endif %}
+
+      {% if generated_questions %}
+        <div class="generated-box">
+          <h3>Generated practice items ({{ selected_source_label }})</h3>
+          {% for gq in generated_questions %}
+            <div class="question-item">
+              <div class="card-kicker">{{ gq.question_type|upper }} · {{ gq.objective }}</div>
+              <p><strong>{{ forloop.counter }}. {{ gq.prompt }}</strong></p>
+              {% if gq.question_type == 'mcq' %}
+                <ul class="option-preview">
+                  <li>A: {{ gq.option_a }}</li>
+                  <li>B: {{ gq.option_b }}</li>
+                  <li>C: {{ gq.option_c }}</li>
+                </ul>
+              {% endif %}
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <p><strong>Answer:</strong> {% if gq.question_type == 'mcq' %}{{ gq.correct }}{% else %}{{ gq.model_answer }}{% endif %}</p>
+                <p>{{ gq.explanation }}</p>
+              </details>
+              {% if is_faculty and teachable_lessons %}
+                <form method="post" action="{% url 'assistant_save_question' %}" style="margin-top:10px;">
+                  {% csrf_token %}
+                  <input type="hidden" name="question_type" value="{{ gq.question_type }}">
+                  <input type="hidden" name="objective" value="{{ gq.objective }}">
+                  <input type="hidden" name="prompt" value="{{ gq.prompt }}">
+                  <input type="hidden" name="option_a" value="{{ gq.option_a }}">
+                  <input type="hidden" name="option_b" value="{{ gq.option_b }}">
+                  <input type="hidden" name="option_c" value="{{ gq.option_c }}">
+                  <input type="hidden" name="correct" value="{{ gq.correct }}">
+                  <input type="hidden" name="expected_keywords" value="{{ gq.expected_keywords }}">
+                  <input type="hidden" name="model_answer" value="{{ gq.model_answer }}">
+                  <input type="hidden" name="explanation" value="{{ gq.explanation }}">
+                  <label class="sr" for="save-to-{{ forloop.counter }}">Target lesson</label>
+                  <select id="save-to-{{ forloop.counter }}" name="lesson_id" class="form-control" style="margin-bottom:8px;">
+                    {% for tl in teachable_lessons %}<option value="{{ tl.pk }}">{{ tl.title }}</option>{% endfor %}
+                  </select>
+                  <button type="submit" class="button secondary">Save draft question to lesson</button>
+                </form>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="dash-card">
+      <h2>Personalized study recommendations</h2>
+      {% if recommendations %}
+        <ul class="review-list">
+          {% for rec in recommendations %}
+            <li>
+              <strong>{{ rec.title }}</strong>
+              <div class="muted-text">{{ rec.reason }}</div>
+              <a href="{{ rec.url }}">{{ rec.action }} →</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-note">Complete quizzes, 3D practice, or simulations while signed in to unlock tailored study recommendations.</p>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

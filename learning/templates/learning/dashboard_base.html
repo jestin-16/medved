@@ -16,8 +16,14 @@
         </a>
       {% endif %}
       {% if is_faculty %}
-        <a href="{% url 'faculty_dashboard' %}" class="{% if 'faculty_' in request.resolver_match.url_name %}active{% endif %}">
+        <a href="{% url 'faculty_dashboard' %}" class="{% if request.resolver_match.url_name == 'faculty_dashboard' or 'faculty_lesson' in request.resolver_match.url_name or 'faculty_question' in request.resolver_match.url_name %}active{% endif %}">
           <i style="--i:url(/static/learning/icons/book-open.svg)"></i>Faculty workspace
+        </a>
+        <a href="{% url 'faculty_resources' %}" class="{% if request.resolver_match.url_name == 'faculty_resources' %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/layers.svg)"></i>Course resources
+        </a>
+        <a href="{% url 'faculty_analytics' %}" class="{% if request.resolver_match.url_name == 'faculty_analytics' %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Learning analytics
         </a>
       {% endif %}
       <a href="{% url 'student_dashboard' %}" class="{% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}">
@@ -35,11 +41,20 @@
       <a href="{% url 'atlas' %}">
         <i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas
       </a>
+      <a href="{% url 'simulations' %}">
+        <i style="--i:url(/static/learning/icons/heart-pulse.svg)"></i>Simulations
+      </a>
+      <a href="{% url 'assistant' %}">
+        <i style="--i:url(/static/learning/icons/lightbulb.svg)"></i>AI Study Assistant
+      </a>
       <a href="{% url 'library' %}">
         <i style="--i:url(/static/learning/icons/library.svg)"></i>Study library
       </a>
       <a href="{% url 'practice' %}">
         <i style="--i:url(/static/learning/icons/target.svg)"></i>3D Practice
+      </a>
+      <a href="{% url 'offline' %}">
+        <i style="--i:url(/static/learning/icons/expand.svg)"></i>Offline saved
       </a>
     </nav>
   </aside>

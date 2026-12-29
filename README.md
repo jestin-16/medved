@@ -12,6 +12,7 @@ uv pip install -r requirements.txt
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py seed_demo
 .venv/bin/python manage.py seed_atlas
+.venv/bin/python manage.py seed_curriculum
 .venv/bin/python manage.py runserver
 ```
 
@@ -42,12 +43,16 @@ MEDVED uses Django authentication with server-side role routing at `/dashboard/`
 
 - `/` — Public homepage (`home`)
 - `/atlas/` — Interactive 3D Anatomy Atlas (`atlas`)
-- `/library/` — Study library and open courses
+- `/simulations/` — Virtual medical & healthcare simulations (`simulations`)
+- `/assistant/` — Grounded RAG AI study assistant, summarizer & quiz generator (`assistant`)
+- `/library/` — Multi-discipline study library and open courses
 - `/practice/` — 5-model 3D identification practice
+- `/offline/`, `/manifest.webmanifest`, `/sw.js`, `/api/offline-sync/` — PWA offline caching and progress sync
 - `/signup/`, `/signup/student/`, `/signup/faculty/` — Registration entry points
 - `/login/`, `/logout/`, `/password-reset/` — Authentication and recovery
 - `/account/`, `/account/faculty-apply/`, `/account/password/` — Profile, faculty status, password change
 - `/dashboard/` — Role-based redirect to `/dashboard/student/`, `/dashboard/faculty/`, or `/dashboard/admin/`
+- `/dashboard/faculty/resources/`, `/dashboard/faculty/analytics/` — Faculty resource management & learning analytics
 - `/courses/`, `/lessons/<id>/`, `/lessons/<id>/quiz/`, `/results/<id>/`, `/reports/<id>/` — Courses, lessons, quizzes, saved results and instructor reports
 
 ## Environment variables

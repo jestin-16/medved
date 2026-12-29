@@ -126,6 +126,11 @@ def user_can_access_next(user, next_url):
         "faculty_lesson_questions",
         "faculty_question_edit",
         "faculty_question_delete",
+        "faculty_resources",
+        "faculty_resource_delete",
+        "faculty_simulation_create",
+        "faculty_simulation_edit",
+        "faculty_analytics",
     }:
         if not is_faculty_user(user):
             return False

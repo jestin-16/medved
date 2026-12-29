@@ -1,0 +1,103 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Learning analytics{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Faculty learning analytics</div>
+    <h1>Progress visualization &amp; learning gaps</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
+</div>
+
+<section class="dash-card">
+  <h2>Course completion rates</h2>
+  {% if course_metrics %}
+    <div class="chart-list">
+      {% for m in course_metrics %}
+        <div class="chart-row">
+          <div class="chart-label">
+            <strong>{{ m.course.title }}</strong>
+            <small class="muted-text">{{ m.students }} student{{ m.students|pluralize }} · {{ m.published }} published lesson{{ m.published|pluralize }} ({{ m.completed_pairs }}/{{ m.possible_pairs }} completions)</small>
+          </div>
+          <div class="chart-bar-wrap">
+            <svg width="100%" height="18" viewBox="0 0 200 18" preserveAspectRatio="none" role="img" aria-label="{{ m.course.title }} completion {{ m.completion_pct }}%">
+              <rect x="0" y="3" width="200" height="12" rx="6" fill="#e9f0f2"/>
+              <rect x="0" y="3" width="{{ m.completion_pct|add:m.completion_pct }}" height="12" rx="6" fill="#007e75"/>
+            </svg>
+            <strong>{{ m.completion_pct }}%</strong>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-note">No assigned courses to analyze yet.</p>
+  {% endif %}
+</section>
+
+<div class="dash-grid-2">
+  <section class="dash-card">
+    <h2>First attempt vs retake quiz accuracy</h2>
+    {% if lesson_stats %}
+      <div class="chart-list">
+        {% for row in lesson_stats %}
+          <div class="chart-row">
+            <div class="chart-label">
+              <strong><a href="{% url 'report' row.lesson.pk %}">{{ row.lesson.title }}</a></strong>
+              <small class="muted-text">{{ row.students }} student{{ row.students|pluralize }}</small>
+            </div>
+            <div class="chart-bar-wrap">
+              <span>1st: <strong>{{ row.first_avg }}%</strong>{% if row.retake_avg != None %} · Retakes: <strong>{{ row.retake_avg }}%</strong>{% endif %}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-note">No graded quiz attempts recorded yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="dash-card">
+    <h2>Simulation performance</h2>
+    {% if sim_stats %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Scenario</th><th>Completions</th><th>Average score</th></tr></thead>
+          <tbody>
+            {% for row in sim_stats %}
+              <tr>
+                <td>{{ row.sim.title }}</td>
+                <td>{{ row.completions }}</td>
+                <td><strong>{{ row.avg_pct }}%</strong></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-note">No completed simulation attempts yet.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="dash-card">
+  <h2>Areas requiring additional attention (first-attempt gaps)</h2>
+  {% if learning_gaps %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Lesson</th><th>Objective</th><th>Students missed on 1st attempt</th></tr></thead>
+        <tbody>
+          {% for g in learning_gaps %}
+            <tr>
+              <td>{{ g.lesson }}</td>
+              <td><strong>{{ g.objective }}</strong></td>
+              <td>{{ g.misses }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-note">No first-attempt learning gaps detected yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

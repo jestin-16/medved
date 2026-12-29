@@ -3,7 +3,19 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import ValidationError
 
-from .models import Course, FacultyApplication, Lesson, Question, RoleAuditEntry, UserProfile
+from .models import (
+    Course,
+    CourseResource,
+    FacultyApplication,
+    Lesson,
+    Question,
+    RoleAuditEntry,
+    Simulation,
+    SimulationChoice,
+    SimulationStep,
+    TutorSession,
+    UserProfile,
+)
 from .roles import last_active_admin_guard
 
 admin.site.site_header = "MEDVED administration"
@@ -61,7 +73,8 @@ class RoleAuditEntryAdmin(admin.ModelAdmin):
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ("title", "instructor")
+    list_display = ("title", "discipline", "subject", "instructor", "open_enrolment")
+    list_filter = ("discipline", "open_enrolment")
     filter_horizontal = ("students",)
 
     def has_module_permission(self, request):
@@ -101,3 +114,25 @@ class LessonAdmin(admin.ModelAdmin):
         if db_field.name == "course" and not request.user.is_superuser:
             kwargs["queryset"] = request.user.teaching.all()
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+
+@admin.register(CourseResource)
+class CourseResourceAdmin(admin.ModelAdmin):
+    list_display = ("title", "course", "resource_type", "atlas_topic", "approved_for_ai")
+    list_filter = ("resource_type", "approved_for_ai")
+
+
+class SimulationStepInline(admin.StackedInline):
+    model = SimulationStep
+    extra = 0
+
+
+@admin.register(Simulation)
+class SimulationAdmin(admin.ModelAdmin):
+    list_display = ("title", "course", "discipline", "mode", "published", "public_sample")
+    list_filter = ("discipline", "mode", "published")
+    inlines = (SimulationStepInline,)
+
+
+admin.site.register(SimulationChoice)
+admin.site.register(TutorSession)

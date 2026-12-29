@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#007e75">
   <title>{% block title %}Learn{% endblock %} · MEDVED</title>
   <link rel="stylesheet" href="{% static 'learning/site.css' %}">
   <link rel="stylesheet" href="{% static 'learning/platform.css' %}">
+  <link rel="manifest" href="{% url 'pwa_manifest' %}">
   <link rel="icon" href="{% static 'learning/mark.svg' %}">
+  {% block extra_head %}{% endblock %}
 </head>
 <body class="page-{{ request.resolver_match.url_name }}">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -16,12 +19,16 @@
     <i style="--i:url(/static/learning/icons/list.svg)"></i>
   </button>
   <div class="links" id="primary-links">
+    {% block nav_start %}{% endblock %}
     <a href="{% url 'atlas' %}" class="atlasNav"><i style="--i:url(/static/learning/icons/box.svg)"></i>3D Atlas</a>
-    <a href="{% url 'library' %}" class="libNav"><i style="--i:url(/static/learning/icons/book-open.svg)"></i>Study library</a>
+    <a href="{% url 'simulations' %}" class="simNav"><i style="--i:url(/static/learning/icons/heart-pulse.svg)"></i>Simulations</a>
+    <a href="{% url 'library' %}" class="libNav"><i style="--i:url(/static/learning/icons/book-open.svg)"></i>Library</a>
     <a href="{% url 'practice' %}" class="practiceNav"><i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Practice</a>
+    <a href="{% url 'assistant' %}" class="assistNav"><i style="--i:url(/static/learning/icons/lightbulb.svg)"></i>Assistant</a>
     {% if user.is_authenticated %}
       <a href="{% url 'dashboard' %}" class="courseNav"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Dashboard</a>
     {% endif %}
+    {% block nav_end %}{% endblock %}
   </div>
   <div class="nav-auth">
   {% if user.is_authenticated %}
@@ -29,6 +36,7 @@
     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Sign out</button></form>
   {% else %}
     <a class="login" href="{% url 'login' %}"><i style="--i:url(/static/learning/icons/user-round.svg)"></i>Sign in</a>
+    {% block nav_signup %}{% endblock %}
   {% endif %}
   </div>
 </nav></header>
@@ -55,8 +63,11 @@
         <h3>Explore</h3>
         <ul>
           <li><a href="{% url 'atlas' %}">3D Anatomy Atlas</a></li>
+          <li><a href="{% url 'simulations' %}">Virtual Simulations</a></li>
           <li><a href="{% url 'library' %}">Study library</a></li>
           <li><a href="{% url 'practice' %}">3D Identification Practice</a></li>
+          <li><a href="{% url 'assistant' %}">AI Study Assistant</a></li>
+          <li><a href="{% url 'offline' %}">Offline saved lessons</a></li>
         </ul>
       </div>
       <div>
@@ -92,5 +103,6 @@
   });
 })();
 </script>
+<script src="{% static 'learning/offline.js' %}" defer></script>
 </body>
 </html>

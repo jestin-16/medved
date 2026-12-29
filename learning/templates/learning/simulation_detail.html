@@ -1,0 +1,55 @@
+{% extends 'learning/base.html' %}
+{% block title %}{{ sim.title }}{% endblock %}
+{% block content %}
+<section class="paper report-paper">
+  <a href="{% url 'simulations' %}">← All simulations</a>
+  <div class="kicker">{{ sim.get_discipline_display }} · {{ sim.get_mode_display }}</div>
+  <h1>{{ sim.title }}</h1>
+  <p>{{ sim.overview }}</p>
+
+  {% if sim.patient_context %}
+    <div class="status-banner">
+      <strong>Fictional scenario context (educational use only)</strong>
+      <p>{{ sim.patient_context }}</p>
+    </div>
+  {% endif %}
+
+  {% if sim.learning_objectives %}
+    <div class="dash-card">
+      <h2>Learning objectives</h2>
+      {{ sim.learning_objectives|linebreaks }}
+    </div>
+  {% endif %}
+
+  <div class="actions" style="margin-top:20px;">
+    <a class="button" href="{% url 'simulation_play' sim.pk %}">Start or resume simulation →</a>
+    <form method="post" action="{% url 'simulation_play' sim.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="restart" value="1">
+      <button type="submit" class="button secondary">Start fresh attempt</button>
+    </form>
+    {% if sim.atlas_topic %}
+      <a class="button ghost" href="{% url 'atlas' %}?model={{ sim.atlas_topic }}">Inspect {{ sim.get_atlas_topic_display }} in 3D</a>
+    {% endif %}
+  </div>
+
+  {% if attempts %}
+    <h2 style="margin-top:28px;">Your past attempts</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Date</th><th>Status</th><th>Score</th><th>Review</th></tr></thead>
+        <tbody>
+          {% for a in attempts %}
+            <tr>
+              <td>{{ a.created|date:"j M Y, H:i" }}</td>
+              <td>{% if a.completed %}<span class="pill pill-completed">Completed</span>{% else %}<span class="pill pill-pending">In progress</span>{% endif %}</td>
+              <td><strong>{{ a.score }}/{{ a.max_score }}</strong></td>
+              <td>{% if a.completed %}<a href="{% url 'simulation_attempt_detail' a.pk %}">Debrief →</a>{% else %}<a href="{% url 'simulation_play' sim.pk %}">Resume →</a>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

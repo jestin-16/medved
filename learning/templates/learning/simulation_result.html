@@ -1,0 +1,31 @@
+{% extends 'learning/base.html' %}
+{% block title %}Simulation Debrief · {{ sim.title }}{% endblock %}
+{% block content %}
+<section class="paper report-paper">
+  <div class="kicker">{{ sim.title }} · Debrief</div>
+  <h1>Scenario score: {{ score }} of {{ max_score }}</h1>
+  <p>{% if saved %}Your completed simulation attempt has been saved to your student dashboard.{% else %}Guest preview complete. Sign in to save simulation history.{% endif %}</p>
+
+  {% for item in history %}
+    <div class="review">
+      <div class="card-kicker">{{ item.step_title }}</div>
+      <h3>{{ forloop.counter }}. {{ item.choice_label }}</h3>
+      <p>
+        {% if item.is_optimal %}<span class="pill pill-completed">Optimal decision (+{{ item.points }})</span>
+        {% else %}<span class="pill pill-pending">Alternative path (+{{ item.points }})</span>{% endif %}
+      </p>
+      <p>{{ item.feedback }}</p>
+    </div>
+  {% endfor %}
+
+  <div class="actions">
+    <form method="post" action="{% url 'simulation_play' sim.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="restart" value="1">
+      <button type="submit">Replay scenario</button>
+    </form>
+    <a class="button secondary" href="{% url 'simulations' %}">All simulations</a>
+    {% if user.is_authenticated %}<a class="button ghost" href="{% url 'student_dashboard' %}">Student dashboard</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

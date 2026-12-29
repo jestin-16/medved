@@ -1,0 +1,99 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Edit simulation · {{ sim.title }}{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">{{ sim.course.title }} · Simulation builder</div>
+    <h1>{{ sim.title }}</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button secondary" href="{% url 'simulation_detail' sim.pk %}">Preview</a>
+    <a class="button ghost" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
+  </div>
+</div>
+
+<div class="dash-grid-2">
+  <section class="dash-card form-card">
+    <h2>Scenario settings</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="form_kind" value="sim">
+      {% for field in sim_form %}
+        <div class="field-row">
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <label class="checkbox-inline">{{ field }} {{ field.label }}</label>
+          {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          {% endif %}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit">Save scenario</button>
+    </form>
+  </section>
+
+  <section class="dash-card form-card">
+    <h2>Add scenario step</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="form_kind" value="step">
+      {% for field in step_form %}
+        <div class="field-row">
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <label class="checkbox-inline">{{ field }} {{ field.label }}</label>
+          {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          {% endif %}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit">Add step</button>
+    </form>
+  </section>
+</div>
+
+<section class="dash-section">
+  <h2>Scenario steps &amp; branching choices ({{ steps|length }})</h2>
+  {% for step in steps %}
+    <article class="dash-card">
+      <div class="card-kicker">Step {{ step.step_order }}{% if step.is_terminal %} · Outcome step{% endif %}</div>
+      <h3>{{ step.title }}</h3>
+      <p>{{ step.prompt }}</p>
+      {% if step.choices.all %}
+        <ul class="option-preview">
+          {% for c in step.choices.all %}
+            <li {% if c.is_optimal %}class="is-correct"{% endif %}>
+              <strong>{{ c.label }}</strong> ({{ c.points }} pts{% if c.next_step %} → Step {{ c.next_step.step_order }}{% else %} → End{% endif %}) — {{ c.feedback }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if not step.is_terminal %}
+        <details style="margin-top:12px;">
+          <summary><strong>Add branching choice to this step</strong></summary>
+          <form method="post" class="form-card" style="margin-top:10px;">
+            {% csrf_token %}
+            <input type="hidden" name="form_kind" value="choice">
+            <input type="hidden" name="step_id" value="{{ step.pk }}">
+            {% for field in choice_form %}
+              <div class="field-row">
+                {% if field.field.widget.input_type == 'checkbox' %}
+                  <label class="checkbox-inline">{{ field }} {{ field.label }}</label>
+                {% else %}
+                  <label>{{ field.label }}</label>
+                  {{ field }}
+                {% endif %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="button secondary">Add choice</button>
+          </form>
+        </details>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="dash-card"><p class="empty-note">No steps added yet. Add Step 1 above to start building the branching simulation.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

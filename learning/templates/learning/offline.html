@@ -1,0 +1,17 @@
+{% extends 'learning/base.html' %}
+{% block title %}Offline Study Library{% endblock %}
+{% block content %}
+<section class="paper report-paper">
+  <div class="kicker">Low-bandwidth &amp; offline mode</div>
+  <h1>Saved lessons for offline study</h1>
+  <p>Lessons you explicitly save are cached on this device so you can read them without an internet connection. Grades, private reports, and student records are never placed in shared offline caches.</p>
+  <p id="offline-queue-status" class="muted-text" role="status"></p>
+  <div class="dash-card" id="offline-saved-list">
+    <p class="empty-note">Checking locally cached lessons…</p>
+  </div>
+  <div class="actions" style="margin-top:20px;">
+    <a class="button" href="{% url 'home' %}">Return home</a>
+    <a class="button secondary" href="{% url 'library' %}">Study library</a>
+  </div>
+</section>
+{% endblock %}

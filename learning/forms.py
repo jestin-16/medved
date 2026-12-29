@@ -6,10 +6,14 @@ from django.db.models import Q
 
 from .models import (
     Course,
+    CourseResource,
     FacultyApplication,
     Lesson,
     Question,
     RoleAuditEntry,
+    Simulation,
+    SimulationChoice,
+    SimulationStep,
     UserProfile,
 )
 from .roles import FACULTY_GROUP_NAME, ensure_profile
@@ -201,27 +205,66 @@ class FacultyLessonForm(forms.ModelForm):
 
 
 class QuestionForm(forms.ModelForm):
+    question_type = forms.ChoiceField(
+        choices=Question.TYPE_CHOICES, required=False, initial=Question.TYPE_MCQ
+    )
+
     class Meta:
         model = Question
         fields = (
+            "question_type",
             "objective",
             "prompt",
             "option_a",
             "option_b",
             "option_c",
             "correct",
+            "expected_keywords",
+            "model_answer",
             "explanation",
         )
         widgets = {
             "prompt": forms.Textarea(attrs={"rows": 3}),
+            "expected_keywords": forms.Textarea(attrs={"rows": 2}),
+            "model_answer": forms.Textarea(attrs={"rows": 3}),
             "explanation": forms.Textarea(attrs={"rows": 3}),
         }
 
+    def clean(self):
+        cleaned = super().clean()
+        qtype = cleaned.get("question_type") or Question.TYPE_MCQ
+        cleaned["question_type"] = qtype
+        if qtype == Question.TYPE_MCQ:
+            for field in ("option_a", "option_b", "option_c", "correct"):
+                if not cleaned.get(field):
+                    self.add_error(field, "Required for multiple-choice questions.")
+        else:
+            if not (cleaned.get("expected_keywords") or "").strip():
+                self.add_error(
+                    "expected_keywords",
+                    "Enter comma-separated key concepts for evaluating structured answers.",
+                )
+            if not (cleaned.get("model_answer") or "").strip():
+                self.add_error(
+                    "model_answer",
+                    "Provide a reference model answer for learner feedback.",
+                )
+        return cleaned
+
 
 class AdminCourseCreateForm(forms.ModelForm):
+    discipline = forms.ChoiceField(
+        choices=Course._meta.get_field("discipline").choices,
+        required=False,
+        initial="medicine",
+    )
+
     class Meta:
         model = Course
-        fields = ("title", "instructor", "open_enrolment")
+        fields = ("title", "discipline", "subject", "instructor", "open_enrolment")
+
+    def clean_discipline(self):
+        return self.cleaned_data.get("discipline") or "medicine"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -231,3 +274,96 @@ class AdminCourseCreateForm(forms.ModelForm):
             Q(is_superuser=True)
             | Q(is_staff=True, groups__name=FACULTY_GROUP_NAME)
         ).distinct().order_by("username")
+
+
+class CourseResourceForm(forms.ModelForm):
+    class Meta:
+        model = CourseResource
+        fields = (
+            "course",
+            "lesson",
+            "atlas_topic",
+            "title",
+            "resource_type",
+            "summary",
+            "content",
+            "file",
+            "external_url",
+            "approved_for_ai",
+        )
+        widgets = {
+            "summary": forms.Textarea(attrs={"rows": 2}),
+            "content": forms.Textarea(attrs={"rows": 6}),
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if user is not None and not user.is_superuser:
+            courses = Course.objects.filter(instructor=user)
+            self.fields["course"].queryset = courses
+            self.fields["lesson"].queryset = Lesson.objects.filter(course__in=courses)
+
+
+class SimulationForm(forms.ModelForm):
+    class Meta:
+        model = Simulation
+        fields = (
+            "course",
+            "title",
+            "discipline",
+            "mode",
+            "atlas_topic",
+            "overview",
+            "patient_context",
+            "learning_objectives",
+            "published",
+        )
+        widgets = {
+            "overview": forms.Textarea(attrs={"rows": 3}),
+            "patient_context": forms.Textarea(attrs={"rows": 3}),
+            "learning_objectives": forms.Textarea(attrs={"rows": 2}),
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if user is not None and not user.is_superuser:
+            self.fields["course"].queryset = Course.objects.filter(instructor=user)
+
+
+class SimulationStepForm(forms.ModelForm):
+    vitals_text = forms.CharField(
+        required=False,
+        label="Clinical vitals (optional, e.g. HR: 110 bpm, SpO2: 92%)",
+    )
+
+    class Meta:
+        model = SimulationStep
+        fields = ("step_order", "title", "prompt", "is_terminal")
+        widgets = {"prompt": forms.Textarea(attrs={"rows": 4})}
+
+    def save(self, commit=True):
+        step = super().save(commit=False)
+        vitals = {}
+        raw = (self.cleaned_data.get("vitals_text") or "").strip()
+        if raw:
+            for item in raw.split(","):
+                if ":" in item:
+                    k, v = item.split(":", 1)
+                    if k.strip() and v.strip():
+                        vitals[k.strip()] = v.strip()
+        step.clinical_vitals = vitals
+        if commit:
+            step.save()
+        return step
+
+
+class SimulationChoiceForm(forms.ModelForm):
+    class Meta:
+        model = SimulationChoice
+        fields = ("label", "next_step", "is_optimal", "points", "feedback")
+        widgets = {"feedback": forms.Textarea(attrs={"rows": 3})}
+
+    def __init__(self, *args, simulation=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if simulation is not None:
+            self.fields["next_step"].queryset = simulation.steps.order_by("step_order", "pk")

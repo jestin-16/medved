@@ -5,13 +5,13 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.db import IntegrityError, transaction
-from django.db.models import Prefetch
+from django.db.models import Prefetch, Q
 from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST
 
-from .atlas import TOPICS, model_keys
+from .atlas import TOPICS, atlas_counts, model_keys, preview_data
 from .forms import (
     FacultyApplyForm,
     FacultyRegistrationForm,
@@ -21,12 +21,14 @@ from .forms import (
     _split_name,
 )
 from .models import (
+    DISCIPLINE_CHOICES,
     Bookmark,
     Course,
     FacultyApplication,
     Lesson,
     PracticeRun,
     RoleAuditEntry,
+    Simulation,
 )
 from .roles import (
     ensure_profile,
@@ -77,6 +79,8 @@ def home(request):
         "learning/home.html",
         {
             "featured_models": featured_models,
+            "counts": atlas_counts(),
+            "preview": preview_data(featured_keys),
             "foundations": foundations,
             "foundations_enrolled": foundations_enrolled,
             "sample": sample,
@@ -114,19 +118,64 @@ def enrol(request, pk):
 
 
 def library(request):
+    discipline = request.GET.get("discipline", "").strip()
+    q = request.GET.get("q", "").strip()
+
+    courses_qs = Course.objects.filter(open_enrolment=True)
+    if request.user.is_authenticated:
+        courses_qs = courses_qs.exclude(students=request.user)
+    if discipline:
+        courses_qs = courses_qs.filter(discipline=discipline)
+    if q:
+        courses_qs = courses_qs.filter(
+            Q(title__icontains=q) | Q(subject__icontains=q)
+        )
+
+    lessons_qs = Lesson.objects.filter(
+        public_sample=True, published=True
+    ).select_related("course")
+    if discipline:
+        lessons_qs = lessons_qs.filter(course__discipline=discipline)
+    if q:
+        lessons_qs = lessons_qs.filter(
+            Q(title__icontains=q) | Q(body__icontains=q)
+        )
+
+    sim_filter = Q(public_sample=True)
+    if request.user.is_authenticated:
+        sim_filter |= Q(course__students=request.user) | Q(
+            course__instructor=request.user
+        )
+    sims_qs = Simulation.objects.filter(sim_filter, published=True).select_related(
+        "course"
+    ).distinct()
+    if discipline:
+        sims_qs = sims_qs.filter(discipline=discipline)
+    if q:
+        sims_qs = sims_qs.filter(Q(title__icontains=q) | Q(overview__icontains=q))
+
+    filtered_topics = TOPICS
+    if q:
+        ql = q.lower()
+        filtered_topics = {
+            k: t
+            for k, t in TOPICS.items()
+            if ql in t["title"].lower()
+            or ql in t["system"].lower()
+            or ql in t["overview"].lower()
+        }
+
     return render(
         request,
         "learning/library.html",
         {
-            "topics": TOPICS,
-            "open_courses": Course.objects.filter(open_enrolment=True).exclude(
-                students=request.user
-            )
-            if request.user.is_authenticated
-            else Course.objects.filter(open_enrolment=True),
-            "lessons": Lesson.objects.filter(
-                public_sample=True, published=True
-            ).select_related("course"),
+            "topics": filtered_topics,
+            "open_courses": courses_qs.order_by("title"),
+            "lessons": lessons_qs,
+            "simulations": sims_qs[:6],
+            "disciplines": DISCIPLINE_CHOICES,
+            "discipline": discipline,
+            "q": q,
         },
     )
 

@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth import views as auth
 from django.urls import path, reverse_lazy
 
-from learning import study, views
+from learning import modules_views, study, views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -145,6 +145,59 @@ urlpatterns = [
         views.admin_lesson_sample_toggle,
         name="admin_lesson_sample_toggle",
     ),
+    path(
+        "dashboard/faculty/resources/",
+        modules_views.faculty_resources,
+        name="faculty_resources",
+    ),
+    path(
+        "dashboard/faculty/resources/<int:pk>/delete/",
+        modules_views.faculty_resource_delete,
+        name="faculty_resource_delete",
+    ),
+    path(
+        "dashboard/faculty/simulations/new/",
+        modules_views.faculty_simulation_create,
+        name="faculty_simulation_create",
+    ),
+    path(
+        "dashboard/faculty/simulations/<int:pk>/edit/",
+        modules_views.faculty_simulation_edit,
+        name="faculty_simulation_edit",
+    ),
+    path(
+        "dashboard/faculty/analytics/",
+        modules_views.faculty_analytics,
+        name="faculty_analytics",
+    ),
+    path("simulations/", modules_views.simulations, name="simulations"),
+    path("simulations/<int:pk>/", modules_views.simulation_detail, name="simulation_detail"),
+    path("simulations/<int:pk>/play/", modules_views.simulation_play, name="simulation_play"),
+    path(
+        "simulations/attempts/<int:pk>/",
+        modules_views.simulation_attempt_detail,
+        name="simulation_attempt_detail",
+    ),
+    path("assistant/", modules_views.assistant_view, name="assistant"),
+    path(
+        "assistant/save-question/",
+        modules_views.assistant_save_question,
+        name="assistant_save_question",
+    ),
+    path(
+        "api/atlas/resources/",
+        modules_views.atlas_resources_api,
+        name="atlas_resources_api",
+    ),
+    path(
+        "resources/<int:pk>/download/",
+        modules_views.resource_download,
+        name="resource_download",
+    ),
+    path("manifest.webmanifest", modules_views.pwa_manifest, name="pwa_manifest"),
+    path("sw.js", modules_views.service_worker, name="service_worker"),
+    path("offline/", modules_views.offline_view, name="offline"),
+    path("api/offline-sync/", modules_views.api_offline_sync, name="api_offline_sync"),
     path("lessons/<int:pk>/", views.lesson, name="lesson"),
     path("lessons/<int:pk>/quiz/", views.quiz, name="quiz"),
     path("results/<int:pk>/", views.result, name="result"),

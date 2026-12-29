@@ -1,4 +1,5 @@
 {% extends 'learning/base.html' %}
+{% load static %}
 {% block title %}{{ lesson.title }}{% endblock %}
 {% block content %}
 <article class="lesson {% if lesson.planes_diagram %}illustrated{% endif %}">
@@ -12,7 +13,7 @@
     {% if lesson.atlas_topic %}<a href="{% url 'atlas' %}?model={{ lesson.atlas_topic }}">Explore {{ lesson.get_atlas_topic_display }} in 3D →</a>{% endif %}
     {% if lesson.questions.exists %}<a class="button" href="{% url 'quiz' lesson.pk %}">Start quiz <span aria-hidden="true">→</span></a>{% endif %}
     {% if enrolled and not lesson.questions.exists %}
-      <form method="post">{% csrf_token %}
+      <form method="post" id="lesson-complete-form" data-lesson-id="{{ lesson.pk }}">{% csrf_token %}
         {% if progress.completed %}
           <button type="submit" name="mark_complete" value="0" class="button secondary">Completed ✓ (Mark incomplete)</button>
         {% else %}
@@ -20,8 +21,31 @@
         {% endif %}
       </form>
     {% endif %}
+    <button type="button" id="save-offline-btn" class="button ghost" data-url="{% url 'lesson' lesson.pk %}" data-title="{{ lesson.title }}" data-course="{{ lesson.course.title }}" {% if lesson.atlas_topic %}data-thumb="{% static 'learning/thumbs/' %}{{ lesson.atlas_topic }}.webp"{% endif %}>Save for offline study</button>
     {% if lesson.source_url %}<a class="source" href="{{ lesson.source_url }}">Lesson source ↗</a>{% endif %}
     {% if user.is_authenticated %}<a class="source" href="{% url 'dashboard' %}">Back to dashboard</a>{% endif %}
   </div>
+  <p id="offline-status" class="muted-text" role="status"></p>
+  <p id="offline-sync-note" class="muted-text" hidden></p>
+
+  {% if resources %}
+    <section class="lesson-resources">
+      <h2>Course resources</h2>
+      <div class="resource-grid">
+        {% for res in resources %}
+          <div class="dash-card">
+            <div class="card-kicker">{{ res.get_resource_type_display }}</div>
+            <h3>{{ res.title }}</h3>
+            {% if res.summary %}<p>{{ res.summary }}</p>{% endif %}
+            {% if res.content %}<details><summary>Read study notes</summary><div class="resource-text">{{ res.content|linebreaks }}</div></details>{% endif %}
+            <div class="card-actions">
+              {% if res.file %}<a class="button secondary" href="{% url 'resource_download' res.pk %}">Download file</a>{% endif %}
+              {% if res.external_url %}<a class="button ghost" href="{{ res.external_url }}" target="_blank" rel="noopener">Open external source ↗</a>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 </article>
 {% endblock %}

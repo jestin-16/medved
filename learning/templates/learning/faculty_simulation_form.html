@@ -1,0 +1,29 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}New simulation{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Virtual simulation authoring</div>
+    <h1>Create simulation</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
+</div>
+<div class="dash-card form-card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="field-row">
+        {% if field.field.widget.input_type == 'checkbox' %}
+          <label class="checkbox-inline">{{ field }} {{ field.label }}</label>
+        {% else %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        {% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit">Create simulation &amp; add steps</button>
+  </form>
+</div>
+{% endblock %}

@@ -317,6 +317,51 @@ function renderInfo() {
     };
     desc.append(layers);
   }
+  if (item) {
+    const resBox = document.createElement("div");
+    resBox.className = "atlas-resources";
+    desc.append(resBox);
+    const topicKey = current;
+    fetch("/api/atlas/resources/?topic=" + encodeURIComponent(topicKey))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((payload) => {
+        if (!payload || topicKey !== current) return;
+        const items = [
+          ...(payload.lessons || []).map((l) => ({
+            title: l.title,
+            meta: "Lesson · " + l.course,
+            url: l.url,
+            external: false,
+          })),
+          ...(payload.resources || []).map((r) => ({
+            title: r.title,
+            meta: r.type,
+            url: r.url,
+            external: r.external,
+          })),
+        ];
+        if (!items.length) return;
+        const h = document.createElement("h3");
+        h.textContent = "Educational resources";
+        resBox.append(h);
+        for (const it of items) {
+          const link = document.createElement("a");
+          link.className = "reading resource-link";
+          link.href = it.url;
+          if (it.external) {
+            link.target = "_blank";
+            link.rel = "noopener";
+          }
+          link.textContent = it.title + " (" + it.meta + ") ";
+          link.insertAdjacentHTML(
+            "beforeend",
+            icon(it.external ? "external-link" : "chevron-right"),
+          );
+          resBox.append(link);
+        }
+      })
+      .catch(() => {});
+  }
   switchInfo("overview");
 }
 function switchInfo(next) {

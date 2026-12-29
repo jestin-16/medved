@@ -9,6 +9,9 @@
   <div class="card-actions">
     {% if course_cards %}
       <a class="button" href="{% url 'faculty_lesson_create' %}"><i style="--i:url(/static/learning/icons/plus.svg)"></i>New lesson</a>
+      <a class="button secondary" href="{% url 'faculty_simulation_create' %}">New simulation</a>
+      <a class="button ghost" href="{% url 'faculty_resources' %}">Resources ({{ resource_count }})</a>
+      <a class="button ghost" href="{% url 'faculty_analytics' %}">Analytics</a>
     {% endif %}
     <a class="button secondary" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas</a>
   </div>
@@ -66,6 +69,37 @@
       <p>Your faculty account is approved, and an administrator must assign at least one course before you can author lessons or view student reports. In the meantime, you can explore the <a href="{% url 'atlas' %}">3D Atlas</a> or review public material in the <a href="{% url 'library' %}">Study library</a>.</p>
     </div>
   {% endfor %}
+</section>
+
+<section class="dash-section" aria-labelledby="sims-fac-heading">
+  <div class="section-row">
+    <h2 id="sims-fac-heading">Virtual simulations ({{ assigned_sims|length }})</h2>
+    {% if course_cards %}<a href="{% url 'faculty_simulation_create' %}">Create simulation →</a>{% endif %}
+  </div>
+  {% if assigned_sims %}
+    <div class="dash-card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Simulation</th><th>Course</th><th>Discipline</th><th>Mode</th><th>Steps</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for s in assigned_sims %}
+              <tr>
+                <td><strong>{{ s.title }}</strong></td>
+                <td>{{ s.course.title }}</td>
+                <td>{{ s.get_discipline_display }}</td>
+                <td>{{ s.get_mode_display }}</td>
+                <td>{{ s.steps.count }}</td>
+                <td>{% if s.published %}<span class="pill pill-published">Published</span>{% else %}<span class="pill pill-pending">Draft</span>{% endif %}</td>
+                <td><a href="{% url 'faculty_simulation_edit' s.pk %}">Edit steps &amp; choices</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <div class="dash-card"><p class="empty-note">No virtual simulations created for your assigned courses yet.</p></div>
+  {% endif %}
 </section>
 
 <div class="dash-grid-2">

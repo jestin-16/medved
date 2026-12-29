@@ -1,0 +1,53 @@
+{% extends 'learning/base.html' %}
+{% block title %}{{ sim.title }} · Step {{ step.step_order }}{% endblock %}
+{% block content %}
+<section class="paper report-paper">
+  <div class="section-row">
+    <div>
+      <div class="kicker">{{ sim.title }} · Step {{ step.step_order }}</div>
+      <h1>{{ step.title }}</h1>
+    </div>
+    <div class="pill">Score: {{ score }}/{{ max_score }}</div>
+  </div>
+
+  {% if step.clinical_vitals %}
+    <div class="vitals-strip" aria-label="Simulated clinical parameters">
+      {% for k, v in step.clinical_vitals.items %}
+        <div class="vital-chip"><span>{{ k }}</span><strong>{{ v }}</strong></div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="dash-card" style="margin:18px 0;">
+    {{ step.prompt|linebreaks }}
+    {% if sim.atlas_topic %}
+      <p><a href="{% url 'atlas' %}?model={{ sim.atlas_topic }}" target="_blank" rel="noopener">Open {{ sim.get_atlas_topic_display }} 3D reference ↗</a></p>
+    {% endif %}
+  </div>
+
+  {% if history %}
+    <div class="status-banner status-{% if history.last.is_optimal %}approved{% else %}pending{% endif %}">
+      <strong>Previous decision feedback ({{ history.last.step_title }})</strong>
+      <p>{{ history.last.feedback }}</p>
+    </div>
+  {% endif %}
+
+  <form method="post" class="sim-choices">
+    {% csrf_token %}
+    <h2>Choose your next action</h2>
+    {% for c in choices %}
+      <button type="submit" name="choice_id" value="{{ c.pk }}" class="choice">
+        <span>{{ forloop.counter }}</span>{{ c.label }}
+      </button>
+    {% empty %}
+      <p class="empty-note">No choices configured for this step.</p>
+    {% endfor %}
+  </form>
+
+  <form method="post" style="margin-top:20px;">
+    {% csrf_token %}
+    <input type="hidden" name="restart" value="1">
+    <button type="submit" class="plain">Restart scenario</button>
+  </form>
+</section>
+{% endblock %}
