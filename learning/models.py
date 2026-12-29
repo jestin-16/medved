@@ -99,3 +99,115 @@ class PracticeRun(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     answers = models.JSONField()
     score = models.PositiveSmallIntegerField()
+
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile"
+    )
+    full_name = models.CharField(max_length=150, blank=True)
+    institution = models.CharField(max_length=160, blank=True)
+    department = models.CharField(max_length=160, blank=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.full_name or self.user.username
+
+
+class FacultyApplication(models.Model):
+    STATUS_PENDING = "pending"
+    STATUS_APPROVED = "approved"
+    STATUS_DECLINED = "declined"
+    STATUS_REVOKED = "revoked"
+    STATUS_CHOICES = [
+        (STATUS_PENDING, "Pending review"),
+        (STATUS_APPROVED, "Approved"),
+        (STATUS_DECLINED, "Declined"),
+        (STATUS_REVOKED, "Revoked"),
+    ]
+
+    applicant = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="faculty_applications",
+    )
+    institution = models.CharField(max_length=160)
+    department = models.CharField(max_length=160)
+    rationale = models.TextField(blank=True)
+    status = models.CharField(
+        max_length=16, choices=STATUS_CHOICES, default=STATUS_PENDING
+    )
+    created = models.DateTimeField(auto_now_add=True)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="reviewed_faculty_applications",
+    )
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    decision_note = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ("-created", "-pk")
+        constraints = (
+            models.UniqueConstraint(
+                fields=("applicant",),
+                condition=models.Q(status="pending"),
+                name="one_pending_faculty_application",
+            ),
+        )
+
+    def __str__(self):
+        return f"{self.applicant.username} ({self.get_status_display()})"
+
+
+class RoleAuditEntry(models.Model):
+    target = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="role_audit_entries",
+    )
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="performed_role_audits",
+    )
+    action = models.CharField(max_length=32)
+    note = models.TextField(blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created", "-pk")
+
+    def __str__(self):
+        return f"{self.target.username}: {self.action}"
+
+
+class LessonProgress(models.Model):
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="lesson_progress",
+    )
+    lesson = models.ForeignKey(
+        Lesson, on_delete=models.CASCADE, related_name="progress_records"
+    )
+    last_viewed = models.DateTimeField(auto_now=True)
+    completed = models.BooleanField(default=False)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("-last_viewed", "-pk")
+        constraints = (
+            models.UniqueConstraint(
+                fields=("student", "lesson"),
+                name="one_progress_per_student_lesson",
+            ),
+        )
+
+    def __str__(self):
+        state = "completed" if self.completed else "in progress"
+        return f"{self.student.username} · {self.lesson.title} ({state})"

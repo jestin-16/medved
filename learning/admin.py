@@ -1,8 +1,62 @@
 from django.contrib import admin
+from django.contrib.auth import get_user_model
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.core.exceptions import ValidationError
 
-from .models import Course, Lesson, Question
+from .models import Course, FacultyApplication, Lesson, Question, RoleAuditEntry, UserProfile
+from .roles import last_active_admin_guard
 
 admin.site.site_header = "MEDVED administration"
+
+User = get_user_model()
+if admin.site.is_registered(User):
+    admin.site.unregister(User)
+
+
+@admin.register(User)
+class MedvedUserAdmin(BaseUserAdmin):
+    def save_model(self, request, obj, form, change):
+        if change:
+            err = last_active_admin_guard(obj, obj.is_active, obj.is_superuser)
+            if err:
+                raise ValidationError(err)
+        super().save_model(request, obj, form, change)
+
+    def delete_model(self, request, obj):
+        err = last_active_admin_guard(obj, False, False)
+        if err:
+            raise ValidationError(err)
+        super().delete_model(request, obj)
+
+    def delete_queryset(self, request, queryset):
+        remaining_admins = (
+            User.objects.filter(is_active=True, is_superuser=True)
+            .exclude(pk__in=queryset.values_list("pk", flat=True))
+            .exists()
+        )
+        if not remaining_admins and queryset.filter(is_active=True, is_superuser=True).exists():
+            raise ValidationError("Cannot delete the last active administrator.")
+        super().delete_queryset(request, queryset)
+
+
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ("user", "full_name", "institution", "department", "updated")
+    search_fields = ("user__username", "full_name", "institution", "department")
+
+
+@admin.register(FacultyApplication)
+class FacultyApplicationAdmin(admin.ModelAdmin):
+    list_display = ("applicant", "institution", "department", "status", "reviewed_by", "reviewed_at")
+    list_filter = ("status",)
+    search_fields = ("applicant__username", "institution", "department")
+
+
+@admin.register(RoleAuditEntry)
+class RoleAuditEntryAdmin(admin.ModelAdmin):
+    list_display = ("created", "target", "action", "actor", "note")
+    list_filter = ("action",)
+    readonly_fields = ("created", "target", "actor", "action", "note")
 
 
 @admin.register(Course)

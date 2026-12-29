@@ -4,6 +4,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from learning.models import Course, Lesson, Question
+from learning.roles import ensure_faculty_group
 
 
 class Command(BaseCommand):
@@ -11,21 +12,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, **options):
-        faculty, _ = Group.objects.get_or_create(name="Faculty")
-        faculty.permissions.add(
-            *Permission.objects.filter(
-                content_type__app_label="learning",
-                codename__in=[
-                    "add_lesson",
-                    "change_lesson",
-                    "view_lesson",
-                    "add_question",
-                    "change_question",
-                    "view_question",
-                    "delete_question",
-                ],
-            )
-        )
+        ensure_faculty_group()
         if Lesson.objects.filter(public_sample=True).exists():
             self.stdout.write("A sample already exists.")
             return
