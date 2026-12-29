@@ -1,0 +1,9 @@
+{% extends 'learning/base.html' %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="paper loginform"><h1>Create account</h1>
+<p>Save models and track your 3D practice results. Your instructor manages course enrolment.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Create student account</button></form>
+<p>Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+</section>
+{% endblock %}

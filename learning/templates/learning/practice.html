@@ -1,0 +1,28 @@
+{% extends 'learning/base.html' %}{% load static %}
+{% block title %}3D Practice{% endblock %}
+{% block content %}
+{% if key %}
+<div class="practice" data-key="{{ key }}">
+  {% include 'learning/stage.html' %}
+  <section><div class="kicker">3D practice · {{ game.answers|length|add:1 }} of 5</div>
+    <h1>Identify the model</h1>
+    <p>Rotate the model and choose the best match.</p>
+    <form method="post">{% csrf_token %}
+    <input type="hidden" name="token" value="{{ game.id }}"><input type="hidden" name="index" value="{{ game.answers|length }}">
+    {% for option,label in choices %}<button class="choice" name="choice" value="{{ option }}"><span>{{ forloop.counter }}</span>{{ label }}</button>{% endfor %}
+    </form>
+    <p>{% if user.is_authenticated %}Completed rounds appear in My courses.{% else %}Guest practice · Sign in to keep your scores.{% endif %}</p>
+  </section>
+</div>
+<script type="module" src="{% static 'learning/atlas.bundle.js' %}"></script>
+{% else %}
+<section class="paper">
+<div class="kicker">3D practice · Round complete</div><h1>{{ game.score }} of 5 correct</h1>
+<p>Open any model to review it in the atlas.</p>
+{% for a in game.answers %}
+<a class="model" href="{% url 'home' %}?model={{ a.key }}"><img src="{% static 'learning/thumbs/' %}{{ a.key }}.webp" alt=""><span>{{ a.title }}<small>{% if a.passed %}Correct{% else %}You chose {{ a.selected }}{% endif %}</small></span>→</a>
+{% endfor %}
+<form method="post">{% csrf_token %}<button name="restart" value="1">New round →</button></form>
+</section>
+{% endif %}
+{% endblock %}

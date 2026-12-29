@@ -1,0 +1,13 @@
+{% extends 'learning/base.html' %}
+{% block title %}Report{% endblock %}
+{% block content %}
+<section class="paper">
+<a href="{% url 'courses' %}">← My courses</a>
+<h1>{{ lesson.title }}</h1>
+<h2>Missed objectives</h2>
+<p>Incorrect answers on each student’s first attempt · {{ count }} student{{ count|pluralize }}</p>
+{% for objective, number in missed %}<p>{{ objective }} · {{ number }}</p>{% empty %}No missed objectives.{% endfor %}
+<h2>All attempts</h2>
+{% for a in attempts %}<p>{{ a.student.username }} · {{ a.score }}/{{ a.answers|length }} · {{ a.created|date:"j M, H:i" }}</p>{% empty %}No submissions yet.{% endfor %}
+</section>
+{% endblock %}

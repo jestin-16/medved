@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Learn{% endblock %} · MEDVED</title>
+  <link rel="stylesheet" href="{% static 'learning/site.css' %}">
+  <link rel="stylesheet" href="{% static 'learning/platform.css' %}">
+  <link rel="icon" href="{% static 'learning/mark.svg' %}">
+</head>
+<body class="page-{{ request.resolver_match.url_name }}">
+<header><nav>
+  <a class="brand" href="{% url 'home' %}"><img src="{% static 'learning/mark.svg' %}" width="35" height="35" alt="">MEDVED</a>
+  <div class="links">
+    <a href="{% url 'home' %}" class="atlasNav"><i style="--i:url(/static/learning/icons/box.svg)"></i>3D Atlas</a>
+    <a href="{% url 'library' %}" class="libNav"><i style="--i:url(/static/learning/icons/book-open.svg)"></i>Study library</a>
+    <a href="{% url 'practice' %}" class="practiceNav"><i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Practice</a>
+    {% if user.is_authenticated %}<a href="{% url 'courses' %}" class="courseNav"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>My courses</a>{% endif %}
+  </div>
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Sign out</button></form>
+  {% else %}
+    <a class="login" href="{% url 'login' %}"><i style="--i:url(/static/learning/icons/user-round.svg)"></i>Sign in</a>
+  {% endif %}
+</nav></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

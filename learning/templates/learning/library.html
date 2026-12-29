@@ -1,0 +1,19 @@
+{% extends 'learning/base.html' %}{% load static %}
+{% block title %}Study library{% endblock %}
+{% block content %}
+<div class="kicker">Anatomy</div><h1>Study library</h1>
+{% for course in open_courses %}
+<div class="course-banner"><div><small>Open course · Save your quiz history</small><h2>{{ course }}</h2></div>
+{% if user.is_authenticated %}<form method="post" action="{% url 'enrol' course.pk %}">{% csrf_token %}<button>Join course</button></form>
+{% else %}<a class="button" href="{% url 'login' %}?next=/library/">Sign in to join →</a>{% endif %}</div>
+{% endfor %}
+{% for lesson in lessons %}
+<div class="course-banner"><div><small>{{ lesson.course }}</small><h2>{{ lesson.title }}</h2></div><a class="button" href="{% url 'lesson' lesson.pk %}">Open lesson →</a></div>
+{% endfor %}
+<h2>3D study guides</h2>
+<div class="guides">
+{% for key,t in topics.items %}
+<a href="{% url 'home' %}?model={{ key }}"><img loading="lazy" src="{% static 'learning/thumbs/' %}{{ key }}.webp" alt=""><small>{{ t.system }}</small><h3>{{ t.title }}</h3><p>{{ t.tip }}</p></a>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+<section class="stage" aria-label="Interactive anatomy model">
+  <canvas id="scene" tabindex="0" aria-label="Drag to rotate. Use plus or minus to zoom."></canvas>
+  {% if not game %}<div id="mobile-title"></div>{% endif %}
+  <div id="annotations"></div>
+  <div class="stage-top">
+    <label class="view"><i style="--i:url(/static/learning/icons/box.svg)"></i><select id="direction" aria-label="View direction">
+      <option>Anterior</option><option>Posterior</option><option>Left</option><option>Right</option><option>Superior</option><option>Inferior</option>
+    </select><i style="--i:url(/static/learning/icons/chevron-down.svg)"></i></label>
+    {% if not game %}<button class="view" id="labels" aria-pressed="true"><i style="--i:url(/static/learning/icons/tags.svg)"></i>Labels</button>{% endif %}
+  </div>
+  <div id="status" role="status">Preparing model…</div>
+  <div class="tools">
+    <button class="ic" id="out" aria-label="Zoom out" title="Zoom out"><i style="--i:url(/static/learning/icons/minus.svg)"></i></button>
+    <button class="ic" id="in" aria-label="Zoom in" title="Zoom in"><i style="--i:url(/static/learning/icons/plus.svg)"></i></button>
+    <b></b>
+    <button class="ic" id="spin" aria-label="Auto-rotate" title="Auto-rotate" aria-pressed="false"><i style="--i:url(/static/learning/icons/rotate-3d.svg)"></i></button>
+    <button class="ic" id="reset" aria-label="Reset view" title="Reset view"><i style="--i:url(/static/learning/icons/rotate-ccw.svg)"></i></button>
+    <b></b>
+    <button class="ic" id="expand" aria-label="Expand viewer" title="Expand viewer"><i style="--i:url(/static/learning/icons/maximize.svg)"></i></button>
+  </div>
+  <div class="hint">Drag to rotate <span>·</span> Scroll to zoom <span>·</span> Right-drag to pan</div>
+</section>

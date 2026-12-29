@@ -1,0 +1,41 @@
+{% extends 'learning/base.html' %}{% load static %}
+{% block title %}3D Anatomy Atlas{% endblock %}
+{% block content %}
+<div id="atlas" data-bookmark="{% url 'bookmark' %}" data-static="{% static 'learning/' %}">
+  <aside class="explorer">
+    <div class="pad">
+      <div class="row"><h2>Explore anatomy</h2><button id="saved" class="ic" aria-label="Show saved models" title="Show saved models" aria-pressed="false"><i style="--i:url(/static/learning/icons/bookmark.svg)"></i></button></div>
+      <div class="search"><i style="--i:url(/static/learning/icons/search.svg)"></i><input autocomplete="off" type="search" id="search" aria-label="Search anatomy" placeholder="Search anatomy…"><kbd>/</kbd></div>
+      <div class="switch"><button id="structures" aria-pressed="true">Structures</button><button id="systems" aria-pressed="false">Systems</button></div>
+    </div>
+    <div id="models">
+    {% for key,t in topics.items %}
+      <a href="?model={{ key }}" data-key="{{ key }}" class="model"><img src="{% static 'learning/thumbs/' %}{{ key }}.webp" alt=""><span>{{ t.title }}<small>{{ t.system }}</small></span><i style="--i:url(/static/learning/icons/chevron-right.svg)"></i></a>
+    {% endfor %}
+    </div>
+    <button class="credits" onclick="document.querySelector('dialog').showModal()"><i style="--i:url(/static/learning/icons/info.svg)"></i> Model sources &amp; credits</button>
+  </aside>
+  {% include 'learning/stage.html' %}
+  <aside class="inspector">
+    <div class="details">
+      <div class="row"><div class="eyebrow" id="category">Structure details</div><button id="save" class="ic" title="Save model" aria-label="Save model"><i style="--i:url(/static/learning/icons/bookmark.svg)"></i></button></div>
+      <h1 id="name">Heart</h1>
+      <div class="badge" id="system">Cardiovascular system</div>
+      <div class="tabs"><button id="overview" aria-pressed="true">Overview</button><button id="parts" aria-pressed="false">Parts</button></div>
+      <div id="picked" hidden></div><div id="description"></div>
+      <div id="components" hidden></div>
+      <div id="notice" role="status"></div>
+    </div>
+    <a class="button" href="{% url 'practice' %}"><i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Start practice <i style="--i:url(/static/learning/icons/arrow-right.svg)"></i></a>
+  </aside>
+  <div class="mobile-tabs"><button data-panel="explore">Explore</button><button data-panel="model" aria-pressed="true">3D view</button><button data-panel="info">Details</button></div>
+</div>
+<dialog><form method="dialog"><button class="ic" aria-label="Close"><i style="--i:url(/static/learning/icons/x.svg)"></i></button></form>
+<h2>About this atlas</h2>
+<p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>.</p>
+<p>The <a href="https://github.com/ashemag/human-atlas">Human Atlas project</a> simplified and packaged this adult male reference. MEDVED regrouped the meshes, revised display categories, added shading and rendered previews. Some systems and structures are partial. Colours distinguish parts for study. This atlas is for education only.</p>
+<p><a href="{% static 'learning/models/ATTRIBUTION.md' %}">Dataset credits</a> · <a href="{% static 'learning/third-party.txt' %}">Software licences</a></p></dialog>
+{% if sample %}<noscript><a href="{% url 'lesson' sample.pk %}">{{ sample.title }}</a></noscript>{% endif %}
+{% csrf_token %}{{ topics|json_script:"topics" }}{{ saved|json_script:"bookmarks" }}
+<script type="module" src="{% static 'learning/atlas.bundle.js' %}"></script>
+{% endblock %}

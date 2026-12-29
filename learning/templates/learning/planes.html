@@ -1,0 +1,34 @@
+<fieldset class="planes">
+  <legend class="sr">Choose an anatomical plane</legend>
+  <label><input type="radio" name="view" value="s" checked><span><b>Sagittal</b>Left and right</span><span class="icon" aria-hidden="true">◧</span></label>
+  <label><input type="radio" name="view" value="f"><span><b>Frontal</b>Front and back · Side view</span><span class="icon" aria-hidden="true">◩</span></label>
+  <label><input type="radio" name="view" value="t"><span><b>Transverse</b>Upper and lower</span><span class="icon" aria-hidden="true">⬒</span></label>
+</fieldset>
+<figure>
+  <svg viewBox="0 0 480 520" role="img" aria-label="Body with the selected plane highlighted">
+    <defs>
+      <linearGradient id="body"><stop stop-color="#84b7b7"/><stop offset=".44" stop-color="#eaf7f2"/><stop offset="1" stop-color="#9ec7c5"/></linearGradient>
+      <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#04d3b1" stop-opacity=".52"/><stop offset="1" stop-color="#00867f" stop-opacity=".22"/></linearGradient>
+      <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#75aaa7" opacity=".35"/></pattern>
+      <g id="half" stroke="#487d83" stroke-width="1.1" stroke-linejoin="round">
+        <path fill="url(#body)" d="M240 45Q217 45 217 68L218 77Q212 73 215 84L220 91L224 99L224 109Q217 117 196 121Q178 124 177 144L170 167Q165 175 165 189L157 205Q151 213 149 230L141 265L132 279Q124 302 129 297L138 282L134 310Q135 316 138 310L143 289L141 313Q143 318 145 312L149 290L149 310Q152 314 153 305L155 289L156 302Q159 307 160 297L160 278L156 267Q179 232 180 210L193 183L202 157Q205 174 210 184L211 211Q201 238 202 250Q195 280 203 310L211 348Q205 369 211 391L220 441L218 450L204 466Q201 474 218 472L234 466L233 443Q239 394 233 369L235 350L240 275" />
+        <path fill="none" opacity=".66" d="M240 105Q231 105 224 97M224 108L237 129L217 124L201 126M198 122Q179 144 204 159Q225 169 238 157L239 134M179 154Q192 151 196 139M169 188Q185 182 190 151M166 190L176 205L185 198M157 211L151 264L159 246L174 209M141 265L156 268M210 184L218 173L221 204L212 215M221 174Q224 166 238 167M221 187Q230 181 238 182M221 200Q227 195 238 196M212 220L236 240M204 240Q219 242 240 272M208 252Q233 302 230 334L219 347L211 339M204 265Q206 306 222 328M214 353Q216 364 228 358L224 371L218 368M214 370Q212 385 224 410L226 440M231 433L228 383M219 447L232 447M222 75L235 76M224 81L233 81M232 94L240 95"/>
+      </g>
+    </defs>
+    <rect width="480" height="520" fill="url(#grid)"/>
+    <ellipse cx="240" cy="472" rx="86" ry="9" fill="#338d84" opacity=".12"/>
+    <g class="sheet s"><path d="M240 48L303 16V457L240 489Z"/></g>
+    <g class="sheet f"><path d="M240 48L303 16V457L240 489Z"/></g>
+    <g class="sheet t"><path d="M55 242L137 196H425L343 242Z"/></g>
+    <g class="front-view"><use href="#half"/><use href="#half" transform="translate(480 0) scale(-1 1)"/></g>
+    <g class="f" stroke="#487d83" stroke-width="1.1">
+      <path fill="url(#body)" d="M227 112L226 104L214 103L211 89L204 87L211 76C210 39 257 33 265 66Q269 81 255 96L254 110Q279 145 266 196Q263 210 275 242Q285 269 260 320L253 350Q271 381 250 420L249 452Q254 468 247 472H201Q193 466 206 461L227 448L222 386Q214 359 215 347Q203 278 211 243L207 206L212 181Q193 150 222 124Z"/>
+      <path fill="none" d="M211 76L223 75M214 80H220M213 94H219M226 104L236 100M237 79Q247 68 246 84L241 90M216 346Q234 358 246 349M225 361L234 437M227 448Q238 452 245 446M219 302L245 326M231 112L243 123"/>
+      <path fill="url(#body)" d="M232 136Q247 114 259 139L253 206Q255 227 236 273L235 307Q227 314 222 299L222 276L218 287L215 281L222 263L228 209Z"/>
+    </g>
+    <g class="sheet s"><path d="M240 48V489L177 516V80Z"/><path class="cut" d="M240 48V489"/></g>
+    <g class="sheet f"><path d="M240 48V489L177 516V80Z"/><path class="cut" d="M240 48V489"/></g>
+    <g class="sheet t"><path d="M55 242H343L302 265H14Z"/><path class="cut" d="M55 242H343"/></g>
+  </svg>
+  <figcaption><span class="s">Sagittal plane</span><span class="f">Frontal plane</span><span class="t">Transverse plane</span></figcaption>
+</figure>

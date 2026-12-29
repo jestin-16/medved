@@ -1,0 +1,16 @@
+{
+  "name": "medved-atlas",
+  "private": true,
+  "scripts": {
+    "build": "esbuild frontend/atlas.js --bundle --format=esm --minify --legal-comments=linked --outfile=learning/static/learning/atlas.bundle.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "lucide-static": "0.545.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "prettier": "3.6.2"
+  }
+}

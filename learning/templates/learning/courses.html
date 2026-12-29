@@ -1,0 +1,20 @@
+{% extends 'learning/base.html' %}
+{% block title %}My courses{% endblock %}
+{% block content %}
+<section class="paper">
+<div class="kicker">{{ user.username }}</div><h1>My courses</h1>
+{% if user.is_staff %}<a href="{% url 'admin:index' %}">Manage lessons ↗</a>{% endif %}
+{% for course in teaching %}
+<h2>Teaching · {{ course }}</h2>
+{% for l in course.lessons.all %}<p><a href="{% url 'lesson' l.pk %}">{{ l.title }}</a> · <a href="{% url 'report' l.pk %}">Report</a></p>{% empty %}No published lessons.{% endfor %}
+{% endfor %}
+{% for course in courses %}
+<h2>{{ course }}</h2>
+{% for l in course.lessons.all %}<p><a href="{% url 'lesson' l.pk %}">{{ l.title }}</a></p>{% empty %}No published lessons.{% endfor %}
+{% empty %}{% if not teaching %}<p>No enrolments yet. <a href="{% url 'library' %}">Browse open courses</a> or ask your administrator for access.</p>{% endif %}{% endfor %}
+{% if attempts %}<h2>Recent results</h2>
+{% for a in attempts %}<p><a href="{% url 'result' a.pk %}">{{ a.lesson.title }} · {{ a.score }}/{{ a.answers|length }}</a> · {{ a.created|date:"j M, H:i" }}</p>{% endfor %}{% endif %}
+{% if runs %}<h2>3D practice history</h2>{% for run in runs %}<details><summary>{{ run.score }}/5 · {{ run.created|date:"j M Y, H:i" }}</summary>{% for a in run.answers %}<p><a href="{% url 'home' %}?model={{ a.key }}">{{ a.title }}</a> · {% if a.passed %}Correct{% else %}You chose {{ a.selected }}{% endif %}</p>{% endfor %}</details>{% endfor %}{% endif %}
+<p><a href="{% url 'practice' %}">Practise 3D identification →</a></p>
+</section>
+{% endblock %}

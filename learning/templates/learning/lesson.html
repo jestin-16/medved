@@ -1,0 +1,17 @@
+{% extends 'learning/base.html' %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<article class="lesson {% if lesson.planes_diagram %}illustrated{% endif %}">
+  <div class="intro">
+    <div class="kicker">{{ lesson.course }} {% if lesson.public_sample %}<span> / </span> Sample lesson{% endif %}</div>
+    <h1>{{ lesson.title }}</h1>
+    {{ lesson.body|linebreaks }}
+  </div>
+  {% if lesson.planes_diagram %}{% include "learning/planes.html" %}{% endif %}
+  <div class="actions">
+    {% if lesson.atlas_topic %}<a href="{% url 'home' %}?model={{ lesson.atlas_topic }}">Explore {{ lesson.get_atlas_topic_display }} in 3D →</a>{% endif %}
+    {% if lesson.questions.exists %}<a class="button" href="{% url 'quiz' lesson.pk %}">Start quiz <span aria-hidden="true">→</span></a>{% endif %}
+    {% if lesson.source_url %}<a class="source" href="{{ lesson.source_url }}">Lesson source ↗</a>{% endif %}
+  </div>
+</article>
+{% endblock %}

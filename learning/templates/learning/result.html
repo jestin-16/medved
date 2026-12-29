@@ -1,0 +1,15 @@
+{% extends 'learning/base.html' %}
+{% block title %}Quiz results{% endblock %}
+{% block content %}
+<section class="paper">
+<div class="kicker">{{ lesson.title }}</div>
+<h1>{{ score }} of {{ answers|length }} correct</h1>
+{% if saved %}<a href="{% url 'courses' %}">View saved results →</a>{% endif %}
+{% for a in answers %}
+<div class="review"><h3>{{ forloop.counter }}. {{ a.prompt }}</h3>
+{% if a.passed %}<strong>Correct · {{ a.selected }}</strong>{% else %}You chose {{ a.selected }}. <strong>Answer: {{ a.correct }}</strong>{% endif %}
+<p>{{ a.explanation }}</p></div>
+{% endfor %}
+<div class="actions"><a class="button" href="{% url 'quiz' lesson.pk %}">Try again</a><a href="{% url 'lesson' lesson.pk %}">Review lesson</a></div>
+</section>
+{% endblock %}

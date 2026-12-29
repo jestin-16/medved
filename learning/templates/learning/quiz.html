@@ -1,0 +1,17 @@
+{% extends 'learning/base.html' %}
+{% block title %}Practice quiz{% endblock %}
+{% block content %}
+<section class="paper">
+<a href="{% url 'lesson' lesson.pk %}">← {{ lesson.title }}</a>
+<h1>Practice quiz</h1>
+{% if form.fields %}
+<p>{% if enrolled %}Your result will appear in My courses.{% else %}Practice mode. Your score won’t be saved.{% endif %}</p>
+<form method="post">{% csrf_token %}
+{% for field in form %}
+<fieldset><legend>{{ forloop.counter }}. {{ field.label }}</legend>{{ field.errors }}{{ field }}</fieldset>
+{% endfor %}
+<button>Check answers</button>
+</form>
+{% else %}<p>This lesson has no questions yet.</p>{% endif %}
+</section>
+{% endblock %}
