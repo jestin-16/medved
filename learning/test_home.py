@@ -3,6 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from .atlas import TOPICS
+from .models import Course, Lesson, Simulation
 
 
 class LandingTests(TestCase):
@@ -29,3 +30,26 @@ class LandingTests(TestCase):
         self.assertContains(page, 'href="{}">My dashboard'.format(reverse("dashboard")))
         self.assertContains(page, reverse("faculty_apply"))
         self.assertNotContains(page, 'class="join"')
+
+    def test_guest_home_only_previews_published_public_samples(self):
+        teacher = get_user_model().objects.create_user(username="teacher")
+        course = Course.objects.create(title="3D anatomy foundations", instructor=teacher)
+        for title, published, public in (
+            ("Draft case", False, True),
+            ("Private case", True, False),
+            ("Public case", True, True),
+        ):
+            for model in (Lesson, Simulation):
+                model.objects.create(
+                    course=course,
+                    title=title,
+                    published=published,
+                    public_sample=public,
+                )
+
+        with self.assertNumQueries(7):
+            page = self.client.get(reverse("home"))
+        self.assertEqual(page.context["sample"].title, "Public case")
+        self.assertEqual(page.context["sample_simulation"].title, "Public case")
+        self.assertNotContains(page, "Draft case")
+        self.assertNotContains(page, "Private case")

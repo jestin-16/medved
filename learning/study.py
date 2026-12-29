@@ -5,7 +5,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.db import IntegrityError, transaction
-from django.db.models import Prefetch, Q
+from django.db.models import Q
 from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -27,6 +27,7 @@ from .models import (
     FacultyApplication,
     Lesson,
     PracticeRun,
+    Question,
     RoleAuditEntry,
     Simulation,
 )
@@ -41,50 +42,218 @@ def home(request):
     if "model" in request.GET:
         return redirect(f"{reverse('atlas')}?{request.GET.urlencode()}")
 
-    published_lessons = Prefetch(
-        "lessons",
-        queryset=Lesson.objects.filter(published=True).order_by("pk"),
-    )
+    courses = Course.objects.only("title")
     foundations = (
-        Course.objects.filter(title="3D anatomy foundations")
-        .prefetch_related(published_lessons)
-        .first()
+        courses.filter(title="3D anatomy foundations").first()
+        or courses.filter(open_enrolment=True).first()
     )
-    if foundations is None:
-        foundations = (
-            Course.objects.filter(open_enrolment=True)
-            .prefetch_related(published_lessons)
-            .first()
-        )
-    foundations_enrolled = (
-        bool(
-            foundations
-            and request.user.is_authenticated
-            and foundations.students.filter(pk=request.user.pk).exists()
-        )
-    )
-    sample = (
-        Lesson.objects.filter(public_sample=True, published=True)
-        .select_related("course")
-        .first()
-    )
+    sample = Lesson.objects.filter(public_sample=True, published=True).only("title").first()
     featured_keys = ["heart", "brain", "skull"]
     featured_models = [
         {"key": key, **TOPICS[key]}
         for key in featured_keys
         if key in TOPICS
     ]
+
+    counts = atlas_counts()
+    sys_totals = counts["by_system"]
+    body_systems = [
+        {
+            "key": "heart",
+            "atlas_model": "heart",
+            "name": "Cardiovascular",
+            "tag": "Circulation & chambers",
+            "description": "Inspect the four cardiac chambers, aortic arch, pulmonary trunk, and major systemic vessels.",
+            "parts": sys_totals.get("cardiac", 0)
+            + sys_totals.get("arterial", 0)
+            + sys_totals.get("venous", 0),
+            "image": "learning/thumbs/heart.webp",
+            "sub_links": [("heart", "Heart"), ("aorta", "Aorta")],
+            "tint": "rose",
+        },
+        {
+            "key": "brain",
+            "atlas_model": "brain",
+            "name": "Nervous",
+            "tag": "Central pathways",
+            "description": "Explore cortical gyri, parietal lobules, cerebellum, and brainstem spatial relationships.",
+            "parts": sys_totals.get("nervous", 0),
+            "image": "learning/thumbs/brain.webp",
+            "sub_links": [("brain", "Brain")],
+            "tint": "plum",
+        },
+        {
+            "key": "skeletal",
+            "atlas_model": "skull",
+            "name": "Skeletal",
+            "tag": "Structural framework",
+            "description": "Study cranial bones, thoracic cage, vertebral column, pelvis, and limb articulations.",
+            "parts": sys_totals.get("skeletal", 0),
+            "image": "learning/thumbs/skull.webp",
+            "sub_links": [
+                ("skull", "Skull"),
+                ("ribs", "Rib cage"),
+                ("spine", "Spine"),
+                ("pelvis", "Pelvis"),
+                ("hand", "Hand"),
+                ("femur", "Femur"),
+            ],
+            "tint": "sand",
+        },
+        {
+            "key": "lungs",
+            "atlas_model": "lungs",
+            "name": "Respiratory",
+            "tag": "Airway branching",
+            "description": "Trace the trachea into main and segmental bronchi alongside pulmonary vasculature.",
+            "parts": sys_totals.get("respiratory", 0),
+            "image": "learning/thumbs/lungs.webp",
+            "sub_links": [("lungs", "Pulmonary tree")],
+            "tint": "cyan",
+        },
+        {
+            "key": "stomach",
+            "atlas_model": "stomach",
+            "name": "Digestive",
+            "tag": "Visceral organs",
+            "description": "Examine the stomach curvatures, pancreatic head and tail, and internal hepatic segments.",
+            "parts": sys_totals.get("digestive", 0),
+            "image": "learning/thumbs/stomach.webp",
+            "sub_links": [
+                ("stomach", "Stomach"),
+                ("liver", "Liver"),
+                ("pancreas", "Pancreas"),
+            ],
+            "tint": "amber",
+        },
+        {
+            "key": "muscular",
+            "atlas_model": "muscular",
+            "name": "Muscular",
+            "tag": "Full-body musculature",
+            "description": "Review superficial and deep skeletal muscle groups mapped across the trunk and limbs.",
+            "parts": sys_totals.get("muscular", 0),
+            "image": "learning/thumbs/muscular.webp",
+            "sub_links": [("muscular", "Full muscular layer")],
+            "tint": "coral",
+        },
+    ]
+
+    extra_systems = [
+        ("kidneys", "Urinary", "Kidneys", sys_totals.get("urinary", 0)),
+        ("eye", "Sensory", "Left eye", sys_totals.get("sensory", 0)),
+        ("spleen", "Lymphatic", "Spleen", sys_totals.get("lymphatic", 0)),
+    ]
+
+    simulations = Simulation.objects.filter(published=True)
+    platform_stats = {
+        "lessons": Lesson.objects.filter(published=True).count(),
+        "courses": courses.count(),
+        "simulations": simulations.count(),
+    }
+    sample_simulation = (
+        simulations.filter(public_sample=True).only("title").order_by("pk").first()
+    )
+
+    # Public-sample MCQs for Section G interactive preview (never leak private-course questions)
+    sample_mcq_qs = list(
+        Question.objects.filter(
+            lesson__published=True,
+            lesson__public_sample=True,
+            question_type=Question.TYPE_MCQ,
+        )
+        .select_related("lesson")
+        .order_by("pk")[:3]
+    )
+    sample_quiz = [
+        {
+            "id": q.pk,
+            "topic": q.lesson.title,
+            "objective": q.objective,
+            "prompt": q.prompt,
+            "choices": [
+                {"key": "A", "label": q.option_a},
+                {"key": "B", "label": q.option_b},
+                {"key": "C", "label": q.option_c},
+            ],
+            "correct": q.correct,
+            "explanation": q.explanation,
+            "plane": (
+                "transverse"
+                if "transverse" in q.objective.lower()
+                or "upper and lower" in q.prompt.lower()
+                else "sagittal"
+                if "sagittal" in q.objective.lower()
+                or "left and right" in q.prompt.lower()
+                else "frontal"
+                if "frontal" in q.objective.lower()
+                or "front and back" in q.prompt.lower()
+                else ""
+            ),
+        }
+        for q in sample_mcq_qs
+    ]
+    if not sample_quiz:
+        sample_quiz = [
+            {
+                "id": 0,
+                "topic": "Heart",
+                "objective": "Identify the primary systemic outflow vessel",
+                "prompt": "Which great vessel carries oxygenated blood from the left ventricle into systemic circulation?",
+                "choices": [
+                    {"key": "A", "label": "Pulmonary trunk"},
+                    {"key": "B", "label": "Aorta"},
+                    {"key": "C", "label": "Superior vena cava"},
+                ],
+                "correct": "B",
+                "explanation": "The aorta rises from the left ventricle, arches superiorly, and descends through the thorax and abdomen to supply the systemic circulation.",
+                "plane": "",
+            },
+            {
+                "id": 1,
+                "topic": "Skull",
+                "objective": "Recognise cranial and facial bones",
+                "prompt": "Which skull bone is movable and forms the lower jaw?",
+                "choices": [
+                    {"key": "A", "label": "Mandible"},
+                    {"key": "B", "label": "Frontal bone"},
+                    {"key": "C", "label": "Parietal bone"},
+                ],
+                "correct": "A",
+                "explanation": "The mandible is the only movable bone of the skull, forming the framework of the lower jaw.",
+                "plane": "",
+            },
+            {
+                "id": 2,
+                "topic": "Brain",
+                "objective": "Locate posterior cranial fossa structures",
+                "prompt": "Which region sits beneath the cerebral hemispheres at the back of the brain?",
+                "choices": [
+                    {"key": "A", "label": "Frontal gyrus"},
+                    {"key": "B", "label": "Cerebellum"},
+                    {"key": "C", "label": "Parietal lobule"},
+                ],
+                "correct": "B",
+                "explanation": "The cerebellum lies posteriorly beneath the cerebral hemispheres and helps coordinate movement and balance.",
+                "plane": "",
+            },
+        ]
+
     return render(
         request,
         "learning/home.html",
         {
             "featured_models": featured_models,
-            "counts": atlas_counts(),
+            "counts": counts,
             "preview": preview_data(featured_keys),
             "foundations": foundations,
-            "foundations_enrolled": foundations_enrolled,
             "sample": sample,
             "topic_count": len(TOPICS),
+            "body_systems": body_systems,
+            "extra_systems": extra_systems,
+            "platform_stats": platform_stats,
+            "sample_simulation": sample_simulation,
+            "sample_quiz": sample_quiz,
         },
     )
 

@@ -1,6 +1,7 @@
 """Study views and reading links. Keys match the offline geometry packer."""
 
 import json
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
@@ -169,9 +170,12 @@ def preview_data(keys):
 @lru_cache(maxsize=1)
 def atlas_counts():
     parts = _atlas_data()["parts"]
+    by_system = Counter(part[1] for part in parts.values())
     return {
         "meshes": f"{len(parts):,}",
-        "systems": len({part[1] for part in parts.values()}),
+        "meshes_raw": len(parts),
+        "systems": len(by_system),
+        "by_system": by_system,
     }
 
 
