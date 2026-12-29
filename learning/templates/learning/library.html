@@ -13,7 +13,7 @@
 <h2>3D study guides</h2>
 <div class="guides">
 {% for key,t in topics.items %}
-<a href="{% url 'home' %}?model={{ key }}"><img loading="lazy" src="{% static 'learning/thumbs/' %}{{ key }}.webp" alt=""><small>{{ t.system }}</small><h3>{{ t.title }}</h3><p>{{ t.tip }}</p></a>
+<a href="{% url 'atlas' %}?model={{ key }}"><img loading="lazy" src="{% static 'learning/thumbs/' %}{{ key }}.webp" alt=""><small>{{ t.system }}</small><h3>{{ t.title }}</h3><p>{{ t.tip }}</p></a>
 {% endfor %}
 </div>
 {% endblock %}

@@ -49,6 +49,20 @@ class AtlasTests(TestCase):
         cls.other = get_user_model().objects.create_user("other")
         call_command("seed_atlas")
 
+    def test_homepage_and_atlas_redirect(self):
+        home_resp = self.client.get("/")
+        self.assertEqual(home_resp.status_code, 200)
+        self.assertContains(home_resp, "Explore anatomy in 3D")
+        self.assertContains(home_resp, "3D anatomy foundations")
+        self.assertNotContains(home_resp, "atlas.bundle.js")
+
+        redir = self.client.get("/?model=heart")
+        self.assertRedirects(redir, "/atlas/?model=heart")
+
+        atlas_resp = self.client.get("/atlas/")
+        self.assertEqual(atlas_resp.status_code, 200)
+        self.assertContains(atlas_resp, "atlas.bundle.js")
+
     def test_registration_with_guest_bookmark(self):
         self.client.post("/bookmarks/", {"key": "brain", "save": "1"})
         password = "Example-museum-3044"
@@ -81,7 +95,7 @@ class AtlasTests(TestCase):
         self.client.post("/bookmarks/", {"key": "body", "save": "0"})
         self.assertEqual(Bookmark.objects.count(), 4)
         self.client.force_login(self.other)
-        self.assertEqual(self.client.get("/").context["saved"], [])
+        self.assertEqual(self.client.get(reverse("atlas")).context["saved"], [])
 
     def test_closed_course_stays_private(self):
         self.client.force_login(self.student)

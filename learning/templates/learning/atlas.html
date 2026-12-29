@@ -39,3 +39,4 @@
 {% csrf_token %}{{ topics|json_script:"topics" }}{{ saved|json_script:"bookmarks" }}
 <script type="module" src="{% static 'learning/atlas.bundle.js' %}"></script>
 {% endblock %}
+{% block footer %}{% endblock %}

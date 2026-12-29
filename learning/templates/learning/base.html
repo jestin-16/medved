@@ -9,20 +9,73 @@
   <link rel="icon" href="{% static 'learning/mark.svg' %}">
 </head>
 <body class="page-{{ request.resolver_match.url_name }}">
-<header><nav>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><nav aria-label="Primary">
   <a class="brand" href="{% url 'home' %}"><img src="{% static 'learning/mark.svg' %}" width="35" height="35" alt="">MEDVED</a>
-  <div class="links">
-    <a href="{% url 'home' %}" class="atlasNav"><i style="--i:url(/static/learning/icons/box.svg)"></i>3D Atlas</a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-links" aria-label="Toggle navigation menu">
+    <i style="--i:url(/static/learning/icons/list.svg)"></i>
+  </button>
+  <div class="links" id="primary-links">
+    <a href="{% url 'atlas' %}" class="atlasNav"><i style="--i:url(/static/learning/icons/box.svg)"></i>3D Atlas</a>
     <a href="{% url 'library' %}" class="libNav"><i style="--i:url(/static/learning/icons/book-open.svg)"></i>Study library</a>
     <a href="{% url 'practice' %}" class="practiceNav"><i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Practice</a>
     {% if user.is_authenticated %}<a href="{% url 'courses' %}" class="courseNav"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>My courses</a>{% endif %}
   </div>
+  <div class="nav-auth">
   {% if user.is_authenticated %}
     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Sign out</button></form>
   {% else %}
     <a class="login" href="{% url 'login' %}"><i style="--i:url(/static/learning/icons/user-round.svg)"></i>Sign in</a>
   {% endif %}
+  </div>
 </nav></header>
-<main>{% block content %}{% endblock %}</main>
+<main id="main-content">{% block content %}{% endblock %}</main>
+{% block footer %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="{% url 'home' %}"><img src="{% static 'learning/mark.svg' %}" width="28" height="28" alt="">MEDVED</a>
+      <p>Interactive anatomy and structured assessment for medical, nursing and allied health education.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="{% url 'atlas' %}">3D Anatomy Atlas</a></li>
+          <li><a href="{% url 'library' %}">Study library</a></li>
+          <li><a href="{% url 'practice' %}">3D Identification Practice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'courses' %}">My courses</a></li>
+          {% else %}
+            <li><a href="{% url 'login' %}">Sign in</a></li>
+            <li><a href="{% url 'signup' %}">Create account</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div>
+        <h3>Credits &amp; Licences</h3>
+        <p class="footer-credits">3D geometry from BodyParts3D, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) via <a href="https://github.com/ashemag/human-atlas" target="_blank" rel="noopener">Human Atlas</a>. Educational use only.</p>
+        <p class="footer-credits"><a href="{% static 'learning/models/ATTRIBUTION.md' %}">Dataset credits</a> · <a href="{% static 'learning/third-party.txt' %}">Software licences</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+{% endblock %}
+<script>
+(function(){
+  const btn = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.site-header nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function(){
+    const open = nav.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
 </body>
 </html>

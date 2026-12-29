@@ -20,7 +20,7 @@
 <div class="kicker">3D practice · Round complete</div><h1>{{ game.score }} of 5 correct</h1>
 <p>Open any model to review it in the atlas.</p>
 {% for a in game.answers %}
-<a class="model" href="{% url 'home' %}?model={{ a.key }}"><img src="{% static 'learning/thumbs/' %}{{ a.key }}.webp" alt=""><span>{{ a.title }}<small>{% if a.passed %}Correct{% else %}You chose {{ a.selected }}{% endif %}</small></span>→</a>
+<a class="model" href="{% url 'atlas' %}?model={{ a.key }}"><img src="{% static 'learning/thumbs/' %}{{ a.key }}.webp" alt=""><span>{{ a.title }}<small>{% if a.passed %}Correct{% else %}You chose {{ a.selected }}{% endif %}</small></span>→</a>
 {% endfor %}
 <form method="post">{% csrf_token %}<button name="restart" value="1">New round →</button></form>
 </section>

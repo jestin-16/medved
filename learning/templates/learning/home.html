@@ -1,0 +1,171 @@
+{% extends 'learning/base.html' %}{% load static %}
+{% block title %}Interactive 3D Anatomy & Medical Education{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="kicker">Medical, nursing &amp; allied health education</div>
+    <h1 id="hero-title">Explore anatomy in 3D</h1>
+    <p class="hero-lead">Inspect {{ topic_count }} curated anatomical study views, isolate structures across body systems, review lessons with faculty-written feedback, and practise identification in your browser.</p>
+    <div class="hero-actions">
+      <a class="button" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Explore atlas <i style="--i:url(/static/learning/icons/arrow-right.svg)"></i></a>
+      {% if user.is_authenticated %}
+        <a class="button secondary" href="{% url 'courses' %}"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Go to dashboard</a>
+      {% else %}
+        <a class="button secondary" href="{% url 'signup' %}">Create account</a>
+        <a class="button ghost" href="{% url 'login' %}">Sign in</a>
+      {% endif %}
+    </div>
+    <p class="hero-note">Guest browsing supported · Save bookmarks and sign in anytime to keep your models and quiz scores.</p>
+  </div>
+
+  <div class="hero-preview" aria-label="Interactive anatomy preview selector">
+    {% with initial=featured_models.0 %}
+    <div class="preview-card">
+      <div class="preview-head">
+        <span class="badge" id="preview-system">{{ initial.system }} system</span>
+        <span class="preview-location" id="preview-location">{{ initial.location }}</span>
+      </div>
+      <div class="preview-stage">
+        <img id="preview-image" src="{% static 'learning/thumbs/' %}{{ initial.key }}.webp" alt="{{ initial.title }} 3D anatomy preview" width="420" height="420">
+      </div>
+      <div class="preview-body">
+        <h2 id="preview-title">{{ initial.title }}</h2>
+        <p id="preview-overview">{{ initial.overview }}</p>
+        <div class="preview-footer">
+          <a id="preview-link" class="button" href="{% url 'atlas' %}?model={{ initial.key }}">Open {{ initial.title|lower }} in 3D <i style="--i:url(/static/learning/icons/arrow-right.svg)"></i></a>
+        </div>
+      </div>
+      <div class="preview-switcher" role="group" aria-label="Select anatomy preview">
+        {% for item in featured_models %}
+          <button type="button"
+            class="preview-tab"
+            data-key="{{ item.key }}"
+            data-title="{{ item.title }}"
+            data-system="{{ item.system }} system"
+            data-location="{{ item.location }}"
+            data-overview="{{ item.overview }}"
+            data-img="{% static 'learning/thumbs/' %}{{ item.key }}.webp"
+            data-href="{% url 'atlas' %}?model={{ item.key }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+            <img src="{% static 'learning/thumbs/' %}{{ item.key }}.webp" alt="" width="36" height="36">
+            <span>{{ item.title }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endwith %}
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="study-paths-title">
+  <div class="section-head">
+    <div class="kicker">Structured learning</div>
+    <h2 id="study-paths-title">Study paths and practice</h2>
+  </div>
+
+  <div class="home-grid">
+    <article class="home-card">
+      <div class="card-kicker">Featured course</div>
+      {% if foundations %}
+        <h3>{{ foundations.title }}</h3>
+        <p>{% if foundations.open_enrolment %}Open-enrolment course{% else %}Course{% endif %} with {{ foundations.lessons.all|length }} published 3D lesson{{ foundations.lessons.all|length|pluralize }} and graded objective checks.</p>
+        <ul class="mini-list">
+          {% for l in foundations.lessons.all|slice:":4" %}
+            <li>
+              {% if foundations_enrolled %}
+                <a href="{% url 'lesson' l.pk %}">{{ l.title }}</a>
+              {% elif l.public_sample %}
+                <a href="{% url 'lesson' l.pk %}">{{ l.title }}</a>
+              {% else %}
+                <span>{{ l.title }}</span>
+              {% endif %}
+            </li>
+          {% empty %}
+            <li class="muted-text">No published lessons yet.</li>
+          {% endfor %}
+        </ul>
+        <div class="card-actions">
+          {% if foundations_enrolled %}
+            <a class="button" href="{% url 'courses' %}">Open in dashboard</a>
+          {% elif user.is_authenticated and foundations.open_enrolment %}
+            <form method="post" action="{% url 'enrol' foundations.pk %}">{% csrf_token %}<button type="submit">Join course</button></form>
+          {% else %}
+            <a class="button" href="{% url 'library' %}">View in study library</a>
+          {% endif %}
+        </div>
+      {% else %}
+        <h3>Courses &amp; study library</h3>
+        <p>Browse available courses and curated 3D study guides in the study library.</p>
+        <div class="card-actions">
+          <a class="button" href="{% url 'library' %}">Open study library</a>
+        </div>
+      {% endif %}
+    </article>
+
+    <article class="home-card">
+      <div class="card-kicker">Public sample lesson</div>
+      {% if sample %}
+        <h3>{{ sample.title }}</h3>
+        <p>{{ sample.course.title }} · Read the illustrated guide and try the quiz right away without signing in.</p>
+        <div class="card-actions">
+          <a class="button" href="{% url 'lesson' sample.pk %}">Open sample lesson</a>
+          {% if sample.questions.exists %}
+            <a class="button ghost" href="{% url 'quiz' sample.pk %}">Try quiz</a>
+          {% endif %}
+        </div>
+      {% else %}
+        <h3>Guided lessons</h3>
+        <p>No public sample lesson is published right now. Sign in to open your enrolled courses or explore the 3D atlas.</p>
+        <div class="card-actions">
+          <a class="button" href="{% url 'library' %}">Browse library</a>
+        </div>
+      {% endif %}
+    </article>
+
+    <article class="home-card">
+      <div class="card-kicker">Self-study</div>
+      <h3>3D identification practice</h3>
+      <p>Rotate five randomly drawn anatomical models per round and test your recognition. Signed-in learners keep round history.</p>
+      <div class="card-actions">
+        <a class="button" href="{% url 'practice' %}">Start 5-model round</a>
+      </div>
+    </article>
+
+    <article class="home-card">
+      <div class="card-kicker">For educators</div>
+      <h3>Faculty access &amp; authoring</h3>
+      <p>Instructors can author lessons linked to 3D atlas topics, build objective-mapped quizzes, and review first-attempt reports.</p>
+      <div class="card-actions">
+        <a class="button secondary" href="{% url 'signup' %}">Apply for faculty access</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+(function(){
+  const tabs = document.querySelectorAll('.preview-tab');
+  if (!tabs.length) return;
+  const img = document.getElementById('preview-image');
+  const titleEl = document.getElementById('preview-title');
+  const sysEl = document.getElementById('preview-system');
+  const locEl = document.getElementById('preview-location');
+  const ovEl = document.getElementById('preview-overview');
+  const linkEl = document.getElementById('preview-link');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed', 'false'); });
+      tab.setAttribute('aria-pressed', 'true');
+      img.src = tab.dataset.img;
+      img.alt = tab.dataset.title + ' 3D anatomy preview';
+      titleEl.textContent = tab.dataset.title;
+      sysEl.textContent = tab.dataset.system;
+      locEl.textContent = tab.dataset.location;
+      ovEl.textContent = tab.dataset.overview;
+      linkEl.href = tab.dataset.href;
+      linkEl.childNodes[0].textContent = 'Open ' + tab.dataset.title.toLowerCase() + ' in 3D ';
+    });
+  });
+})();
+</script>
+{% endblock %}

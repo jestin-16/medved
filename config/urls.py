@@ -13,6 +13,7 @@ urlpatterns = [
     ),
     path("logout/", auth.LogoutView.as_view(), name="logout"),
     path("", study.home, name="home"),
+    path("atlas/", study.atlas, name="atlas"),
     path("library/", study.library, name="library"),
     path("signup/", study.signup, name="signup"),
     path("bookmarks/", study.bookmark, name="bookmark"),
