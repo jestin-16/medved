@@ -152,10 +152,15 @@ TOPICS = {
 
 
 @lru_cache(maxsize=1)
-def model_keys():
-    data = json.loads(
+def _atlas_data():
+    return json.loads(
         (Path(__file__).parent / "static/learning/models/atlas.json").read_text()
     )
+
+
+@lru_cache(maxsize=1)
+def model_keys():
+    data = _atlas_data()
     return (
         {"body"}
         | set(TOPICS)
@@ -163,3 +168,45 @@ def model_keys():
         | data["concepts"].keys()
         | {p[1] for p in data["parts"].values()}
     )
+
+
+def resolve_bookmark(key):
+    """Return display metadata for a saved model, system, part, or concept key."""
+    if key in TOPICS:
+        t = TOPICS[key]
+        return {
+            "key": key,
+            "title": t["title"],
+            "subtitle": f"{t['system']} system",
+            "thumb": f"learning/thumbs/{key}.webp",
+        }
+    if key == "body":
+        return {
+            "key": "body",
+            "title": "Full body",
+            "subtitle": "Combined systems",
+            "thumb": None,
+        }
+    data = _atlas_data()
+    if key in data["parts"]:
+        name, system = data["parts"][key][0], data["parts"][key][1]
+        return {
+            "key": key,
+            "title": name[:1].upper() + name[1:],
+            "subtitle": f"{system.capitalize()} · {key}",
+            "thumb": None,
+        }
+    if key in data["concepts"]:
+        name = data["concepts"][key]["name"]
+        return {
+            "key": key,
+            "title": name[:1].upper() + name[1:],
+            "subtitle": f"Concept · {key}",
+            "thumb": None,
+        }
+    return {
+        "key": key,
+        "title": f"{key.capitalize()} system",
+        "subtitle": "Body system",
+        "thumb": None,
+    }

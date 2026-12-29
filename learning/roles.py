@@ -114,14 +114,18 @@ def user_can_access_next(user, next_url):
         "admin_user_update",
         "admin_course_create",
         "admin_course_update",
+        "admin_course_roster",
         "admin_lesson_sample_toggle",
     }:
         return is_admin_user(user)
     if name in {
         "faculty_dashboard",
         "faculty_lesson_create",
+        "faculty_course_lesson_create",
         "faculty_lesson_edit",
         "faculty_lesson_questions",
+        "faculty_question_edit",
+        "faculty_question_delete",
     }:
         if not is_faculty_user(user):
             return False

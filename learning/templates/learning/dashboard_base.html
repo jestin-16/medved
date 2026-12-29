@@ -1,0 +1,50 @@
+{% extends 'learning/base.html' %}
+{% block content %}
+<div class="dash-shell">
+  <aside class="dash-nav" aria-label="Dashboard navigation">
+    <div class="dash-user">
+      <div class="kicker">{{ user_role_label }}</div>
+      <div class="dash-name">{{ user_display_name }}</div>
+    </div>
+    <nav class="dash-links" aria-label="Role sections">
+      {% if is_admin %}
+        <a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' or request.resolver_match.url_name == 'admin_course_roster' %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/layers.svg)"></i>Administrator console
+        </a>
+        <a href="{% url 'admin:index' %}">
+          <i style="--i:url(/static/learning/icons/external-link.svg)"></i>Django admin
+        </a>
+      {% endif %}
+      {% if is_faculty %}
+        <a href="{% url 'faculty_dashboard' %}" class="{% if 'faculty_' in request.resolver_match.url_name %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/book-open.svg)"></i>Faculty workspace
+        </a>
+      {% endif %}
+      <a href="{% url 'student_dashboard' %}" class="{% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}">
+        <i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Student learning
+      </a>
+      {% if not is_faculty %}
+        <a href="{% url 'faculty_apply' %}" class="{% if request.resolver_match.url_name == 'faculty_apply' %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/info.svg)"></i>Faculty application
+        </a>
+      {% endif %}
+      <a href="{% url 'account_profile' %}" class="{% if request.resolver_match.url_name == 'account_profile' %}active{% endif %}">
+        <i style="--i:url(/static/learning/icons/user-round.svg)"></i>Profile &amp; password
+      </a>
+      <hr class="dash-sep">
+      <a href="{% url 'atlas' %}">
+        <i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas
+      </a>
+      <a href="{% url 'library' %}">
+        <i style="--i:url(/static/learning/icons/library.svg)"></i>Study library
+      </a>
+      <a href="{% url 'practice' %}">
+        <i style="--i:url(/static/learning/icons/target.svg)"></i>3D Practice
+      </a>
+    </nav>
+  </aside>
+  <section class="dash-main">
+    {% block dash_content %}{% endblock %}
+  </section>
+</div>
+{% endblock %}

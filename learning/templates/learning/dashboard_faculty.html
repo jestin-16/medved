@@ -1,0 +1,119 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Faculty dashboard{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Faculty workspace</div>
+    <h1>Teaching &amp; assessment</h1>
+  </div>
+  <div class="card-actions">
+    {% if course_cards %}
+      <a class="button" href="{% url 'faculty_lesson_create' %}"><i style="--i:url(/static/learning/icons/plus.svg)"></i>New lesson</a>
+    {% endif %}
+    <a class="button secondary" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas</a>
+  </div>
+</div>
+
+<div class="stat-strip">
+  <div class="stat-box"><span>Assigned courses</span><strong>{{ stats.courses }}</strong></div>
+  <div class="stat-box"><span>Enrolled students</span><strong>{{ stats.students }}</strong></div>
+  <div class="stat-box"><span>Published lessons</span><strong>{{ stats.published }}</strong></div>
+  <div class="stat-box"><span>Draft lessons</span><strong>{{ stats.drafts }}</strong></div>
+  <div class="stat-box"><span>Quiz submissions</span><strong>{{ stats.submissions }}</strong></div>
+</div>
+
+<section class="dash-section" aria-labelledby="assigned-courses-heading">
+  <h2 id="assigned-courses-heading">Assigned courses</h2>
+  {% for card in course_cards %}
+    <article class="dash-card">
+      <div class="course-card-head">
+        <div>
+          <h3>{{ card.course.title }}</h3>
+          <p class="muted-text">{{ card.student_count }} enrolled student{{ card.student_count|pluralize }} · {% if card.course.open_enrolment %}Open enrolment{% else %}Private roster{% endif %}</p>
+        </div>
+        <a class="button secondary" href="{% url 'faculty_course_lesson_create' card.course.pk %}">Add lesson</a>
+      </div>
+      {% if card.lessons %}
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Lesson</th><th>Status</th><th>3D topic</th><th>Questions</th><th>Attempts</th><th>Actions</th></tr></thead>
+            <tbody>
+              {% for row in card.lessons %}
+                <tr>
+                  <td><strong>{{ row.lesson.title }}</strong>{% if row.lesson.public_sample %} <span class="pill pill-approved">Public sample</span>{% endif %}</td>
+                  <td>{% if row.lesson.published %}<span class="pill pill-published">Published</span>{% else %}<span class="pill pill-pending">Draft</span>{% endif %}</td>
+                  <td>{% if row.lesson.atlas_topic %}<a href="{% url 'atlas' %}?model={{ row.lesson.atlas_topic }}">{{ row.lesson.get_atlas_topic_display }}</a>{% else %}<span class="muted-text">None</span>{% endif %}</td>
+                  <td>{{ row.question_count }}</td>
+                  <td>{{ row.attempt_count }}</td>
+                  <td class="action-links">
+                    <a href="{% url 'faculty_lesson_edit' row.lesson.pk %}">Edit</a>
+                    · <a href="{% url 'faculty_lesson_questions' row.lesson.pk %}">Questions</a>
+                    · <a href="{% url 'lesson' row.lesson.pk %}{% if not row.lesson.published %}?preview=1{% endif %}">View</a>
+                    · <a href="{% url 'report' row.lesson.pk %}">Report</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty-note">No lessons in this course yet. <a href="{% url 'faculty_course_lesson_create' card.course.pk %}">Create the first lesson →</a></p>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="dash-card">
+      <h3>No courses assigned yet</h3>
+      <p>Your faculty account is approved, and an administrator must assign at least one course before you can author lessons or view student reports. In the meantime, you can explore the <a href="{% url 'atlas' %}">3D Atlas</a> or review public material in the <a href="{% url 'library' %}">Study library</a>.</p>
+    </div>
+  {% endfor %}
+</section>
+
+<div class="dash-grid-2">
+  <section class="dash-card" aria-labelledby="missed-obj-heading">
+    <h2 id="missed-obj-heading">Frequently missed objectives</h2>
+    <p class="section-note">Counted from each student’s first attempt per lesson.</p>
+    {% if frequently_missed %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Objective</th><th>Lesson</th><th>Missed</th></tr></thead>
+          <tbody>
+            {% for item in frequently_missed %}
+              <tr>
+                <td><strong>{{ item.objective }}</strong></td>
+                <td><a href="{% url 'report' item.lesson.pk %}">{{ item.lesson.title }}</a></td>
+                <td>{{ item.count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-note">No missed objectives recorded across your assigned courses yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="dash-card" aria-labelledby="recent-sub-heading">
+    <h2 id="recent-sub-heading">Recent submissions</h2>
+    {% if recent_submissions %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Student</th><th>Lesson</th><th>Attempt</th><th>Score</th><th>Submitted</th></tr></thead>
+          <tbody>
+            {% for row in recent_submissions %}
+              <tr>
+                <td>{{ row.attempt.student.username }}</td>
+                <td><a href="{% url 'report' row.attempt.lesson_id %}">{{ row.attempt.lesson.title }}</a></td>
+                <td>{% if row.number == 1 %}<span class="pill">First attempt</span>{% else %}<span class="pill pill-pending">Retake #{{ row.number }}</span>{% endif %}</td>
+                <td><strong>{{ row.attempt.score }}/{{ row.attempt.answers|length }}</strong></td>
+                <td>{{ row.attempt.created|date:"j M, H:i" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-note">No student quiz submissions yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

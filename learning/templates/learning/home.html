@@ -9,7 +9,7 @@
     <div class="hero-actions">
       <a class="button" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Explore atlas <i style="--i:url(/static/learning/icons/arrow-right.svg)"></i></a>
       {% if user.is_authenticated %}
-        <a class="button secondary" href="{% url 'courses' %}"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Go to dashboard</a>
+        <a class="button secondary" href="{% url 'dashboard' %}"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Go to dashboard</a>
       {% else %}
         <a class="button secondary" href="{% url 'signup' %}">Create account</a>
         <a class="button ghost" href="{% url 'login' %}">Sign in</a>
@@ -86,9 +86,9 @@
         </ul>
         <div class="card-actions">
           {% if foundations_enrolled %}
-            <a class="button" href="{% url 'courses' %}">Open in dashboard</a>
+            <a class="button" href="{% url 'dashboard' %}">Open in dashboard</a>
           {% elif user.is_authenticated and foundations.open_enrolment %}
-            <form method="post" action="{% url 'enrol' foundations.pk %}">{% csrf_token %}<button type="submit">Join course</button></form>
+            <form method="post" action="{% url 'enrol' foundations.pk %}"><input type="hidden" name="next" value="{% url 'student_dashboard' %}">{% csrf_token %}<button type="submit">Join course</button></form>
           {% else %}
             <a class="button" href="{% url 'library' %}">View in study library</a>
           {% endif %}
@@ -136,7 +136,11 @@
       <h3>Faculty access &amp; authoring</h3>
       <p>Instructors can author lessons linked to 3D atlas topics, build objective-mapped quizzes, and review first-attempt reports.</p>
       <div class="card-actions">
-        <a class="button secondary" href="{% url 'signup' %}">Apply for faculty access</a>
+        {% if user.is_authenticated %}
+          <a class="button secondary" href="{% url 'faculty_apply' %}">{% if is_faculty %}Open faculty workspace{% else %}Apply for faculty access{% endif %}</a>
+        {% else %}
+          <a class="button secondary" href="{% url 'signup_faculty' %}">Apply for faculty access</a>
+        {% endif %}
       </div>
     </article>
   </div>

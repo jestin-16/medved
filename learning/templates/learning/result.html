@@ -4,7 +4,7 @@
 <section class="paper">
 <div class="kicker">{{ lesson.title }}</div>
 <h1>{{ score }} of {{ answers|length }} correct</h1>
-{% if saved %}<a href="{% url 'courses' %}">View saved results →</a>{% endif %}
+{% if saved %}<a href="{% url 'student_dashboard' %}">View in student dashboard →</a> · <a href="{% url 'courses' %}">My courses</a>{% endif %}
 {% for a in answers %}
 <div class="review"><h3>{{ forloop.counter }}. {{ a.prompt }}</h3>
 {% if a.passed %}<strong>Correct · {{ a.selected }}</strong>{% else %}You chose {{ a.selected }}. <strong>Answer: {{ a.correct }}</strong>{% endif %}

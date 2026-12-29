@@ -1,0 +1,36 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}{% if mode == 'edit' %}Edit lesson{% else %}New lesson{% endif %}{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Faculty authoring</div>
+    <h1>{% if mode == 'edit' %}Edit: {{ lesson.title }}{% else %}Create lesson{% endif %}</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_dashboard' %}">← Back to faculty workspace</a>
+</div>
+
+<div class="dash-card form-card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="field-row">
+        {% if field.field.widget.input_type == 'checkbox' %}
+          <label class="checkbox-inline">{{ field }} {{ field.label }}</label>
+        {% else %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        {% endif %}
+        {{ field.errors }}
+        {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <div class="card-actions">
+      <button type="submit">{% if mode == 'edit' %}Save lesson{% else %}Create lesson &amp; add questions{% endif %}</button>
+      {% if mode == 'edit' %}
+        <a class="button secondary" href="{% url 'faculty_lesson_questions' lesson.pk %}">Manage questions ({{ lesson.questions.count }})</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'learning/base.html' %}
+{% block title %}Faculty registration{% endblock %}
+{% block content %}
+<section class="paper loginform">
+  <div class="kicker">Educator request</div>
+  <h1>Apply for faculty access</h1>
+  <p>Create your account with your institutional details. You will have learner access while an administrator reviews your request.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="field-row">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field.errors }}
+        {{ field }}
+        {% if field.help_text %}<div class="helptext">{{ field.help_text|safe }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit">Submit faculty application</button>
+  </form>
+  <p class="auth-links">Signing up as a learner? <a href="{% url 'signup_student' %}">Create student account</a> · <a href="{% url 'login' %}">Sign in</a></p>
+</section>
+{% endblock %}

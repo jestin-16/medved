@@ -1,0 +1,49 @@
+{% extends 'learning/base.html' %}
+{% block title %}Account & profile{% endblock %}
+{% block content %}
+<section class="paper">
+  <div class="kicker">Account settings · {{ user_role_label }}</div>
+  <h1>Profile &amp; security</h1>
+  <div class="account-grid">
+    <div class="loginform">
+      <h2>Personal details</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          <div class="field-row">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field.errors }}
+            {{ field }}
+          </div>
+        {% endfor %}
+        <button type="submit">Save changes</button>
+      </form>
+    </div>
+    <div class="account-side">
+      <div class="info-box">
+        <h3>Security</h3>
+        <p>Username: <strong>{{ user.username }}</strong></p>
+        <p>Role: <strong>{{ user_role_label }}</strong></p>
+        <div class="card-actions">
+          <a class="button secondary" href="{% url 'password_change' %}">Change password</a>
+          <a class="button ghost" href="{% url 'dashboard' %}">Back to dashboard</a>
+        </div>
+      </div>
+      <div class="info-box">
+        <h3>Faculty status</h3>
+        {% if is_faculty %}
+          <p>Approved teaching access is active on your account.</p>
+          <a href="{% url 'faculty_dashboard' %}">Open faculty dashboard →</a>
+        {% elif latest_application %}
+          <p>Latest application: <strong>{{ latest_application.get_status_display }}</strong> ({{ latest_application.institution }} · {{ latest_application.department }})</p>
+          <a href="{% url 'faculty_apply' %}">View application details →</a>
+        {% else %}
+          <p>Need authoring access to create lessons and view objective reports?</p>
+          <a href="{% url 'faculty_apply' %}">Apply for faculty access →</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

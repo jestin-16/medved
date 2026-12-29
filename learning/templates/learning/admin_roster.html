@@ -1,0 +1,59 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Roster · {{ course.title }}{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Course roster</div>
+    <h1>{{ course.title }}</h1>
+    <p class="muted-text">Instructor: {{ course.instructor.username }} · {% if course.open_enrolment %}Open enrolment{% else %}Private course{% endif %}</p>
+  </div>
+  <a class="button ghost" href="{% url 'admin_dashboard' %}">← Back to administrator console</a>
+</div>
+
+<div class="dash-grid-2">
+  <section class="dash-card">
+    <h2>Enrolled students ({{ students|length }})</h2>
+    {% if students %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Username</th><th>Name</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for s in students %}
+              <tr>
+                <td><strong>{{ s.username }}</strong></td>
+                <td>{{ s.profile.full_name|default:s.email }}</td>
+                <td>
+                  <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="remove">
+                    <input type="hidden" name="student_id" value="{{ s.pk }}">
+                    <button type="submit" class="plain danger-link">Remove</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-note">No students enrolled yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="dash-card">
+    <h2>Add student to roster</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add">
+      <div class="field-row">
+        <label for="add-username">Username</label>
+        <input id="add-username" name="username" list="candidate-users" class="form-control" placeholder="Enter exact username" required>
+        <datalist id="candidate-users">
+          {% for c in candidates %}<option value="{{ c.username }}">{% endfor %}
+        </datalist>
+      </div>
+      <button type="submit">Add to course</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,9 +1,30 @@
 {% extends 'learning/base.html' %}
 {% block title %}Create account{% endblock %}
 {% block content %}
-<section class="paper loginform"><h1>Create account</h1>
-<p>Save models and track your 3D practice results. Your instructor manages course enrolment.</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Create student account</button></form>
-<p>Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+<section class="paper auth-choice-wrap">
+  <div class="kicker">Registration</div>
+  <h1>Choose your account type</h1>
+  <p>Select the registration path that matches how you will use MEDVED. Guest 3D atlas bookmarks transfer automatically when you sign up.</p>
+  {% if user.is_authenticated %}
+    <div class="status-banner">
+      <strong>Signed in as {{ user_display_name }}</strong>
+      <p>You already have an account. Go to your <a href="{% url 'dashboard' %}">dashboard</a> or <a href="{% url 'faculty_apply' %}">check faculty access</a>.</p>
+    </div>
+  {% endif %}
+  <div class="choice-grid">
+    <article class="choice-card">
+      <div class="card-kicker">Learner</div>
+      <h2>Student account</h2>
+      <p>Immediate access to open courses, the 3D atlas, saved bookmarks, graded lessons, and personal progress tracking.</p>
+      <a class="button" href="{% url 'signup_student' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create student account</a>
+    </article>
+    <article class="choice-card">
+      <div class="card-kicker">Educator</div>
+      <h2>Faculty application</h2>
+      <p>Register with your institution and department. You receive learner access right away while an administrator reviews your teaching request.</p>
+      <a class="button secondary" href="{% url 'signup_faculty' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Apply as faculty</a>
+    </article>
+  </div>
+  <p class="auth-links">Already registered? <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign in</a></p>
 </section>
 {% endblock %}

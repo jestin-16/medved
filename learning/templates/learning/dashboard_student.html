@@ -1,0 +1,219 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Student dashboard{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Student dashboard</div>
+    <h1>Welcome, {{ user_display_name }}</h1>
+  </div>
+  <a class="button" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas</a>
+</div>
+
+{% if latest_application and not is_faculty %}
+  <div class="status-banner status-{{ latest_application.status }}">
+    <strong>Faculty application: {{ latest_application.get_status_display }}</strong>
+    <span> · {{ latest_application.institution }} ({{ latest_application.department }})</span>
+    <a href="{% url 'faculty_apply' %}">View details →</a>
+  </div>
+{% endif %}
+
+<section class="dash-card hero-dash-card" aria-labelledby="continue-heading">
+  <div class="card-kicker">Continue learning</div>
+  {% if continue_item %}
+    <h2 id="continue-heading">{{ continue_item.lesson.title }}</h2>
+    <p>{{ continue_item.course.title }}{% if continue_item.completed_all %} · All published lessons completed in your enrolled courses. Review this lesson or retake its quiz.{% else %} · Resume where you left off.{% endif %}</p>
+    <div class="card-actions">
+      <a class="button" href="{% url 'lesson' continue_item.lesson.pk %}">{% if continue_item.completed_all %}Review lesson{% else %}Continue lesson{% endif %} <i style="--i:url(/static/learning/icons/arrow-right.svg)"></i></a>
+      {% if continue_item.lesson.atlas_topic %}
+        <a class="button secondary" href="{% url 'atlas' %}?model={{ continue_item.lesson.atlas_topic }}">Open {{ continue_item.lesson.get_atlas_topic_display }} in 3D</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <h2 id="continue-heading">Start your anatomy study</h2>
+    <p>{% if course_cards %}Your enrolled courses do not have published lessons yet. Start a 3D identification round or explore the atlas while waiting for material.{% else %}You are not enrolled in any courses yet. Join an open course below or start your first 3D identification practice round.{% endif %}</p>
+    <div class="card-actions">
+      <a class="button" href="{% url 'practice' %}">Start first practice round <i style="--i:url(/static/learning/icons/arrow-right.svg)"></i></a>
+      <a class="button secondary" href="{% url 'library' %}">Browse study library</a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="dash-section" aria-labelledby="enrolled-heading">
+  <div class="section-row">
+    <div>
+      <h2 id="enrolled-heading">Enrolled courses</h2>
+      <p class="section-note">Progress counts published lessons completed when you submit their quiz or mark a reading lesson as completed.</p>
+    </div>
+  </div>
+  {% for card in course_cards %}
+    <article class="dash-card">
+      <div class="course-card-head">
+        <div>
+          <h3>{{ card.course.title }}</h3>
+          <p class="muted-text">Instructor: {{ card.course.instructor.profile.full_name|default:card.course.instructor.username }}</p>
+        </div>
+        <div class="progress-summary">
+          {% if card.total %}
+            <strong>{{ card.completed }} of {{ card.total }} lesson{{ card.total|pluralize }} ({{ card.percent }}%)</strong>
+            <div class="progress-bar" role="progressbar" aria-valuenow="{{ card.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ card.course.title }} progress"><span style="width:{{ card.percent }}%"></span></div>
+          {% else %}
+            <span class="pill">0 published lessons</span>
+          {% endif %}
+        </div>
+      </div>
+      {% if card.lessons %}
+        <div class="lesson-list">
+          {% for row in card.lessons %}
+            <div class="lesson-row">
+              <div>
+                <a href="{% url 'lesson' row.lesson.pk %}" class="lesson-title">{{ row.lesson.title }}</a>
+                <div class="lesson-meta">
+                  {% if row.completed %}<span class="pill pill-completed">Completed</span>
+                  {% elif row.viewed %}<span class="pill pill-pending">In progress</span>
+                  {% else %}<span class="pill">Not started</span>{% endif %}
+                  {% if row.lesson.atlas_topic %}
+                    <a href="{% url 'atlas' %}?model={{ row.lesson.atlas_topic }}">3D: {{ row.lesson.get_atlas_topic_display }}</a>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="lesson-row-actions">
+                <a class="button ghost" href="{% url 'lesson' row.lesson.pk %}">Open lesson</a>
+                {% if row.has_quiz %}
+                  <a class="button secondary" href="{% url 'quiz' row.lesson.pk %}">Take quiz</a>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-note">This course has no published lessons yet.</p>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="dash-card">
+      <p>No active enrolments yet. Private courses require instructor or administrator enrolment.</p>
+    </div>
+  {% endfor %}
+</section>
+
+{% if open_courses %}
+<section class="dash-section" aria-labelledby="open-courses-heading">
+  <h2 id="open-courses-heading">Available open courses</h2>
+  <div class="dash-grid-2">
+    {% for course in open_courses %}
+      <article class="dash-card">
+        <div class="card-kicker">Open enrolment</div>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.published_count }} published lesson{{ course.published_count|pluralize }}</p>
+        <form method="post" action="{% url 'enrol' course.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% url 'student_dashboard' %}">
+          <button type="submit">Join course</button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="dash-grid-2">
+  <section class="dash-card" aria-labelledby="grades-heading">
+    <h2 id="grades-heading">Recent grades</h2>
+    {% if attempts %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Lesson</th><th>Score</th><th>Date</th><th>Review</th></tr></thead>
+          <tbody>
+            {% for a in attempts %}
+              <tr>
+                <td>{{ a.lesson.title }}</td>
+                <td><strong>{{ a.score }}/{{ a.answers|length }}</strong></td>
+                <td>{{ a.created|date:"j M, H:i" }}</td>
+                <td><a href="{% url 'result' a.pk %}">Feedback →</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-note">No graded quiz submissions yet. Complete a lesson quiz in an enrolled course to track scores here.</p>
+    {% endif %}
+  </section>
+
+  <section class="dash-card" aria-labelledby="objectives-heading">
+    <h2 id="objectives-heading">Objectives to review</h2>
+    {% if objectives_to_review %}
+      <ul class="review-list">
+        {% for item in objectives_to_review %}
+          <li>
+            <strong>{{ item.objective }}</strong>
+            <div class="muted-text">Latest attempt on {{ item.lesson.title }} · Chose “{{ item.chosen }}” (expected “{{ item.correct }}”)</div>
+            <div class="review-links">
+              <a href="{% url 'lesson' item.lesson.pk %}">Review lesson</a>
+              {% if item.lesson.atlas_topic %}
+                · <a href="{% url 'atlas' %}?model={{ item.lesson.atlas_topic }}">Inspect {{ item.lesson.get_atlas_topic_display }} in 3D</a>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-note">No missed objectives on your latest attempts. Keep practising or explore new lessons.</p>
+    {% endif %}
+  </section>
+</div>
+
+<div class="dash-grid-2">
+  <section class="dash-card" aria-labelledby="practice-heading">
+    <div class="section-row">
+      <h2 id="practice-heading">3D practice history</h2>
+      <a href="{% url 'practice' %}">New round →</a>
+    </div>
+    {% if runs %}
+      {% for run in runs %}
+        <details class="practice-detail">
+          <summary><strong>{{ run.score }}/5</strong> · {{ run.created|date:"j M Y, H:i" }}</summary>
+          <div class="practice-answers">
+            {% for a in run.answers %}
+              <p><a href="{% url 'atlas' %}?model={{ a.key }}">{{ a.title }}</a> · {% if a.passed %}Correct{% else %}You chose {{ a.selected }}{% endif %}</p>
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+    {% else %}
+      <p class="empty-note">No completed 3D practice rounds yet. <a href="{% url 'practice' %}">Start a 5-model round →</a></p>
+    {% endif %}
+  </section>
+
+  <section class="dash-card" aria-labelledby="saved-heading">
+    <div class="section-row">
+      <h2 id="saved-heading">Saved models</h2>
+      <a href="{% url 'atlas' %}">Browse atlas →</a>
+    </div>
+    {% if saved_models %}
+      <div class="saved-list">
+        {% for item in saved_models %}
+          <div class="saved-item">
+            <a class="saved-link" href="{% url 'atlas' %}?model={{ item.key }}">
+              {% if item.thumb %}
+                <img src="{% static item.thumb %}" alt="" width="40" height="40">
+              {% else %}
+                <span class="saved-icon"><i style="--i:url(/static/learning/icons/box.svg)"></i></span>
+              {% endif %}
+              <span><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></span>
+            </a>
+            <form method="post" action="{% url 'student_bookmark_remove' %}">
+              {% csrf_token %}
+              <input type="hidden" name="key" value="{{ item.key }}">
+              <button type="submit" class="plain" aria-label="Remove {{ item.title }} bookmark">Remove</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-note">No saved models yet. Open the <a href="{% url 'atlas' %}">3D Atlas</a> and select the bookmark icon on any structure or system.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

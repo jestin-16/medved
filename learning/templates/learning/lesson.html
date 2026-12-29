@@ -11,7 +11,17 @@
   <div class="actions">
     {% if lesson.atlas_topic %}<a href="{% url 'atlas' %}?model={{ lesson.atlas_topic }}">Explore {{ lesson.get_atlas_topic_display }} in 3D →</a>{% endif %}
     {% if lesson.questions.exists %}<a class="button" href="{% url 'quiz' lesson.pk %}">Start quiz <span aria-hidden="true">→</span></a>{% endif %}
+    {% if enrolled and not lesson.questions.exists %}
+      <form method="post">{% csrf_token %}
+        {% if progress.completed %}
+          <button type="submit" name="mark_complete" value="0" class="button secondary">Completed ✓ (Mark incomplete)</button>
+        {% else %}
+          <button type="submit" name="mark_complete" value="1" class="button secondary">Mark lesson complete</button>
+        {% endif %}
+      </form>
+    {% endif %}
     {% if lesson.source_url %}<a class="source" href="{{ lesson.source_url }}">Lesson source ↗</a>{% endif %}
+    {% if user.is_authenticated %}<a class="source" href="{% url 'dashboard' %}">Back to dashboard</a>{% endif %}
   </div>
 </article>
 {% endblock %}

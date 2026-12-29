@@ -19,17 +19,30 @@
     <a href="{% url 'atlas' %}" class="atlasNav"><i style="--i:url(/static/learning/icons/box.svg)"></i>3D Atlas</a>
     <a href="{% url 'library' %}" class="libNav"><i style="--i:url(/static/learning/icons/book-open.svg)"></i>Study library</a>
     <a href="{% url 'practice' %}" class="practiceNav"><i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Practice</a>
-    {% if user.is_authenticated %}<a href="{% url 'courses' %}" class="courseNav"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>My courses</a>{% endif %}
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}" class="courseNav"><i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Dashboard</a>
+    {% endif %}
   </div>
   <div class="nav-auth">
   {% if user.is_authenticated %}
+    <a class="account-pill" href="{% url 'account_profile' %}" title="Account settings"><i style="--i:url(/static/learning/icons/user-round.svg)"></i><span>{{ user_display_name }}</span></a>
     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Sign out</button></form>
   {% else %}
     <a class="login" href="{% url 'login' %}"><i style="--i:url(/static/learning/icons/user-round.svg)"></i>Sign in</a>
   {% endif %}
   </div>
 </nav></header>
-<main id="main-content">{% block content %}{% endblock %}</main>
+<main id="main-content">
+{% block alerts %}
+  {% if messages %}
+    <div class="flash-list" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="flash flash-{{ message.tags|default:'info' }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
+{% block content %}{% endblock %}</main>
 {% block footer %}
 <footer class="site-footer">
   <div class="footer-inner">
@@ -50,10 +63,12 @@
         <h3>Account</h3>
         <ul>
           {% if user.is_authenticated %}
-            <li><a href="{% url 'courses' %}">My courses</a></li>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'account_profile' %}">Account &amp; profile</a></li>
           {% else %}
             <li><a href="{% url 'login' %}">Sign in</a></li>
-            <li><a href="{% url 'signup' %}">Create account</a></li>
+            <li><a href="{% url 'signup_student' %}">Student signup</a></li>
+            <li><a href="{% url 'signup_faculty' %}">Faculty application</a></li>
           {% endif %}
         </ul>
       </div>

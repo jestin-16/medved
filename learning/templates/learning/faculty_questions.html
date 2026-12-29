@@ -1,0 +1,59 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Questions · {{ lesson.title }}{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">{{ lesson.course.title }} · Quiz authoring</div>
+    <h1>{{ lesson.title }}</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button ghost" href="{% url 'faculty_lesson_edit' lesson.pk %}">Edit lesson</a>
+    <a class="button secondary" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
+  </div>
+</div>
+
+<p class="section-note">Existing student grade snapshots are preserved when questions are edited or deleted.</p>
+
+<div class="dash-grid-2">
+  <section class="dash-card">
+    <h2>Questions ({{ questions|length }})</h2>
+    {% for q in questions %}
+      <div class="question-item">
+        <div class="card-kicker">{{ q.objective }}</div>
+        <h3>{{ forloop.counter }}. {{ q.prompt }}</h3>
+        <ul class="option-preview">
+          <li {% if q.correct == 'A' %}class="is-correct"{% endif %}><strong>A:</strong> {{ q.option_a }}</li>
+          <li {% if q.correct == 'B' %}class="is-correct"{% endif %}><strong>B:</strong> {{ q.option_b }}</li>
+          <li {% if q.correct == 'C' %}class="is-correct"{% endif %}><strong>C:</strong> {{ q.option_c }}</li>
+        </ul>
+        <p class="muted-text"><strong>Explanation:</strong> {{ q.explanation }}</p>
+        <div class="card-actions">
+          <a class="button ghost" href="{% url 'faculty_question_edit' q.pk %}">Edit</a>
+          <form method="post" action="{% url 'faculty_question_delete' q.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="button danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p class="empty-note">No questions added yet. Add a three-option question using the form.</p>
+    {% endfor %}
+  </section>
+
+  <section class="dash-card">
+    <h2>Add a question</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="field-row">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field.errors }}
+          {{ field }}
+        </div>
+      {% endfor %}
+      <button type="submit">Add question</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

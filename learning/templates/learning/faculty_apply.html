@@ -1,0 +1,68 @@
+{% extends 'learning/base.html' %}
+{% block title %}Faculty application{% endblock %}
+{% block content %}
+<section class="paper">
+  <div class="kicker">Educator access</div>
+  <h1>Faculty access status</h1>
+
+  {% if approved_faculty %}
+    <div class="status-banner status-approved">
+      <h2>Approved</h2>
+      <p>Your account has active faculty permissions. An administrator assigns your courses before lessons and reports appear.</p>
+      <a class="button" href="{% url 'faculty_dashboard' %}">Open faculty dashboard</a>
+    </div>
+  {% elif pending_application %}
+    <div class="status-banner status-pending">
+      <h2>Pending review</h2>
+      <p>Submitted {{ pending_application.created|date:"j M Y, H:i" }} for <strong>{{ pending_application.institution }}</strong> ({{ pending_application.department }}).</p>
+      <p>While an administrator reviews your request, you have full student access to the 3D atlas, practice rounds, and open courses.</p>
+      <a class="button secondary" href="{% url 'student_dashboard' %}">Go to student dashboard</a>
+    </div>
+  {% else %}
+    {% if latest_application %}
+      <div class="status-banner status-{{ latest_application.status }}">
+        <h2>Previous request: {{ latest_application.get_status_display }}</h2>
+        <p>{{ latest_application.institution }} · {{ latest_application.department }}{% if latest_application.reviewed_at %} · Reviewed {{ latest_application.reviewed_at|date:"j M Y" }}{% endif %}</p>
+        {% if latest_application.decision_note %}<p>Note: {{ latest_application.decision_note }}</p>{% endif %}
+        <p>You retain full learner access. You may submit an updated application below if your teaching assignment changed.</p>
+      </div>
+    {% endif %}
+    <div class="loginform">
+      <h2>Request faculty access</h2>
+      <p>Provide your institution and department so an administrator can verify your teaching role.</p>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          <div class="field-row">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field.errors }}
+            {{ field }}
+          </div>
+        {% endfor %}
+        <button type="submit">Submit application</button>
+      </form>
+    </div>
+  {% endif %}
+
+  {% if applications %}
+    <h2>Application history</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Submitted</th><th>Institution</th><th>Department</th><th>Status</th><th>Decision</th></tr></thead>
+        <tbody>
+          {% for app in applications %}
+            <tr>
+              <td>{{ app.created|date:"j M Y" }}</td>
+              <td>{{ app.institution }}</td>
+              <td>{{ app.department }}</td>
+              <td><span class="pill pill-{{ app.status }}">{{ app.get_status_display }}</span></td>
+              <td>{% if app.reviewed_at %}{{ app.reviewed_at|date:"j M Y" }}{% if app.decision_note %} · {{ app.decision_note }}{% endif %}{% else %}Awaiting review{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

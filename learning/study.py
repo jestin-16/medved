@@ -107,6 +107,9 @@ def atlas(request):
 def enrol(request, pk):
     course = get_object_or_404(Course, pk=pk, open_enrolment=True)
     course.students.add(request.user)
+    next_url = request.POST.get("next") or request.GET.get("next")
+    if next_url:
+        return redirect(safe_login_redirect_url(request, request.user, next_url))
     return redirect("courses")
 
 

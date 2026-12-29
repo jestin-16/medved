@@ -1,13 +1,47 @@
 {% extends 'learning/base.html' %}
-{% block title %}Report{% endblock %}
+{% block title %}Report · {{ lesson.title }}{% endblock %}
 {% block content %}
-<section class="paper">
-<a href="{% url 'courses' %}">← My courses</a>
+<section class="paper report-paper">
+<a href="{% url 'faculty_dashboard' %}">← Back to faculty workspace</a>
+<div class="kicker">{{ lesson.course.title }} · Assessment report</div>
 <h1>{{ lesson.title }}</h1>
+
 <h2>Missed objectives</h2>
 <p>Incorrect answers on each student’s first attempt · {{ count }} student{{ count|pluralize }}</p>
-{% for objective, number in missed %}<p>{{ objective }} · {{ number }}</p>{% empty %}No missed objectives.{% endfor %}
-<h2>All attempts</h2>
-{% for a in attempts %}<p>{{ a.student.username }} · {{ a.score }}/{{ a.answers|length }} · {{ a.created|date:"j M, H:i" }}</p>{% empty %}No submissions yet.{% endfor %}
+{% if missed %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Objective</th><th>First-attempt misses</th></tr></thead>
+      <tbody>
+        {% for objective, number in missed %}
+          <tr><td>{{ objective }}</td><td><strong>{{ number }}</strong></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p>No missed objectives.</p>
+{% endif %}
+
+<h2>All attempts (first attempts &amp; retakes)</h2>
+{% if annotated_attempts %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Student</th><th>Attempt</th><th>Score</th><th>Submitted</th></tr></thead>
+      <tbody>
+        {% for row in annotated_attempts %}
+          <tr>
+            <td>{{ row.attempt.student.username }}</td>
+            <td>{% if row.number == 1 %}<span class="pill">First attempt</span>{% else %}<span class="pill pill-pending">Retake #{{ row.number }}</span>{% endif %}</td>
+            <td><strong>{{ row.attempt.score }}/{{ row.attempt.answers|length }}</strong></td>
+            <td>{{ row.attempt.created|date:"j M, H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p>No submissions yet.</p>
+{% endif %}
 </section>
 {% endblock %}

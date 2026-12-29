@@ -1,0 +1,207 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Administrator dashboard{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Administration</div>
+    <h1>Platform governance &amp; access</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button secondary" href="{% url 'admin:index' %}">Open Django admin ↗</a>
+    <a class="button ghost" href="{% url 'atlas' %}">3D Atlas</a>
+  </div>
+</div>
+
+<div class="stat-strip">
+  <div class="stat-box"><span>Users (active)</span><strong>{{ aggregate.total_users }} ({{ aggregate.active_users }})</strong></div>
+  <div class="stat-box"><span>Approved faculty</span><strong>{{ aggregate.active_faculty }}</strong></div>
+  <div class="stat-box"><span>Pending requests</span><strong>{{ aggregate.pending_apps }}</strong></div>
+  <div class="stat-box"><span>Courses / lessons</span><strong>{{ aggregate.courses }} / {{ aggregate.published_lessons }}</strong></div>
+  <div class="stat-box"><span>Enrolments</span><strong>{{ aggregate.total_enrolments }}</strong></div>
+  <div class="stat-box"><span>Quiz / 3D runs</span><strong>{{ aggregate.total_attempts }} / {{ aggregate.total_practice }}</strong></div>
+</div>
+
+<section class="dash-section" aria-labelledby="pending-heading">
+  <h2 id="pending-heading">Pending faculty applications ({{ pending_apps|length }})</h2>
+  {% if pending_apps %}
+    <div class="app-list">
+      {% for app in pending_apps %}
+        <article class="dash-card app-card">
+          <div class="app-info">
+            <h3>{{ app.applicant.profile.full_name|default:app.applicant.username }} <small class="muted-text">({{ app.applicant.username }} · {{ app.applicant.email|default:"no email" }})</small></h3>
+            <p><strong>{{ app.institution }}</strong> · {{ app.department }} · Requested {{ app.created|date:"j M Y, H:i" }}</p>
+            {% if app.rationale %}<p class="muted-text">{{ app.rationale }}</p>{% endif %}
+          </div>
+          <form method="post" action="{% url 'admin_application_decide' app.pk %}" class="app-actions">
+            {% csrf_token %}
+            <label class="sr" for="note-{{ app.pk }}">Decision note</label>
+            <input id="note-{{ app.pk }}" type="text" name="decision_note" placeholder="Optional review note…" class="form-control">
+            <div class="card-actions">
+              <button type="submit" name="decision" value="approve" data-confirm="Approve faculty teaching access for {{ app.applicant.username }}?">Approve faculty</button>
+              <button type="submit" name="decision" value="decline" class="button danger" data-confirm="Decline faculty application for {{ app.applicant.username }}?">Decline</button>
+            </div>
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="dash-card"><p class="empty-note">No pending faculty applications right now.</p></div>
+  {% endif %}
+</section>
+
+<section class="dash-section" aria-labelledby="courses-admin-heading">
+  <div class="section-row">
+    <h2 id="courses-admin-heading">Courses, instructors &amp; enrolment</h2>
+    <form method="get" class="inline-search">
+      {% if uq %}<input type="hidden" name="uq" value="{{ uq }}">{% endif %}
+      <input type="search" name="cq" value="{{ cq }}" placeholder="Search courses or instructor…" aria-label="Search courses">
+      <button type="submit" class="button secondary">Filter</button>
+    </form>
+  </div>
+
+  <details class="dash-card create-course-box">
+    <summary><strong>Create a new course</strong></summary>
+    <form method="post" action="{% url 'admin_course_create' %}" class="course-create-form">
+      {% csrf_token %}
+      {% for field in course_form %}
+        <div class="field-row">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        </div>
+      {% endfor %}
+      <button type="submit">Create course</button>
+    </form>
+  </details>
+
+  {% for course in courses_list %}
+    <article class="dash-card">
+      <div class="course-card-head">
+        <div>
+          <h3>{{ course.title }}</h3>
+          <p class="muted-text">Current instructor: <strong>{{ course.instructor.username }}</strong>{% if not course.instructor.is_active %} (inactive){% endif %} · {{ course.students.count }} enrolled student{{ course.students.count|pluralize }}</p>
+        </div>
+        <a class="button secondary" href="{% url 'admin_course_roster' course.pk %}">Manage roster ({{ course.students.count }})</a>
+      </div>
+
+      <form method="post" action="{% url 'admin_course_update' course.pk %}" class="course-settings-form">
+        {% csrf_token %}
+        <label>Instructor:
+          <select name="instructor">
+            {% if course.instructor not in assignable_instructors %}
+              <option value="{{ course.instructor.pk }}" selected>{{ course.instructor.username }} (current)</option>
+            {% endif %}
+            {% for inst in assignable_instructors %}
+              <option value="{{ inst.pk }}" {% if inst.pk == course.instructor_id %}selected{% endif %}>{{ inst.username }}{% if inst.profile.full_name %} · {{ inst.profile.full_name }}{% endif %}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" name="open_enrolment" value="1" {% if course.open_enrolment %}checked{% endif %}>
+          Allow open enrolment
+        </label>
+        <button type="submit" class="button ghost">Save course settings</button>
+      </form>
+
+      {% if course.lessons.all %}
+        <div class="mini-lessons-admin">
+          <strong>Lessons &amp; public sample control:</strong>
+          {% for l in course.lessons.all %}
+            <div class="admin-lesson-row">
+              <span>{{ l.title }} ({% if l.published %}Published{% else %}Draft{% endif %})</span>
+              <form method="post" action="{% url 'admin_lesson_sample_toggle' l.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="plain">{% if l.public_sample %}Disable public sample{% else %}Mark as public sample{% endif %}</button>
+              </form>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="dash-card"><p class="empty-note">No matching courses found.</p></div>
+  {% endfor %}
+</section>
+
+<div class="dash-grid-2">
+  <section class="dash-card" aria-labelledby="users-heading">
+    <div class="section-row">
+      <h2 id="users-heading">Users &amp; faculty roles</h2>
+      <form method="get" class="inline-search">
+        {% if cq %}<input type="hidden" name="cq" value="{{ cq }}">{% endif %}
+        <input type="search" name="uq" value="{{ uq }}" placeholder="Search username, name, email…" aria-label="Search users">
+        <button type="submit" class="button secondary">Search</button>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td><strong>{{ u.username }}</strong><br><small class="muted-text">{{ u.profile.full_name|default:u.email }}</small></td>
+              <td>
+                {% if u.is_superuser %}<span class="pill pill-approved">Admin</span>
+                {% elif u.is_staff %}<span class="pill pill-published">Faculty</span>
+                {% else %}<span class="pill">Student</span>{% endif %}
+              </td>
+              <td>{% if u.is_active %}Active{% else %}<span class="pill pill-revoked">Inactive</span>{% endif %}</td>
+              <td class="action-stack">
+                {% if u.is_staff and not u.is_superuser %}
+                  <form method="post" action="{% url 'admin_faculty_revoke' u.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="plain danger-link" data-confirm="Revoke faculty teaching access for {{ u.username }}? Existing student grades will be preserved.">Revoke faculty</button>
+                  </form>
+                {% endif %}
+                <form method="post" action="{% url 'admin_user_update' u.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="toggle_active">
+                  <button type="submit" class="plain" data-confirm="Change active status for {{ u.username }}?">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+                </form>
+                <form method="post" action="{% url 'admin_user_update' u.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="toggle_admin">
+                  <button type="submit" class="plain" data-confirm="Change administrator privileges for {{ u.username }}?">{% if u.is_superuser %}Remove admin{% else %}Make admin{% endif %}</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dash-card" aria-labelledby="audit-heading">
+    <h2 id="audit-heading">Role &amp; access audit history</h2>
+    {% if audit_entries %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>When</th><th>Action</th><th>User</th><th>By</th><th>Details</th></tr></thead>
+          <tbody>
+            {% for entry in audit_entries %}
+              <tr>
+                <td>{{ entry.created|date:"j M, H:i" }}</td>
+                <td><span class="pill pill-{{ entry.action }}">{{ entry.action }}</span></td>
+                <td>{{ entry.target.username }}</td>
+                <td>{{ entry.actor.username|default:"system" }}</td>
+                <td>{{ entry.note }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-note">No role changes logged yet.</p>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('[data-confirm]');
+  if (!btn) return;
+  if (!window.confirm(btn.dataset.confirm)) {
+    e.preventDefault();
+  }
+});
+</script>
+{% endblock %}

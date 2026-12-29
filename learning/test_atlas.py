@@ -69,8 +69,9 @@ class AtlasTests(TestCase):
         response = self.client.post(
             "/signup/",
             {"username": "new_user", "password1": password, "password2": password},
+            follow=True,
         )
-        self.assertRedirects(response, "/")
+        self.assertRedirects(response, reverse("student_dashboard"))
         learner = get_user_model().objects.get(username="new_user")
         self.assertFalse(learner.is_staff)
         self.assertEqual(learner.bookmarks.get().key, "brain")
