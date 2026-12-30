@@ -344,3 +344,225 @@ class ModulesEndToEndTests(TestCase):
                 student=self.student, lesson=self.private_lesson
             ).completed
         )
+
+    def test_faculty_edit_and_delete_resources_and_simulations(self):
+        other_faculty = User.objects.create_user(
+            "other_mod_fac", "omf@medved.local", self.pw, is_staff=True
+        )
+        other_faculty.groups.add(ensure_faculty_group())
+        other_course = Course.objects.create(
+            title="Other Seminar", instructor=other_faculty
+        )
+        other_lesson = Lesson.objects.create(
+            course=other_course, title="Other Lesson", published=True, body="Body"
+        )
+
+        res = CourseResource.objects.create(
+            course=self.private_course,
+            lesson=self.private_lesson,
+            atlas_topic="heart",
+            title="Initial Note",
+            resource_type=CourseResource.KIND_NOTE,
+            summary="Old summary",
+            content="Old content",
+            approved_for_ai=True,
+            created_by=self.faculty,
+        )
+
+        # Student and unrelated faculty cannot edit/delete resource
+        self.client.force_login(self.student)
+        self.assertEqual(
+            self.client.get(reverse("faculty_resource_edit", args=[res.pk])).status_code,
+            403,
+        )
+        self.client.force_login(other_faculty)
+        self.assertEqual(
+            self.client.get(reverse("faculty_resource_edit", args=[res.pk])).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(reverse("faculty_resource_delete", args=[res.pk])).status_code,
+            404,
+        )
+
+        # Owning faculty edits resource; course stays locked & cross-course lesson rejected
+        self.client.force_login(self.faculty)
+        edit_res_url = reverse("faculty_resource_edit", args=[res.pk])
+        self.assertEqual(self.client.get(edit_res_url).status_code, 200)
+        self.client.post(
+            edit_res_url,
+            {
+                "course": other_course.pk,  # ignored because course field is disabled
+                "lesson": self.private_lesson.pk,
+                "atlas_topic": "aorta",
+                "title": "Updated Note",
+                "resource_type": CourseResource.KIND_PROCEDURE,
+                "summary": "New summary",
+                "content": "New content",
+                "approved_for_ai": "",
+            },
+        )
+        res.refresh_from_db()
+        self.assertEqual(res.course_id, self.private_course.pk)
+        self.assertEqual(res.created_by_id, self.faculty.pk)
+        self.assertEqual(res.title, "Updated Note")
+        self.assertEqual(res.atlas_topic, "aorta")
+        self.assertFalse(res.approved_for_ai)
+
+        bad_resp = self.client.post(
+            edit_res_url,
+            {
+                "lesson": other_lesson.pk,
+                "atlas_topic": "aorta",
+                "title": "Bad Lesson Link",
+                "resource_type": CourseResource.KIND_NOTE,
+                "summary": "",
+                "content": "",
+            },
+        )
+        self.assertEqual(bad_resp.status_code, 200)
+        res.refresh_from_db()
+        self.assertEqual(res.lesson_id, self.private_lesson.pk)
+
+        # Simulation step & choice edit/delete + simulation delete
+        sim = Simulation.objects.create(
+            course=self.private_course,
+            title="Editable Case",
+            discipline="medicine",
+            mode=Simulation.MODE_CASE,
+            overview="Overview",
+            published=True,
+        )
+        other_sim = Simulation.objects.create(
+            course=other_course,
+            title="Foreign Case",
+            discipline="medicine",
+            mode=Simulation.MODE_CASE,
+            overview="Overview",
+        )
+        foreign_step = other_sim.steps.create(
+            step_order=1, title="Foreign Step", prompt="Prompt"
+        )
+        step1 = sim.steps.create(
+            step_order=1,
+            title="Initial Step",
+            prompt="Old prompt",
+            clinical_vitals={"HR": "90 bpm", "SpO2": "98%"},
+        )
+        step2 = sim.steps.create(
+            step_order=2, title="Outcome", prompt="Done", is_terminal=True
+        )
+        choice = step1.choices.create(
+            label="Original option",
+            next_step=step2,
+            is_optimal=True,
+            points=2,
+            feedback="Old feedback",
+        )
+        attempt = SimulationAttempt.objects.create(
+            student=self.student,
+            simulation=sim,
+            current_step=step2,
+            history=[{"step_title": "Initial Step", "choice_label": "Original option"}],
+            score=2,
+            max_score=2,
+            completed=True,
+        )
+
+        # Unrelated faculty blocked & post-login redirect guard rejects foreign PKs
+        from .roles import user_can_access_next
+
+        for url in [
+            reverse("faculty_resource_edit", args=[res.pk]),
+            reverse("faculty_simulation_edit", args=[sim.pk]),
+            reverse("faculty_simulation_delete", args=[sim.pk]),
+            reverse("faculty_simulation_step_edit", args=[step1.pk]),
+            reverse("faculty_simulation_step_delete", args=[step1.pk]),
+            reverse("faculty_simulation_choice_edit", args=[choice.pk]),
+            reverse("faculty_simulation_choice_delete", args=[choice.pk]),
+        ]:
+            self.assertFalse(user_can_access_next(other_faculty, url))
+            self.assertTrue(user_can_access_next(self.faculty, url))
+
+        self.client.force_login(other_faculty)
+        self.assertEqual(
+            self.client.get(reverse("faculty_simulation_step_edit", args=[step1.pk])).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(reverse("faculty_simulation_step_delete", args=[step1.pk])).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.get(reverse("faculty_simulation_choice_edit", args=[choice.pk])).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(reverse("faculty_simulation_choice_delete", args=[choice.pk])).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(reverse("faculty_simulation_delete", args=[sim.pk])).status_code,
+            404,
+        )
+
+        # Owning faculty edits step (vitals pre-populated and updated)
+        self.client.force_login(self.faculty)
+        step_get = self.client.get(reverse("faculty_simulation_step_edit", args=[step1.pk]))
+        self.assertContains(step_get, "HR: 90 bpm, SpO2: 98%")
+        self.client.post(
+            reverse("faculty_simulation_step_edit", args=[step1.pk]),
+            {
+                "step_order": 1,
+                "title": "Updated Step",
+                "prompt": "Updated prompt",
+                "vitals_text": "HR: 112 bpm, BP: 100/60",
+            },
+        )
+        step1.refresh_from_db()
+        self.assertEqual(step1.title, "Updated Step")
+        self.assertEqual(step1.clinical_vitals, {"HR": "112 bpm", "BP": "100/60"})
+
+        # Owning faculty edits choice; foreign-simulation next_step rejected
+        choice_edit_url = reverse("faculty_simulation_choice_edit", args=[choice.pk])
+        bad_choice = self.client.post(
+            choice_edit_url,
+            {
+                "label": "Bad branch",
+                "next_step": foreign_step.pk,
+                "points": 1,
+                "feedback": "Nope",
+            },
+        )
+        self.assertEqual(bad_choice.status_code, 200)
+        choice.refresh_from_db()
+        self.assertEqual(choice.next_step_id, step2.pk)
+
+        self.client.post(
+            choice_edit_url,
+            {
+                "label": "Revised option",
+                "next_step": step2.pk,
+                "is_optimal": "on",
+                "points": 3,
+                "feedback": "Updated feedback",
+            },
+        )
+        choice.refresh_from_db()
+        self.assertEqual(choice.label, "Revised option")
+        self.assertEqual(choice.points, 3)
+
+        # Delete choice & step (completed attempt JSON history preserved)
+        self.client.post(reverse("faculty_simulation_choice_delete", args=[choice.pk]))
+        self.assertFalse(step1.choices.exists())
+        self.client.post(reverse("faculty_simulation_step_delete", args=[step2.pk]))
+        attempt.refresh_from_db()
+        self.assertEqual(attempt.history[0]["choice_label"], "Original option")
+
+        # GET on delete endpoints returns 405; POST deletes simulation
+        del_sim_url = reverse("faculty_simulation_delete", args=[sim.pk])
+        self.assertEqual(self.client.get(del_sim_url).status_code, 405)
+        self.assertRedirects(
+            self.client.post(del_sim_url), reverse("faculty_dashboard")
+        )
+        self.assertFalse(Simulation.objects.filter(pk=sim.pk).exists())

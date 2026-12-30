@@ -296,12 +296,18 @@ class CourseResourceForm(forms.ModelForm):
             "content": forms.Textarea(attrs={"rows": 6}),
         }
 
-    def __init__(self, *args, user=None, **kwargs):
+    def __init__(self, *args, user=None, lock_course=False, **kwargs):
         super().__init__(*args, **kwargs)
         if user is not None and not user.is_superuser:
             courses = Course.objects.filter(instructor=user)
             self.fields["course"].queryset = courses
             self.fields["lesson"].queryset = Lesson.objects.filter(course__in=courses)
+        elif self.instance.pk and self.instance.course_id:
+            self.fields["lesson"].queryset = Lesson.objects.filter(
+                course_id=self.instance.course_id
+            )
+        if lock_course:
+            self.fields["course"].disabled = True
 
 
 class SimulationForm(forms.ModelForm):
@@ -324,10 +330,12 @@ class SimulationForm(forms.ModelForm):
             "learning_objectives": forms.Textarea(attrs={"rows": 2}),
         }
 
-    def __init__(self, *args, user=None, **kwargs):
+    def __init__(self, *args, user=None, lock_course=False, **kwargs):
         super().__init__(*args, **kwargs)
         if user is not None and not user.is_superuser:
             self.fields["course"].queryset = Course.objects.filter(instructor=user)
+        if lock_course:
+            self.fields["course"].disabled = True
 
 
 class SimulationStepForm(forms.ModelForm):
@@ -340,6 +348,13 @@ class SimulationStepForm(forms.ModelForm):
         model = SimulationStep
         fields = ("step_order", "title", "prompt", "is_terminal")
         widgets = {"prompt": forms.Textarea(attrs={"rows": 4})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk and isinstance(self.instance.clinical_vitals, dict):
+            self.fields["vitals_text"].initial = ", ".join(
+                f"{k}: {v}" for k, v in self.instance.clinical_vitals.items()
+            )
 
     def save(self, commit=True):
         step = super().save(commit=False)

@@ -151,6 +151,11 @@ urlpatterns = [
         name="faculty_resources",
     ),
     path(
+        "dashboard/faculty/resources/<int:pk>/edit/",
+        modules_views.faculty_resource_edit,
+        name="faculty_resource_edit",
+    ),
+    path(
         "dashboard/faculty/resources/<int:pk>/delete/",
         modules_views.faculty_resource_delete,
         name="faculty_resource_delete",
@@ -164,6 +169,31 @@ urlpatterns = [
         "dashboard/faculty/simulations/<int:pk>/edit/",
         modules_views.faculty_simulation_edit,
         name="faculty_simulation_edit",
+    ),
+    path(
+        "dashboard/faculty/simulations/<int:pk>/delete/",
+        modules_views.faculty_simulation_delete,
+        name="faculty_simulation_delete",
+    ),
+    path(
+        "dashboard/faculty/simulations/steps/<int:pk>/edit/",
+        modules_views.faculty_simulation_step_edit,
+        name="faculty_simulation_step_edit",
+    ),
+    path(
+        "dashboard/faculty/simulations/steps/<int:pk>/delete/",
+        modules_views.faculty_simulation_step_delete,
+        name="faculty_simulation_step_delete",
+    ),
+    path(
+        "dashboard/faculty/simulations/choices/<int:pk>/edit/",
+        modules_views.faculty_simulation_choice_edit,
+        name="faculty_simulation_choice_edit",
+    ),
+    path(
+        "dashboard/faculty/simulations/choices/<int:pk>/delete/",
+        modules_views.faculty_simulation_choice_delete,
+        name="faculty_simulation_choice_delete",
     ),
     path(
         "dashboard/faculty/analytics/",

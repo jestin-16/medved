@@ -1979,3 +1979,179 @@ dialog::backdrop {
     text-align: left;
   }
 }
+
+/* Faculty simulation builder: structured choice rows & compact actions */
+.button.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 560;
+  border-radius: 8px;
+  gap: 6px;
+  line-height: 1.35;
+}
+.button.danger-soft {
+  background: #fff;
+  color: #b43422;
+  border: 1px solid #ecc6c0;
+}
+.button.danger-soft:hover {
+  background: #fdf2f0;
+  color: #8f2415;
+  border-color: #d89a91;
+}
+.sim-step-card {
+  display: grid;
+  gap: 14px;
+}
+.sim-step-card + .sim-step-card {
+  margin-top: 16px;
+}
+.sim-step-prompt {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #364b59;
+}
+.sim-vitals-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sim-vital-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2f7f8;
+  border: 1px solid #dce6e9;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.sim-vital-chip span {
+  color: var(--green);
+  font-weight: 650;
+}
+.sim-choice-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.sim-choice-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: #fafcfd;
+  border: 1px solid var(--line);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.sim-choice-row:hover {
+  border-color: #c5d6d9;
+}
+.sim-choice-row.is-optimal {
+  background: #f4fbf9;
+  border-color: #bfe2dc;
+  border-left: 3px solid var(--green);
+}
+.sim-choice-body {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 6px;
+}
+.sim-choice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sim-choice-title {
+  font-size: 14.5px;
+  font-weight: 620;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.sim-choice-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sim-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #edf2f5;
+  color: #425664;
+  white-space: nowrap;
+}
+.sim-meta-pill.is-optimal {
+  background: #daf2ec;
+  color: #00665d;
+}
+.sim-choice-feedback {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #556978;
+}
+.sim-choice-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.sim-choice-actions form,
+.inline-action-form {
+  margin: 0;
+  display: inline-flex;
+}
+.sim-add-choice {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.sim-add-choice > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px dashed #9dc4be;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  background: #f8fcfb;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.sim-add-choice > summary::-webkit-details-marker {
+  display: none;
+}
+.sim-add-choice > summary:hover {
+  background: #eaf7f4;
+  border-color: var(--green);
+}
+.sim-add-choice[open] > summary {
+  margin-bottom: 12px;
+  border-style: solid;
+  background: #eaf7f4;
+}
+@media (max-width: 680px) {
+  .sim-choice-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sim-choice-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

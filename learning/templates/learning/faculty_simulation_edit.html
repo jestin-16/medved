@@ -7,8 +7,12 @@
     <h1>{{ sim.title }}</h1>
   </div>
   <div class="card-actions">
-    <a class="button secondary" href="{% url 'simulation_detail' sim.pk %}">Preview</a>
-    <a class="button ghost" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
+    <a class="button secondary btn-sm" href="{% url 'simulation_detail' sim.pk %}">Preview</a>
+    <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_delete' sim.pk %}" onsubmit="return confirm('Delete this simulation and all its steps and choices?');">
+      {% csrf_token %}
+      <button type="submit" class="button danger-soft btn-sm">Delete simulation</button>
+    </form>
+    <a class="button ghost btn-sm" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
   </div>
 </div>
 
@@ -57,23 +61,58 @@
 <section class="dash-section">
   <h2>Scenario steps &amp; branching choices ({{ steps|length }})</h2>
   {% for step in steps %}
-    <article class="dash-card">
-      <div class="card-kicker">Step {{ step.step_order }}{% if step.is_terminal %} · Outcome step{% endif %}</div>
-      <h3>{{ step.title }}</h3>
-      <p>{{ step.prompt }}</p>
+    <article class="dash-card sim-step-card">
+      <div class="course-card-head">
+        <div>
+          <div class="card-kicker">Step {{ step.step_order }}{% if step.is_terminal %} · Outcome step{% endif %}</div>
+          <h3>{{ step.title }}</h3>
+        </div>
+        <div class="card-actions">
+          <a class="button secondary btn-sm" href="{% url 'faculty_simulation_step_edit' step.pk %}">Edit step</a>
+          <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_step_delete' step.pk %}" onsubmit="return confirm('Delete this step and its branching choices?');">
+            {% csrf_token %}
+            <button type="submit" class="button danger-soft btn-sm">Delete</button>
+          </form>
+        </div>
+      </div>
+      <p class="sim-step-prompt">{{ step.prompt }}</p>
+      {% if step.clinical_vitals %}
+        <div class="sim-vitals-strip" aria-label="Clinical vitals">
+          {% for label, value in step.clinical_vitals.items %}
+            <span class="sim-vital-chip"><span>{{ label }}</span>{{ value }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
       {% if step.choices.all %}
-        <ul class="option-preview">
+        <ul class="sim-choice-list">
           {% for c in step.choices.all %}
-            <li {% if c.is_optimal %}class="is-correct"{% endif %}>
-              <strong>{{ c.label }}</strong> ({{ c.points }} pts{% if c.next_step %} → Step {{ c.next_step.step_order }}{% else %} → End{% endif %}) — {{ c.feedback }}
+            <li class="sim-choice-row{% if c.is_optimal %} is-optimal{% endif %}">
+              <div class="sim-choice-body">
+                <div class="sim-choice-head">
+                  <span class="sim-choice-title">{{ c.label }}</span>
+                  <span class="sim-choice-meta">
+                    {% if c.is_optimal %}<span class="sim-meta-pill is-optimal">Optimal</span>{% endif %}
+                    <span class="sim-meta-pill">{{ c.points }} pt{{ c.points|pluralize }}</span>
+                    <span class="sim-meta-pill">{% if c.next_step %}→ Step {{ c.next_step.step_order }}{% else %}→ End{% endif %}</span>
+                  </span>
+                </div>
+                <p class="sim-choice-feedback">{{ c.feedback }}</p>
+              </div>
+              <div class="sim-choice-actions">
+                <a class="button secondary btn-sm" href="{% url 'faculty_simulation_choice_edit' c.pk %}">Edit</a>
+                <form method="post" action="{% url 'faculty_simulation_choice_delete' c.pk %}" onsubmit="return confirm('Delete this choice?');">
+                  {% csrf_token %}
+                  <button type="submit" class="button danger-soft btn-sm">Delete</button>
+                </form>
+              </div>
             </li>
           {% endfor %}
         </ul>
       {% endif %}
       {% if not step.is_terminal %}
-        <details style="margin-top:12px;">
-          <summary><strong>Add branching choice to this step</strong></summary>
-          <form method="post" class="form-card" style="margin-top:10px;">
+        <details class="sim-add-choice">
+          <summary>+ Add branching choice to this step</summary>
+          <form method="post" class="form-card">
             {% csrf_token %}
             <input type="hidden" name="form_kind" value="choice">
             <input type="hidden" name="step_id" value="{{ step.pk }}">
@@ -85,6 +124,7 @@
                   <label>{{ field.label }}</label>
                   {{ field }}
                 {% endif %}
+                {{ field.errors }}
               </div>
             {% endfor %}
             <button type="submit" class="button secondary">Add choice</button>

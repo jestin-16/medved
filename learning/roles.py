@@ -7,7 +7,17 @@ from django.urls import Resolver404, resolve, reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 
-from .models import FacultyApplication, Lesson, RoleAuditEntry, UserProfile
+from .models import (
+    CourseResource,
+    FacultyApplication,
+    Lesson,
+    Question,
+    RoleAuditEntry,
+    Simulation,
+    SimulationChoice,
+    SimulationStep,
+    UserProfile,
+)
 
 FACULTY_GROUP_NAME = "Faculty"
 FACULTY_PERMISSION_CODENAMES = [
@@ -127,17 +137,48 @@ def user_can_access_next(user, next_url):
         "faculty_question_edit",
         "faculty_question_delete",
         "faculty_resources",
+        "faculty_resource_edit",
         "faculty_resource_delete",
         "faculty_simulation_create",
         "faculty_simulation_edit",
+        "faculty_simulation_delete",
+        "faculty_simulation_step_edit",
+        "faculty_simulation_step_delete",
+        "faculty_simulation_choice_edit",
+        "faculty_simulation_choice_delete",
         "faculty_analytics",
     }:
         if not is_faculty_user(user):
             return False
         if "pk" in match.kwargs and not is_admin_user(user):
+            pk = match.kwargs["pk"]
             if name in {"faculty_lesson_edit", "faculty_lesson_questions"}:
-                return Lesson.objects.filter(
-                    pk=match.kwargs["pk"], course__instructor=user
+                return Lesson.objects.filter(pk=pk, course__instructor=user).exists()
+            if name in {"faculty_question_edit", "faculty_question_delete"}:
+                return Question.objects.filter(
+                    pk=pk, lesson__course__instructor=user
+                ).exists()
+            if name in {"faculty_resource_edit", "faculty_resource_delete"}:
+                return CourseResource.objects.filter(
+                    pk=pk, course__instructor=user
+                ).exists()
+            if name in {"faculty_simulation_edit", "faculty_simulation_delete"}:
+                return Simulation.objects.filter(
+                    pk=pk, course__instructor=user
+                ).exists()
+            if name in {
+                "faculty_simulation_step_edit",
+                "faculty_simulation_step_delete",
+            }:
+                return SimulationStep.objects.filter(
+                    pk=pk, simulation__course__instructor=user
+                ).exists()
+            if name in {
+                "faculty_simulation_choice_edit",
+                "faculty_simulation_choice_delete",
+            }:
+                return SimulationChoice.objects.filter(
+                    pk=pk, step__simulation__course__instructor=user
                 ).exists()
         return True
     if name == "report":

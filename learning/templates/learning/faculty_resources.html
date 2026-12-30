@@ -40,10 +40,11 @@
         {% if r.summary %}<p>{{ r.summary }}</p>{% endif %}
         <p class="muted-text">AI RAG: {% if r.approved_for_ai %}Approved{% else %}Excluded{% endif %}{% if r.lesson %} · Lesson: {{ r.lesson.title }}{% endif %}</p>
         <div class="card-actions">
-          {% if r.file %}<a class="button secondary" href="{% url 'resource_download' r.pk %}">Download</a>{% endif %}
-          <form method="post" action="{% url 'faculty_resource_delete' r.pk %}">
+          <a class="button secondary btn-sm" href="{% url 'faculty_resource_edit' r.pk %}">Edit</a>
+          {% if r.file %}<a class="button ghost btn-sm" href="{% url 'resource_download' r.pk %}">Download</a>{% endif %}
+          <form class="inline-action-form" method="post" action="{% url 'faculty_resource_delete' r.pk %}" onsubmit="return confirm('Delete this resource?');">
             {% csrf_token %}
-            <button type="submit" class="button danger">Delete</button>
+            <button type="submit" class="button danger-soft btn-sm">Delete</button>
           </form>
         </div>
       </div>

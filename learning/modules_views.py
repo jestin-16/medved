@@ -70,6 +70,29 @@ def _faculty_simulation_or_404(user, pk):
     return get_object_or_404(qs, pk=pk)
 
 
+def _faculty_resource_or_404(user, pk):
+    qs = CourseResource.objects.select_related("course", "lesson")
+    if not is_admin_user(user):
+        qs = qs.filter(course__instructor=user)
+    return get_object_or_404(qs, pk=pk)
+
+
+def _faculty_step_or_404(user, pk):
+    qs = SimulationStep.objects.select_related("simulation", "simulation__course")
+    if not is_admin_user(user):
+        qs = qs.filter(simulation__course__instructor=user)
+    return get_object_or_404(qs, pk=pk)
+
+
+def _faculty_choice_or_404(user, pk):
+    qs = SimulationChoice.objects.select_related(
+        "step", "step__simulation", "step__simulation__course"
+    )
+    if not is_admin_user(user):
+        qs = qs.filter(step__simulation__course__instructor=user)
+    return get_object_or_404(qs, pk=pk)
+
+
 @require_GET
 def atlas_resources_api(request):
     topic = request.GET.get("topic", "").strip()
@@ -584,14 +607,41 @@ def faculty_resources(request):
 
 
 @login_required
+@require_http_methods(["GET", "POST"])
+def faculty_resource_edit(request, pk):
+    if not is_faculty_user(request.user):
+        return HttpResponseForbidden("Approved faculty access required.")
+    res = _faculty_resource_or_404(request.user, pk)
+    form = CourseResourceForm(
+        request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None,
+        instance=res,
+        user=request.user,
+        lock_course=True,
+    )
+    if form.is_valid():
+        updated = form.save(commit=False)
+        updated.course = res.course
+        updated.created_by = res.created_by
+        if updated.lesson_id and updated.lesson.course_id != res.course_id:
+            form.add_error("lesson", "Choose a lesson from the same course.")
+        else:
+            updated.save()
+            messages.success(request, f"Updated resource '{updated.title}'.")
+            return redirect("faculty_resources")
+    return render(
+        request,
+        "learning/faculty_resource_edit.html",
+        {"form": form, "resource": res},
+    )
+
+
+@login_required
 @require_POST
 def faculty_resource_delete(request, pk):
     if not is_faculty_user(request.user):
         return HttpResponseForbidden("Approved faculty access required.")
-    qs = CourseResource.objects.all()
-    if not is_admin_user(request.user):
-        qs = qs.filter(course__instructor=request.user)
-    res = get_object_or_404(qs, pk=pk)
+    res = _faculty_resource_or_404(request.user, pk)
     res.delete()
     messages.success(request, "Resource deleted.")
     return redirect("faculty_resources")
@@ -630,6 +680,7 @@ def faculty_simulation_edit(request, pk):
         request.POST if request.method == "POST" and request.POST.get("form_kind") == "sim" else None,
         instance=sim,
         user=request.user,
+        lock_course=True,
     )
     step_form = SimulationStepForm(
         request.POST if request.method == "POST" and request.POST.get("form_kind") == "step" else None,
@@ -676,6 +727,108 @@ def faculty_simulation_edit(request, pk):
             "steps": steps,
         },
     )
+
+
+@login_required
+@require_POST
+def faculty_simulation_delete(request, pk):
+    if not is_faculty_user(request.user):
+        return HttpResponseForbidden("Approved faculty access required.")
+    sim = _faculty_simulation_or_404(request.user, pk)
+    title = sim.title
+    sim.delete()
+    messages.success(request, f"Simulation '{title}' deleted.")
+    return redirect("faculty_dashboard")
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def faculty_simulation_step_edit(request, pk):
+    if not is_faculty_user(request.user):
+        return HttpResponseForbidden("Approved faculty access required.")
+    step = _faculty_step_or_404(request.user, pk)
+    form = SimulationStepForm(
+        request.POST if request.method == "POST" else None, instance=step
+    )
+    if form.is_valid():
+        updated = form.save(commit=False)
+        updated.simulation = step.simulation
+        updated.save()
+        messages.success(request, f"Updated step '{updated.title}'.")
+        return redirect("faculty_simulation_edit", pk=step.simulation_id)
+    return render(
+        request,
+        "learning/faculty_simulation_item_edit.html",
+        {
+            "sim": step.simulation,
+            "form": form,
+            "item_kind": "step",
+            "heading": f"Edit step {step.step_order}",
+            "kicker": step.simulation.title,
+            "submit_label": "Save step",
+        },
+    )
+
+
+@login_required
+@require_POST
+def faculty_simulation_step_delete(request, pk):
+    if not is_faculty_user(request.user):
+        return HttpResponseForbidden("Approved faculty access required.")
+    step = _faculty_step_or_404(request.user, pk)
+    sim_id = step.simulation_id
+    title = step.title
+    step.delete()
+    messages.success(
+        request,
+        f"Deleted step '{title}'. Past completed attempt histories remain intact.",
+    )
+    return redirect("faculty_simulation_edit", pk=sim_id)
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def faculty_simulation_choice_edit(request, pk):
+    if not is_faculty_user(request.user):
+        return HttpResponseForbidden("Approved faculty access required.")
+    choice = _faculty_choice_or_404(request.user, pk)
+    sim = choice.step.simulation
+    form = SimulationChoiceForm(
+        request.POST if request.method == "POST" else None,
+        instance=choice,
+        simulation=sim,
+    )
+    if form.is_valid():
+        updated = form.save(commit=False)
+        updated.step = choice.step
+        updated.save()
+        messages.success(request, f"Updated choice '{updated.label}'.")
+        return redirect("faculty_simulation_edit", pk=sim.pk)
+    return render(
+        request,
+        "learning/faculty_simulation_item_edit.html",
+        {
+            "sim": sim,
+            "form": form,
+            "item_kind": "choice",
+            "heading": "Edit branching choice",
+            "kicker": f"{sim.title} · Step {choice.step.step_order}: {choice.step.title}",
+            "submit_label": "Save choice",
+        },
+    )
+
+
+@login_required
+@require_POST
+def faculty_simulation_choice_delete(request, pk):
+    if not is_faculty_user(request.user):
+        return HttpResponseForbidden("Approved faculty access required.")
+    choice = _faculty_choice_or_404(request.user, pk)
+    sim_id = choice.step.simulation_id
+    label = choice.label
+    choice.delete()
+    messages.success(request, f"Deleted choice '{label}'.")
+    return redirect("faculty_simulation_edit", pk=sim_id)
 
 
 @login_required
@@ -812,7 +965,7 @@ def pwa_manifest(request):
 
 def service_worker(request):
     js = """
-const SHELL_CACHE = 'medved-shell-v1';
+const SHELL_CACHE = 'medved-shell-v2';
 const OFFLINE_CACHE = 'medved-offline-lessons-v1';
 const SHELL_ASSETS = [
   '/static/learning/site.css',
@@ -830,7 +983,15 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((k) => k.startsWith('medved-shell-') && k !== SHELL_CACHE)
+          .map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (event) => {
@@ -844,6 +1005,21 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.pathname.startsWith('/static/')) {
+    const isCodeAsset = url.pathname.endsWith('.css') || url.pathname.endsWith('.js');
+    if (isCodeAsset) {
+      event.respondWith(
+        fetch(req)
+          .then((res) => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(SHELL_CACHE).then((c) => c.put(req, copy));
+            }
+            return res;
+          })
+          .catch(() => caches.match(req))
+      );
+      return;
+    }
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {
         if (res.ok) {
