@@ -10,7 +10,8 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
 from ..forms import FacultyLessonForm
-from ..curriculum import AIRWAY_SAMPLE, AIRWAY_UNIT
+from ..anatomy import BY_SAMPLE
+from ..atlas import resolve_bookmark
 from ..models import Attempt, Course, CurriculumLink, Lesson, LessonProgress
 from ..roles import is_admin_user, is_faculty_user, safe_login_redirect_url
 from ..services.access import (
@@ -83,6 +84,7 @@ def lesson(request, pk):
         obj = accessible_lesson_or_404(request.user, pk)
 
     enrolled = is_enrolled_in_course(request.user, obj.course)
+    study = BY_SAMPLE.get(obj.sample_key)
     has_questions = obj.questions.exists()
     progress = None
     if enrolled and obj.published:
@@ -132,9 +134,10 @@ def lesson(request, pk):
             "lesson": obj,
             "enrolled": enrolled,
             "has_questions": has_questions,
-            "airway_reviewed": obj.sample_key == AIRWAY_SAMPLE
-            and CurriculumLink.objects.filter(
-                lesson=obj, unit=AIRWAY_UNIT, status=CurriculumLink.Status.REVIEWED
+            "study": study,
+            "study_views": [resolve_bookmark(key) for key in study.unit.models] if study else [],
+            "study_reviewed": study and CurriculumLink.objects.filter(
+                lesson=obj, unit=study.unit_key, status=CurriculumLink.Status.REVIEWED
             ).exists(),
             "progress": progress,
             "resources": _lesson_resources_for(request.user, obj),
@@ -152,6 +155,7 @@ def lesson_offline_content(request, pk):
         {
             "lesson": obj,
             "resources": resources,
+            "study": BY_SAMPLE.get(obj.sample_key),
         },
     )
     resp["Cache-Control"] = "private, no-store"

@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from ..anatomy import STUDIES
 from ..forms import CourseResourceForm
 from ..models import CourseResource
 from ..roles import is_admin_user, is_faculty_user
@@ -15,6 +16,7 @@ from ..services.access import (
     accessible_resources_qs,
     faculty_resource_or_404,
 )
+from ..services.curriculum import visible_links
 from ..services.resources import (
     permitted_lessons_for_resources,
     should_serve_as_attachment,
@@ -54,6 +56,22 @@ def atlas_resources_api(request):
             }
         )
 
+    guides = {s.key: s for s in STUDIES if topic in s.unit.models or topic == s.image}
+    units = [study.unit_key for study in guides.values()]
+    studies = []
+    for link in visible_links(request.user, units).filter(
+        lesson__sample_key__in=guides
+    ):
+        guide = guides[link.lesson.sample_key]
+        if link.unit == guide.unit_key:
+            studies.append(
+                {
+                    "id": link.lesson_id,
+                    "number": guide.number,
+                    "title": link.lesson.title,
+                    "url": reverse("lesson", args=[link.lesson_id]),
+                }
+            )
     lessons = [
         {
             "id": l.pk,
@@ -63,7 +81,13 @@ def atlas_resources_api(request):
         }
         for l in accessible_lessons_qs(request.user).filter(atlas_topic=topic)[:5]
     ]
-    return JsonResponse({"resources": resources, "lessons": lessons})
+    return JsonResponse(
+        {
+            "resources": resources,
+            "lessons": lessons,
+            "studies": sorted(studies, key=lambda row: row["number"]),
+        }
+    )
 
 
 def resource_download(request, pk):
@@ -119,7 +143,10 @@ def faculty_resources(request):
     )
     if form.is_valid():
         res = form.save(commit=False)
-        if not is_admin_user(request.user) and res.course.instructor_id != request.user.pk:
+        if (
+            not is_admin_user(request.user)
+            and res.course.instructor_id != request.user.pk
+        ):
             raise Http404
         res.created_by = request.user
         res.save()

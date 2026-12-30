@@ -42,7 +42,7 @@ ANATOMY = (
         "Orientation and body organisation",
         8,
         "Switch between front and side views. Sketch a sagittal plane, then compare it with the planes lesson.",
-        ("body",),
+        ("body", "spine", "ribs"),
     ),
     Unit(
         "Respiratory anatomy",

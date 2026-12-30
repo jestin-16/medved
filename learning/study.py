@@ -7,9 +7,11 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST
 
+from .anatomy import BY_SAMPLE
 from .atlas import TOPICS, atlas_counts, model_keys, preview_data
 from .models import (
     DISCIPLINE_CHOICES,
+    CurriculumLink,
     Course,
     Lesson,
     PracticeRun,
@@ -289,6 +291,17 @@ def library(request):
             Q(title__icontains=q) | Q(body__icontains=q)
         )
 
+    # On the overview group the ten study samples in one entry. Search still
+    # returns individual matches, including lessons detached from a study map.
+    series = False
+    if not q:
+        series_ids = CurriculumLink.objects.filter(
+            status__in=[CurriculumLink.Status.SAMPLE, CurriculumLink.Status.REVIEWED],
+            unit__startswith="nursing-2021-p01-anat105-",
+            lesson__sample_key__in=BY_SAMPLE,
+        ).values("lesson_id")
+        series = lessons_qs.filter(pk__in=series_ids).exists()
+        lessons_qs = lessons_qs.exclude(pk__in=series_ids)
     sim_filter = Q(public_sample=True)
     if request.user.is_authenticated:
         sim_filter |= Q(course__students=request.user) | Q(
@@ -319,6 +332,7 @@ def library(request):
         {
             "topics": filtered_topics,
             "open_courses": courses_qs.order_by("title"),
+            "series": series,
             "lessons": lessons_qs,
             "simulations": sims_qs[:6],
             "disciplines": DISCIPLINE_CHOICES,

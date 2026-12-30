@@ -2,6 +2,7 @@
 
 from django.db.models import Q
 
+from ..anatomy import BY_SAMPLE, STUDIES
 from ..models import CourseResource, CurriculumLink, Lesson, Simulation
 from ..roles import is_admin_user
 from .access import (
@@ -54,3 +55,16 @@ def owned_materials(user):
             qs = qs.filter(is_archived=False)
         for item in qs.order_by("course__title", "title", "pk"):
             yield f"{kind}-{item.pk}", (kind, item)
+
+
+def next_study(user, lesson):
+    study = BY_SAMPLE.get(lesson.sample_key)
+    if not study or study.number == len(STUDIES):
+        return None
+    following = STUDIES[study.number]
+    link = (
+        visible_links(user, [following.unit_key])
+        .filter(lesson__sample_key=following.key)
+        .first()
+    )
+    return link.lesson if link else None

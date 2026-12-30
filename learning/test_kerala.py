@@ -3,7 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from .atlas import model_keys
-from .kerala import ANATOMY, PROGRAMMES
+from .curriculum import ANATOMY, PROGRAMMES
 from .models import Course, Lesson, Simulation
 
 

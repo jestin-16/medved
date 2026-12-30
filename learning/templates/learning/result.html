@@ -17,5 +17,6 @@
 <p>{{ a.explanation }}</p></div>
 {% endfor %}
 <div class="actions"><a class="button" href="{% url 'quiz' lesson.pk %}">Try again</a><a href="{% url 'lesson' lesson.pk %}">Review lesson</a></div>
+{% if following %}<p><a href="{% url 'lesson' following.pk %}">Next lesson · {{ following.title }} →</a></p>{% elif lesson.sample_key %}<p><a href="{% url 'kerala_map' %}">Review all Applied Anatomy units →</a></p>{% endif %}
 </section>
 {% endblock %}

@@ -13,12 +13,14 @@ uv pip install -r requirements.txt
 .venv/bin/python manage.py seed_demo
 .venv/bin/python manage.py seed_atlas
 .venv/bin/python manage.py seed_curriculum
+.venv/bin/python manage.py seed_kerala
 .venv/bin/python manage.py runserver
 ```
 
 The bundled JS, fonts, icons and model files are ready to serve. The viewer needs a modern browser with WebGL 2 and gzip stream support. The 16 study views include static previews for browsers without WebGL. The local server must stay running.
 
 - Open [MEDVED Home](http://127.0.0.1:8000/) for the public overview, featured 3D previews (heart, brain, skull), featured course, sample lesson and account entry points. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
+- Open the [Kerala curriculum map](http://127.0.0.1:8000/library/kerala/) to browse selected KUHS programmes. B.Sc. Nursing Semester 1 includes ten ANAT 105 practice lessons with guided 3D exploration and 30 questions. Sign in and enrol to save progress. These independent samples await faculty review. See the [sources, study periods and upgrade notes](docs/KERALA_CURRICULUM.md).
 - Open [3D Atlas](http://127.0.0.1:8000/atlas/). Press `/` to search names, FMA concepts or FJ mesh IDs. Drag to orbit, right-drag to pan, and scroll or pinch to zoom. Use the camera menu for standard directions. Select a mesh or label to inspect it, or choose a row in Parts to isolate it.
 - Open [Full body](http://127.0.0.1:8000/atlas/?model=body) in Systems to combine layers. The initial combination shows the skeleton, heart, arteries and veins. Tick other layers to add them. Each group downloads on demand. A bookmark preserves the model or system, excluding temporary camera and layer changes.
 - [Create a student account](http://127.0.0.1:8000/signup/student/) (or choose a role at `/signup/`) and join **3D anatomy foundations** in the [study library](http://127.0.0.1:8000/library/). The [student dashboard](http://127.0.0.1:8000/dashboard/student/) shows Continue learning, course progress, graded lessons, missed objectives, simulation history, 3D practice history, study recommendations and saved models. Guest bookmarks transfer to the account on this browser when signing in or signing up.
@@ -93,6 +95,7 @@ docker compose run --rm web python manage.py migrate
 docker compose run --rm web python manage.py seed_demo
 docker compose run --rm web python manage.py seed_atlas
 docker compose run --rm web python manage.py seed_curriculum
+docker compose run --rm web python manage.py seed_kerala
 docker compose up -d
 ```
 

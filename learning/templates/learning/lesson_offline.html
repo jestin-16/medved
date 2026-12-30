@@ -19,7 +19,11 @@
       <h1>{{ lesson.title }}</h1>
       {{ lesson.body|linebreaks }}
     </div>
-  {% if lesson.sample_key == "kuhs-airway-v1" %}{% include "learning/airway.html" %}{% endif %}
+    {% if study %}
+      <img src="{% static 'learning/thumbs/' %}{{ study.image }}.webp" alt="{{ lesson.get_atlas_topic_display }}" width="210">
+      <h2>Guided exploration</h2>
+      <ol>{% for step in study.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    {% endif %}
     {% if lesson.planes_diagram %}{% include "learning/planes.html" %}{% endif %}
     {% if resources %}
       <section class="lesson-resources" style="margin-top:24px;">

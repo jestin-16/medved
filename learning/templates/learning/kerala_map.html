@@ -16,9 +16,9 @@
       <div class="km-track">
         <h2>{{ programme.name }}</h2>
         <small>{{ programme.scheme }}</small>
-        <ol aria-label="Study periods">
+        <ol aria-label="{% if code == 'nursing' %}Semesters{% else %}Study periods{% endif %}">
           {% for term in programme.stages %}
-          <li><a href="{% url 'kerala_stage' code forloop.counter %}" {% if period == forloop.counter %}aria-current="page"{% endif %}>{{ term.name }}</a></li>
+          <li><a href="{% url 'kerala_stage' code forloop.counter %}" {% if period == forloop.counter %}aria-current="page"{% endif %}>{% if code == "nursing" %}<span class="term-prefix">Semester </span>{{ forloop.counter }}{% else %}{{ term.name }}{% endif %}</a></li>
           {% endfor %}
         </ol>
       </div>
@@ -29,6 +29,31 @@
       </div>
     </aside>
     <div class="km-main">
+      {% if units %}
+        <section class="km-hero">
+          <div>
+            <div class="kicker">Semester 1 · ANAT 105</div>
+            <h2>Applied Anatomy</h2>
+            <p>10 units · 60 theory hours</p>
+            {% if resume %}<a class="button" href="{% url 'lesson' resume.pk %}">{% if completed %}Continue studying{% else %}Start learning{% endif %} →</a>{% endif %}
+          </div>
+          <img src="{% static 'learning/posters/heart.webp' %}" alt="" width="210" height="210">
+        </section>
+        <div class="km-unit-heading">
+          <h3>Study units</h3>
+          {% if user.is_authenticated %}<div><progress value="{{ completed }}" max="10" aria-label="Completed practice lessons"></progress> {{ completed }}/10 complete</div>{% else %}<a href="{% url 'login' %}?next={{ request.path }}">Sign in to save progress →</a>{% endif %}
+        </div>
+        {% for row in units %}
+        <details id="unit-{{ row.study.number }}" {% if row.study.number == start_unit %}open{% endif %}>
+          <summary><span>{{ row.study.number|stringformat:"02d" }}</span><img src="{% static 'learning/thumbs/' %}{{ row.study.image }}.webp" alt="" width="44" height="44" loading="lazy">{{ row.study.unit.name }}<small>{% if row.completed %}✓ {% endif %}{{ row.study.unit.hours }} h</small></summary>
+          <p>{{ row.study.unit.task }}</p>
+          {% for link in row.links %}{% include "learning/unit_material.html" with in_unit=True %}{% endfor %}
+          {% if row.study.number == 9 %}<p><a class="button" href="{% url 'organ_study' %}">Explore the uterus in 3D →</a></p>{% endif %}
+          {% if row.study.unit.reference %}<p><a href="{{ row.study.unit.reference }}" target="_blank" rel="noopener">Human Reference Atlas ↗</a></p>{% endif %}
+          {% include 'learning/kerala_models.html' with models=row.views %}
+        </details>
+        {% endfor %}
+      {% endif %}
       <div class="km-intro">
         <div class="kicker">{{ programme.name }} · {{ stage.name }}</div>
         <h2>{{ stage.title }}</h2>
@@ -37,18 +62,7 @@
       {% if linked %}
         <h3>Unit materials</h3>
         {% for link in linked %}
-        <section class="unit-material">
-          <small>{{ link.unit_title }} · {{ link.kind }} · {% if link.status == 'sample' %}Practice sample, pending faculty review{% else %}Faculty-reviewed link{% endif %}</small>
-          {% if link.lesson_id %}<a href="{% url 'lesson' link.lesson_id %}">{{ link.lesson.title }} →</a>
-          {% elif link.simulation_id %}<a href="{% url 'simulation_detail' link.simulation_id %}">{{ link.simulation.title }} →</a>
-          {% else %}
-            <strong>{{ link.resource.title }}</strong>
-            {% if link.resource.summary %}<p>{{ link.resource.summary }}</p>{% endif %}
-            {% if link.resource.content %}{{ link.resource.content|linebreaks }}{% endif %}
-            {% if link.resource.file %}<a href="{% url 'resource_download' link.resource_id %}">Download file</a>{% endif %}
-            {% if link.resource.external_url %}<a href="{{ link.resource.external_url }}" rel="noopener">Open reference ↗</a>{% endif %}
-          {% endif %}
-        </section>
+        {% include "learning/unit_material.html" %}
         {% endfor %}
       {% endif %}
       <h3>Suggested study activity</h3>
@@ -64,22 +78,10 @@
           {% endfor %}
         </div>
       {% endif %}
-      {% if units %}
-        <h3>Applied Anatomy <small>ANAT 105 · 60 theory hours</small></h3>
-        <p>Choose a unit to see its study task and 3D views. <a href="{% url 'organ_study' %}">Open the Unit IX uterus study →</a></p>
-        {% for unit, views in units %}
-        <details id="unit-{{ forloop.counter }}" {% if forloop.first %}open{% endif %}>
-          <summary><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ unit.name }} <small>{{ unit.hours }} h</small></summary>
-          <p>{{ unit.task }}</p>
-          {% if forloop.counter == 9 %}<p><a class="button" href="{% url 'organ_study' %}">Explore the uterus in 3D →</a></p>{% endif %}
-          {% if unit.reference %}<p><a href="{{ unit.reference }}" target="_blank" rel="noopener">Explore female organs in the Human Reference Atlas ↗</a></p>{% endif %}
-          {% include 'learning/kerala_models.html' with models=views %}
-        </details>
-        {% endfor %}
-      {% elif models %}
+      {% if models %}
         <h3>Related 3D views</h3>
         {% include 'learning/kerala_models.html' %}
-      {% elif not lessons and not cases and not linked %}
+      {% elif not units and not lessons and not cases and not linked %}
         <p class="km-empty">No matching MEDVED materials are available to you for this period.</p>
       {% endif %}
       <p class="km-note">MEDVED summarises selected subjects from Kerala University of Health Sciences. Study suggestions and topic matches are independent of KUHS. Check your admission scheme with your college. These activities carry no university credit or clinical sign-off.</p>

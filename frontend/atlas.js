@@ -317,7 +317,7 @@ function renderInfo() {
     };
     desc.append(layers);
   }
-  if (item) {
+  if (item || systems[current] || current.startsWith("FMA")) {
     const resBox = document.createElement("div");
     resBox.className = "atlas-resources";
     desc.append(resBox);
@@ -325,14 +325,28 @@ function renderInfo() {
     fetch("/api/atlas/resources/?topic=" + encodeURIComponent(topicKey))
       .then((r) => (r.ok ? r.json() : null))
       .then((payload) => {
-        if (!payload || topicKey !== current) return;
+        if (!payload || topicKey !== current || !resBox.isConnected) return;
+        const studies = payload.studies || [];
+        const fragment = document.createDocumentFragment();
+        for (const study of studies) {
+          const link = document.createElement("a");
+          link.className = "study-jump";
+          link.href = study.url;
+          const caption = document.createElement("small");
+          caption.textContent = "ANAT 105 · Unit " + study.number;
+          link.append(caption, study.title + " →");
+          fragment.append(link);
+        }
+        desc.insertBefore(fragment, desc.querySelector(".reading") || resBox);
         const items = [
-          ...(payload.lessons || []).map((l) => ({
-            title: l.title,
-            meta: "Lesson · " + l.course,
-            url: l.url,
-            external: false,
-          })),
+          ...(payload.lessons || [])
+            .filter((l) => !studies.some((s) => s.id === l.id))
+            .map((l) => ({
+              title: l.title,
+              meta: "Lesson · " + l.course,
+              url: l.url,
+              external: false,
+            })),
           ...(payload.resources || []).map((r) => ({
             title: r.title,
             meta: r.type,
@@ -340,7 +354,10 @@ function renderInfo() {
             external: r.external,
           })),
         ];
-        if (!items.length) return;
+        if (!items.length) {
+          resBox.remove();
+          return;
+        }
         const h = document.createElement("h3");
         h.textContent = "Educational resources";
         resBox.append(h);

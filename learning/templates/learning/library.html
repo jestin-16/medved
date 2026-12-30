@@ -1,8 +1,16 @@
 {% extends 'learning/base.html' %}{% load static %}
 {% block title %}Study library{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/kerala.css' %}">{% endblock %}
 {% block content %}
 <div class="kicker">Medicine · Nursing · Allied health sciences</div>
 <h1>Study library</h1>
+{% if series %}
+<a class="km-library" href="{% url 'kerala_map' %}">
+  <img width="94" height="94" src="{% static 'learning/thumbs/brain.webp' %}" alt="">
+  <span><small>KUHS · B.Sc. Nursing · Semester 1</small><b>Applied Anatomy</b>10 units with 3D study guides and quizzes</span>
+  <strong>Study units →</strong>
+</a>
+{% endif %}
 <p><a href="{% url 'kerala_map' %}">Browse the Kerala curriculum map →</a> &nbsp; B.Sc. Nursing, MBBS, BPT and B.Sc. MLT</p>
 
 <form method="get" class="library-filter">

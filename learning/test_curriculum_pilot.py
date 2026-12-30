@@ -160,7 +160,7 @@ class PilotTests(TestCase):
         sample.course.save()
         CurriculumLink.objects.update(status="retired")
         call_command("seed_kerala", stdout=StringIO())
-        self.assertEqual(CurriculumLink.objects.get().status, "retired")
+        self.assertEqual(CurriculumLink.objects.get(lesson=sample).status, "retired")
         self.assertEqual(
             Lesson.objects.get(sample_key=AIRWAY_SAMPLE).title, "Edited practice"
         )
@@ -212,3 +212,94 @@ class PilotTests(TestCase):
         for _, key, identifier in STRUCTURES:
             self.assertEqual(mapping[key], identifier)
             self.assertEqual(meshes[key], identifier)
+
+
+class AnatomySeriesTests(TestCase):
+    def setUp(self):
+        call_command("seed_kerala", stdout=StringIO())
+
+    def test_all_units_include_three_scored_questions_and_accessible_guides(self):
+        from .anatomy import STUDIES
+        from .atlas import model_keys
+        from .curriculum import ANATOMY
+
+        self.assertEqual(len(STUDIES), len(ANATOMY))
+        self.assertEqual(CurriculumLink.objects.count(), 10)
+        for index, study in enumerate(STUDIES, 1):
+            with self.subTest(number=index):
+                self.assertEqual(study.number, index)
+                lesson = Lesson.objects.get(sample_key=study.key)
+                self.assertEqual(lesson.questions.count(), 3)
+                self.assertTrue(set(study.unit.models) <= model_keys())
+                self.assertTrue(
+                    CurriculumLink.objects.filter(
+                        unit=study.unit_key, lesson=lesson
+                    ).exists()
+                )
+                for name in ["lesson", "lesson_offline_content"]:
+                    response = self.client.get(reverse(name, args=[lesson.pk]))
+                    self.assertContains(response, study.steps[0])
+                    self.assertContains(response, f"thumbs/{study.image}.webp")
+                answers = {str(q.pk): q.correct for q in lesson.questions.all()}
+                result = self.client.post(reverse("quiz", args=[lesson.pk]), answers)
+                self.assertContains(result, "3 of 3")
+                if index < 10:
+                    self.assertContains(result, STUDIES[index].title)
+                else:
+                    self.assertContains(result, "Review all Applied Anatomy units")
+        self.assertFalse(Attempt.objects.exists())
+
+    def test_upgrade_preserves_pilot_edits_and_review_decisions(self):
+        pilot = Lesson.objects.get(sample_key=AIRWAY_SAMPLE)
+        # Simulate a database that has only the original pilot.
+        Lesson.objects.exclude(pk=pilot.pk).delete()
+        pilot.title = "Teacher adaptation"
+        pilot.save()
+        CurriculumLink.objects.filter(lesson=pilot).update(status="retired")
+        call_command("seed_kerala", dry_run=True, stdout=StringIO())
+        self.assertEqual(Lesson.objects.count(), 1)
+        for _ in range(2):
+            call_command("seed_kerala", stdout=StringIO())
+        self.assertEqual(Course.objects.count(), 1)
+        self.assertEqual(pilot.course.lessons.count(), 10)
+        self.assertEqual(CurriculumLink.objects.filter(status="sample").count(), 9)
+        self.assertEqual(Lesson.objects.get(pk=pilot.pk).title, "Teacher adaptation")
+        self.assertNotContains(self.client.get(reverse("kerala_map")), pilot.title)
+
+    def test_completion_is_personal_and_atlas_respects_visibility(self):
+        from .anatomy import STUDIES
+
+        first = Lesson.objects.get(sample_key=STUDIES[0].key)
+        second = Lesson.objects.get(sample_key=STUDIES[1].key)
+        student = get_user_model().objects.create_user("student")
+        first.course.students.add(student)
+        self.client.force_login(student)
+        answers = {str(q.pk): q.correct for q in first.questions.all()}
+        self.client.post(reverse("quiz", args=[first.pk]), answers)
+        self.client.post(reverse("quiz", args=[first.pk]), answers)
+        page = self.client.get(reverse("kerala_map"))
+        self.assertContains(page, "1/10 complete")
+        self.assertEqual(page.context["resume"], second)
+        self.assertEqual(page.context["start_unit"], 2)
+        for unit, expected in [("10", 10), ("0", 2), ("bad", 2)]:
+            page = self.client.get(reverse("kerala_map"), {"unit": unit})
+            self.assertEqual(page.context["start_unit"], expected)
+            self.assertEqual(page.context["resume"], second)
+        self.client.logout()
+        self.assertEqual(
+            self.client.get(reverse("kerala_map")).context["resume"], first
+        )
+        endpoint = reverse("atlas_resources_api")
+        self.assertEqual(
+            self.client.get(endpoint, {"topic": "FMA7394"}).json()["studies"][0]["id"],
+            second.pk,
+        )
+        second.published = False
+        second.save()
+        self.assertEqual(
+            self.client.get(endpoint, {"topic": "FMA7394"}).json()["studies"], []
+        )
+        self.assertNotContains(
+            self.client.post(reverse("quiz", args=[first.pk]), answers), second.title
+        )
+        self.assertNotContains(self.client.get(reverse("kerala_map")), second.title)

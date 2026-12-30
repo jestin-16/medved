@@ -22,6 +22,7 @@ from ..services.access import (
     is_enrolled_in_course,
 )
 from ..services.analytics import first_attempt_stats
+from ..services.curriculum import next_study
 
 
 def _evaluate_structured_answer(question, response_text):
@@ -112,7 +113,7 @@ def quiz(request, pk):
         return render(
             request,
             "learning/result.html",
-            {"lesson": lesson, "answers": answers, "score": score},
+            {"lesson": lesson, "answers": answers, "score": score, "following": next_study(request.user,lesson)},
         )
     return render(
         request,
@@ -132,6 +133,7 @@ def result(request, pk):
             "score": attempt.score,
             "answers": attempt.answers,
             "saved": True,
+            "following": next_study(request.user,attempt.lesson),
         },
     )
 

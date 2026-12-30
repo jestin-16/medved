@@ -1,0 +1,12 @@
+        <section class="unit-material">
+          <small>{% if not in_unit %}{{ link.unit_title }} · {% endif %}{{ link.kind }} · {% if link.status == 'sample' %}Practice · Pending review{% else %}Faculty-reviewed link{% endif %}</small>
+          {% if link.lesson_id %}<a href="{% url 'lesson' link.lesson_id %}">{{ link.lesson.title }} →</a>
+          {% elif link.simulation_id %}<a href="{% url 'simulation_detail' link.simulation_id %}">{{ link.simulation.title }} →</a>
+          {% else %}
+            <strong>{{ link.resource.title }}</strong>
+            {% if link.resource.summary %}<p>{{ link.resource.summary }}</p>{% endif %}
+            {% if link.resource.content %}{{ link.resource.content|linebreaks }}{% endif %}
+            {% if link.resource.file %}<a href="{% url 'resource_download' link.resource_id %}">Download file</a>{% endif %}
+            {% if link.resource.external_url %}<a href="{{ link.resource.external_url }}" rel="noopener">Open reference ↗</a>{% endif %}
+          {% endif %}
+        </section>

@@ -17,7 +17,7 @@ Subject labels are shortened. The map omits some subsidiary subjects, electives,
 
 | Semester | Current MEDVED connection | Next content to commission |
 | --- | --- | --- |
-| 1 | Plane diagram, heart, skull, hand and airway lessons when accessible. All ten ANAT 105 units have model links. | Explain one landmark per unit. Review the new uterus study, add adjacent structures and develop tissue diagrams and practical checks. |
+| 1 | Plane diagram, heart, skull, hand and airway lessons when accessible. Each ANAT 105 unit has a guided study sample and three explained questions. | Review the samples with faculty. Review the new uterus study, add adjacent structures and develop tissue diagrams and practical checks. |
 | 2 | Airway and rib cage for assessment. Digestive views for nutrition. | Faculty-authored assessment checklist and nutrition worksheet. |
 | 3 | Cardiac and airway scenarios, subject to access. | Review case decisions and add infection prevention exercises. |
 | 4 | Brain and eye revision. | Ageing, ethics and palliative care cases. |
@@ -63,7 +63,7 @@ Apply migrations, including [0008](../learning/migrations/0008_curriculum_pilot.
 .venv/bin/python manage.py seed_kerala
 ```
 
-The importer reuses the inactive sample author's nursing course when available. On an empty database it creates a dedicated practice course. The airway exercise is a public practice lesson. Its three questions only produce saved attempts for enrolled students. Reruns preserve later edits and review decisions. A conflicting active instructor or ambiguous course causes the command to stop without changing the database.
+The importer reuses the inactive sample author's nursing course when available. On an empty database it creates a dedicated practice course. The importer adds missing lessons to an existing airway pilot. All ten units have public practice lessons, each with three questions and feedback. Only enrolled students can save attempts. The map shows their completed lessons and opens the first unfinished unit by default. Reruns preserve later edits and review decisions. A conflicting active instructor or ambiguous course causes the command to stop without changing the database.
 
 1. In Profile & security, choose a study period. The dashboard links to the saved period. Clearing the preference preserves enrolments and results.
 2. On the Nursing Semester 1 page, open the Unit II airway sample. Use the links to compare the main bronchi. Join the course to save scored attempts. Review the first attempt and the retake in the lesson report. Teaching sources include [StatPearls on the tracheobronchial tree](https://www.ncbi.nlm.nih.gov/books/NBK556044/) and [OpenStax on the respiratory system](https://openstax.org/books/anatomy-and-physiology/pages/22-1-organs-and-structures-of-the-respiratory-system).
@@ -71,4 +71,4 @@ The importer reuses the inactive sample author's nursing course when available. 
 4. The [Unit IX study](http://localhost:8000/library/kerala/anatomy/uterus/) loads the original GLB only on its dedicated page. Students see three regional labels, an interactive view and a reading link. Approved faculty and administrators see additional draft explanations and checks. These remain in [the view module](../learning/views/curriculum.py) pending editorial review. Changing a course link does not publish these notes. Teaching sources include [uterine anatomy](https://www.ncbi.nlm.nih.gov/books/NBK470297/) and [uterine physiology](https://www.ncbi.nlm.nih.gov/books/NBK557575/).
 5. Rebuild the three browser entry points together with `npm run build`. Run `.venv/bin/python manage.py test` for profile, permissions, scoring, idempotency and model crosswalk checks.
 
-Next authoring priority is ANAT 105 Unit III, following the digestive tract and comparing the liver and pancreas. Obtain faculty review of the pilot before institutional assessment.
+The [ten study guides](../learning/anatomy.py) are samples pending faculty review. Each targets a small part of its unit. The 60 hours shown on the map describe the syllabus allocation. The samples do not cover all of that material or confer course credit.

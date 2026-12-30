@@ -33,7 +33,7 @@
 <p>Coverage reflects your assigned materials. A draft or retired link never changes publication or grades.</p>
 {% for key, row in rows.items %}
 <section class="coverage-row">
-  <div><strong>{{ row.title }}</strong> <span class="pill">{{ row.state }}</span></div>
+  <div><strong>{{ row.title }}</strong> <span class="pill" data-state="{{ row.state }}">{{ row.state }}</span></div>
   {% for link in row.links %}
     <form method="post">
       {% csrf_token %}<input type="hidden" name="link" value="{{ link.pk }}">
