@@ -1,0 +1,54 @@
+{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}Uterus · Applied Anatomy{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/organ.css' %}">{% endblock %}
+{% block content %}
+<a class="organ-back" href="{% url 'kerala_map' %}#unit-9">← Applied Anatomy · Unit IX</a>
+<h1>Uterus</h1>
+<p class="organ-lead">Explore three regions of an isolated reference organ. The surrounding pelvis and pregnancy are outside the scope of this model.</p>
+<div class="organ-study" id="organ-study" data-url="{% static 'learning/models/hra/VH_F_Uterus.glb' %}">
+  <section class="organ-view" aria-label="Interactive organ">
+    <canvas id="organ-canvas" tabindex="0" aria-label="Uterus. Use arrow keys to rotate and plus or minus to zoom." aria-describedby="controls-hint"></canvas>
+    <div class="organ-badge"><span></span><b id="current-name" aria-live="polite">Body</b></div>
+    <div id="organ-message" role="status">Loading 3D model…</div>
+    <div class="organ-controls">
+      <button id="smaller" disabled aria-label="Zoom out">−</button>
+      <button id="larger" disabled aria-label="Zoom in">+</button>
+      <button id="isolate" disabled aria-pressed="false">Isolate</button>
+      <button id="restore" disabled>Reset view</button>
+    </div>
+  </section>
+  <section class="organ-side">
+    <div class="kicker">ANAT 105 · Structure guide</div>
+    <h2>Choose a region</h2>
+    <div class="organ-parts" role="group" aria-label="Regions">
+    {% for name, node, identifier in structures %}
+      <button data-node="{{ node }}" data-id="{{ identifier }}" data-title="{{ name }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <span>0{{ forloop.counter }}</span><span>{{ name }}<small>{{ identifier }}</small></span>
+      </button>
+    {% endfor %}
+    </div>
+    {% if notes %}
+      <div class="draft-mark">Faculty preview · Draft notes</div>
+      {% for name, note in notes.items %}
+        <div data-note="{{ name }}" class="organ-note">
+          <h3>{{ name }}</h3><p>{{ note.0 }}</p><p><strong>Try it</strong> · {{ note.1 }}</p>
+          <details><summary>{{ note.2 }}</summary><p>{{ note.3 }}</p></details>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>Compare the fundus, body and cervix. Isolate a region to see its shape, then restore the full view to see how it fits.</p>
+    {% endif %}
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK470297/" rel="noopener" target="_blank">Read about uterine anatomy ↗</a>
+  </section>
+</div>
+<p id="controls-hint">Drag or use the arrow keys to rotate. Scroll, pinch or use + and − to zoom. The colours highlight study regions.</p>
+<details class="organ-credit">
+  <summary>Model sources and limitations</summary>
+  <p>Kristen Browne and Heidi Schlehlein (2022), <a href="https://doi.org/10.48539/HBM228.JBNJ.299">3D Reference Organ for Uterus v1.1</a>, HuBMAP Human Reference Atlas. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p><a href="https://github.com/hubmapconsortium/hra-kg/tree/7950003fff8a837f252551eb777055cfd8186e6d/digital-objects/ref-organ/uterus-female/v1.1/raw">Source files at revision 7950003</a>. MEDVED rotates, colours and filters the original geometry for study. Overlapping wall surfaces are hidden. One node lacks an ontology match and is excluded from selection.</p>
+  <p>Further reading · <a href="https://www.ncbi.nlm.nih.gov/books/NBK557575/">Physiology of the uterus</a></p>
+</details>
+<noscript>Enable JavaScript for rotation and selection. The structure list and reading links remain available.</noscript>
+<script type="module" src="{% static 'learning/organ.bundle.js' %}"></script>
+{% endblock %}

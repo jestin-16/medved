@@ -2,8 +2,14 @@
 {% block title %}{{ sim.title }}{% endblock %}
 {% block content %}
 <section class="paper report-paper">
+  {% if is_preview %}
+    <div class="status-banner status-pending" role="status">
+      <strong>Faculty preview mode</strong> — {% if sim.is_archived %}Archived{% elif sim.published %}Published{% else %}Draft{% endif %}. Progress here is not saved to student records.
+      <a href="{% url 'faculty_simulation_edit' sim.pk %}">Return to builder →</a>
+    </div>
+  {% endif %}
   <a href="{% url 'simulations' %}">← All simulations</a>
-  <div class="kicker">{{ sim.get_discipline_display }} · {{ sim.get_mode_display }}</div>
+  <div class="kicker">{{ sim.get_discipline_display }} · {{ sim.get_mode_display }} · Max score {{ max_score }} pt{{ max_score|pluralize }}</div>
   <h1>{{ sim.title }}</h1>
   <p>{{ sim.overview }}</p>
 
@@ -22,9 +28,10 @@
   {% endif %}
 
   <div class="actions" style="margin-top:20px;">
-    <a class="button" href="{% url 'simulation_play' sim.pk %}">Start or resume simulation →</a>
-    <form method="post" action="{% url 'simulation_play' sim.pk %}">
+    <a class="button" href="{% url 'simulation_play' sim.pk %}{% if is_preview %}?preview=1{% endif %}">{% if is_preview %}Start preview →{% else %}Start or resume simulation →{% endif %}</a>
+    <form method="post" action="{% url 'simulation_play' sim.pk %}{% if is_preview %}?preview=1{% endif %}">
       {% csrf_token %}
+      {% if is_preview %}<input type="hidden" name="preview" value="1">{% endif %}
       <input type="hidden" name="restart" value="1">
       <button type="submit" class="button secondary">Start fresh attempt</button>
     </form>

@@ -1,10 +1,16 @@
 {% extends 'learning/base.html' %}
-{% block title %}Simulation Debrief · {{ sim.title }}{% endblock %}
+{% block title %}Simulation Debrief · {{ sim_title|default:sim.title }}{% endblock %}
 {% block content %}
 <section class="paper report-paper">
-  <div class="kicker">{{ sim.title }} · Debrief</div>
+  {% if is_preview %}
+    <div class="status-banner status-pending" role="status">
+      <strong>Faculty preview complete</strong> — this preview was not saved to student records.
+      <a href="{% url 'faculty_simulation_edit' sim.pk %}">Return to builder →</a>
+    </div>
+  {% endif %}
+  <div class="kicker">{{ sim_title|default:sim.title }}{% if sim.is_archived %} · Archived{% endif %} · Debrief</div>
   <h1>Scenario score: {{ score }} of {{ max_score }}</h1>
-  <p>{% if saved %}Your completed simulation attempt has been saved to your student dashboard.{% else %}Guest preview complete. Sign in to save simulation history.{% endif %}</p>
+  <p>{% if saved %}Your completed simulation attempt has been saved to your student dashboard.{% elif is_preview %}Preview debrief complete.{% else %}Guest preview complete. Sign in to save simulation history.{% endif %}</p>
 
   {% for item in history %}
     <div class="review">
@@ -19,11 +25,14 @@
   {% endfor %}
 
   <div class="actions">
-    <form method="post" action="{% url 'simulation_play' sim.pk %}">
-      {% csrf_token %}
-      <input type="hidden" name="restart" value="1">
-      <button type="submit">Replay scenario</button>
-    </form>
+    {% if not sim.is_archived %}
+      <form method="post" action="{% url 'simulation_play' sim.pk %}{% if is_preview %}?preview=1{% endif %}">
+        {% csrf_token %}
+        {% if is_preview %}<input type="hidden" name="preview" value="1">{% endif %}
+        <input type="hidden" name="restart" value="1">
+        <button type="submit">{% if is_preview %}Replay preview{% else %}Replay scenario{% endif %}</button>
+      </form>
+    {% endif %}
     <a class="button secondary" href="{% url 'simulations' %}">All simulations</a>
     {% if user.is_authenticated %}<a class="button ghost" href="{% url 'student_dashboard' %}">Student dashboard</a>{% endif %}
   </div>

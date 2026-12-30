@@ -1,0 +1,309 @@
+.page-kerala_stage main,
+.page-kerala_map main {
+  max-width: 1100px;
+  padding-top: 36px;
+}
+.km a {
+  text-underline-offset: 4px;
+}
+.km-back,
+.km small,
+.km-note {
+  font-size: 14px;
+  color: #506572;
+}
+.km h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 12px 0 24px;
+}
+.km-tabs,
+.km-models {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.km-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: clamp(16px, 4vw, 42px);
+}
+.km-tabs a {
+  padding: 8px 0 12px;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+.km-tabs [aria-current] {
+  color: #00685f;
+  border-bottom: 3px solid;
+}
+.km-layout {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 54px);
+  margin-top: 30px;
+}
+.km h2 {
+  margin: 0;
+  line-height: 1.25;
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.km-track {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.km ol {
+  padding: 0;
+  margin: 15px -6px -6px;
+  list-style: none;
+}
+.km ol a {
+  display: block;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.km ol a:hover,
+.km-models a:hover,
+.km-material a:hover,
+.km summary:hover {
+  background: #f2f9f8;
+}
+.km ol [aria-current] {
+  background: var(--mint);
+  color: #006259;
+  font-weight: 700;
+}
+.km-source {
+  display: grid;
+  gap: 5px;
+  margin: 20px 12px;
+  font-size: 14px;
+}
+.km-source strong {
+  color: var(--ink);
+}
+.km-intro {
+  background: #edf8f6;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 28px);
+}
+.km-intro h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 8px 0 14px;
+}
+.km-intro ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 28px;
+  font-size: 15px;
+  margin: 0;
+  padding-left: 18px;
+}
+.km-intro li::marker {
+  color: var(--green);
+}
+.km h3 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  margin: 26px 0 6px;
+}
+.km h3 small {
+  display: inline-block;
+  font-weight: 500;
+  margin-left: 8px;
+  letter-spacing: 0;
+}
+.km p {
+  margin: 6px 0 16px;
+  color: #465e6d;
+}
+.km-material a,
+.km summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 10px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  text-decoration: none;
+}
+.km-material a span {
+  flex: 1;
+}
+.km-material small {
+  min-width: 84px;
+}
+.km summary small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.km summary span {
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+.km summary::after {
+  content: "+";
+  font-size: 20px;
+  color: var(--green);
+}
+.km details[open] summary::after {
+  content: "−";
+}
+.km details p {
+  margin: 0 10px 12px 42px;
+  font-size: 15px;
+}
+.km details .km-models {
+  margin: 0 0 18px 42px;
+}
+.km-models a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-radius: 9px;
+  padding: 5px 12px;
+  color: #00675e;
+  border: 1px solid #c4dfdb;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 48px;
+}
+.km-models img {
+  object-fit: contain;
+}
+.km .km-note {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  .km-layout {
+    display: block;
+    margin-top: 16px;
+  }
+  .km-tabs {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .km-tabs a {
+    font-size: 13px;
+  }
+  .km-track {
+    padding: 0;
+    border: 0;
+  }
+  .km-track h2 {
+    display: inline;
+    margin-right: 8px;
+    font-size: 15px;
+  }
+  .km ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 10px 0;
+    gap: 5px;
+  }
+  .km ol a {
+    padding: 9px 8px;
+    background: #f4f7f7;
+    font-size: 13px;
+  }
+  .km-source {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 14px 0;
+    gap: 4px 9px;
+    align-items: baseline;
+  }
+  .km-source,
+  .km-source small {
+    font-size: 12px;
+  }
+  .km-intro ul {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .km h3 small {
+    display: block;
+    margin: 5px 0;
+  }
+  .km details p,
+  .km details .km-models {
+    margin-left: 5px;
+  }
+  .km summary,
+  .km-material a {
+    gap: 8px;
+    padding: 12px 4px;
+  }
+}
+.unit-material {
+  padding: 15px 20px;
+  margin: 10px 0;
+  background: #f5faf9;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.unit-material small,
+.unit-material a {
+  display: block;
+}
+.unit-material a {
+  margin-top: 5px;
+  font-weight: 600;
+}
+.map-picker,
+.coverage-row form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin: 18px 0;
+}
+.map-picker label {
+  min-width: 0;
+  flex: 1 1 230px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.map-picker select,
+#id_study_period {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 6px;
+  border: 1px solid #bccfd1;
+  border-radius: 9px;
+  padding: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+.coverage-row {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.coverage-row form {
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 0;
+}
+.coverage-row small {
+  color: var(--muted);
+}
+.coverage-row button {
+  padding: 8px 12px;
+}
+.coverage-row .pill {
+  margin-left: 8px;
+}

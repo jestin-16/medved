@@ -27,3 +27,7 @@ Earlier repository revisions included female reference anatomy: Kristen Browne a
 Adaptations: translated native meter/Y-up coordinates onto the stage, coincident vertices welded and source normals averaged, geometry simplified with a 0.2% per-structure relative error bound, and normals quantized. Colors and display systems are curated for this interface. All 888 source meshes are represented, with 1,073 source nodes available as selectable individual or compound concepts.
 
 This is a reference assembly with whole-body surface and selected organs, including female reproductive anatomy. Its skeleton and muscle coverage is partial. It is not a complete model of every human structure or a single-person scan. Eight placenta/umbilical structures are classified under Pregnancy reference and hidden by default.
+
+## Separate Unit IX organ study
+
+Kristen Browne and Heidi Schlehlein (2022), [3D Reference Organ for Uterus v1.1](https://doi.org/10.48539/HBM228.JBNJ.299), HuBMAP Human Reference Atlas. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source GLB and crosswalk](https://github.com/hubmapconsortium/hra-kg/tree/7950003fff8a837f252551eb777055cfd8186e6d/digital-objects/ref-organ/uterus-female/v1.1/raw) are unmodified. MEDVED rotates, colours and selectively displays meshes at runtime. The three study labels use original ontology IDs. The unmatched cornua node is excluded from selection. Display colours and notes are MEDVED additions. This separate reference does not establish pelvic relationships or model pregnancy.

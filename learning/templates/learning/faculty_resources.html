@@ -12,8 +12,8 @@
 <div class="dash-grid-2">
   <section class="dash-card form-card">
     <h2>Add or upload resource</h2>
-    <p class="section-note">Attach study notes, documents, or references to a course, lesson, or 3D atlas structure. Resources marked approved are indexed for the AI Study Assistant.</p>
-    <form method="post" enctype="multipart/form-data">
+    <p class="section-note">Attach study notes, documents (PDF, TXT, MD, CSV, Office, PNG/JPG/WebP, max 10 MB), or references. Resources linked to unpublished or non-public-sample lessons cannot be marked public. Approved resources are indexed for the AI Study Assistant.</p>
+    <form method="post" enctype="multipart/form-data" id="resource-form">
       {% csrf_token %}
       {{ form.non_field_errors }}
       {% for field in form %}
@@ -24,6 +24,7 @@
             <label for="{{ field.id_for_label }}">{{ field.label }}</label>
             {{ field }}
           {% endif %}
+          {% if field.help_text %}<small class="muted-text">{{ field.help_text }}</small>{% endif %}
           {{ field.errors }}
         </div>
       {% endfor %}
@@ -38,7 +39,11 @@
         <div class="card-kicker">{{ r.course.title }} · {{ r.get_resource_type_display }}{% if r.atlas_topic %} · 3D: {{ r.get_atlas_topic_display }}{% endif %}</div>
         <h3>{{ r.title }}</h3>
         {% if r.summary %}<p>{{ r.summary }}</p>{% endif %}
-        <p class="muted-text">AI RAG: {% if r.approved_for_ai %}Approved{% else %}Excluded{% endif %}{% if r.lesson %} · Lesson: {{ r.lesson.title }}{% endif %}</p>
+        <p class="muted-text">
+          <span class="pill {% if r.visibility == 'public' %}pill-approved{% else %}pill-pending{% endif %}">{{ r.get_visibility_display }}</span>
+          · AI RAG: {% if r.approved_for_ai %}Approved{% else %}Excluded{% endif %}
+          {% if r.lesson %} · Lesson: {{ r.lesson.title }}{% if not r.lesson.published %} (Draft){% endif %}{% endif %}
+        </p>
         <div class="card-actions">
           <a class="button secondary btn-sm" href="{% url 'faculty_resource_edit' r.pk %}">Edit</a>
           {% if r.file %}<a class="button ghost btn-sm" href="{% url 'resource_download' r.pk %}">Download</a>{% endif %}
@@ -53,4 +58,37 @@
     {% endfor %}
   </section>
 </div>
+
+<script>
+(function(){
+  const courseSelect = document.getElementById('id_course');
+  const lessonSelect = document.getElementById('id_lesson');
+  if (!courseSelect || !lessonSelect || courseSelect.disabled) return;
+  const currentLesson = lessonSelect.value;
+  async function syncLessons(preserveValue){
+    const courseId = courseSelect.value;
+    if (!courseId) {
+      lessonSelect.innerHTML = '<option value="">Course-level (no specific lesson)</option>';
+      return;
+    }
+    try {
+      const resp = await fetch(`/api/faculty/lessons/?course_id=${encodeURIComponent(courseId)}`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const prev = preserveValue ? currentLesson : '';
+      lessonSelect.innerHTML = '<option value="">Course-level (no specific lesson)</option>';
+      (data.lessons || []).forEach(function(l){
+        const opt = document.createElement('option');
+        opt.value = String(l.id);
+        const suffix = l.published ? (l.public_sample ? ' (public sample)' : '') : ' (draft)';
+        opt.textContent = l.title + suffix;
+        if (prev && String(l.id) === String(prev)) opt.selected = true;
+        lessonSelect.appendChild(opt);
+      });
+    } catch {}
+  }
+  courseSelect.addEventListener('change', function(){ syncLessons(false); });
+  if (courseSelect.value) syncLessons(true);
+})();
+</script>
 {% endblock %}

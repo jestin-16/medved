@@ -1,0 +1,46 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#007e75">
+  <title>{{ lesson.title }} (Offline copy) · MEDVED</title>
+  <link rel="stylesheet" href="{% static 'learning/site.css' %}">
+  <link rel="stylesheet" href="{% static 'learning/platform.css' %}?v=2">
+</head>
+<body class="page-lesson-offline" data-user-scope="guest">
+<main id="main-content" class="paper report-paper" style="max-width:860px;margin:24px auto;padding:24px;">
+  <div class="status-banner status-pending" role="status">
+    <strong>Offline lesson copy</strong> — No personal dashboard data or account details are stored here. Reconnect to take graded quizzes and synchronize progress.
+  </div>
+  <article class="lesson {% if lesson.planes_diagram %}illustrated{% endif %}">
+    <div class="intro">
+      <div class="kicker">{{ lesson.course.title }}{% if lesson.public_sample %} / Sample lesson{% endif %}</div>
+      <h1>{{ lesson.title }}</h1>
+      {{ lesson.body|linebreaks }}
+    </div>
+  {% if lesson.sample_key == "kuhs-airway-v1" %}{% include "learning/airway.html" %}{% endif %}
+    {% if lesson.planes_diagram %}{% include "learning/planes.html" %}{% endif %}
+    {% if resources %}
+      <section class="lesson-resources" style="margin-top:24px;">
+        <h2>Lesson resources</h2>
+        <div class="resource-grid">
+          {% for res in resources %}
+            <div class="dash-card">
+              <div class="card-kicker">{{ res.get_resource_type_display }}</div>
+              <h3>{{ res.title }}</h3>
+              {% if res.summary %}<p>{{ res.summary }}</p>{% endif %}
+              {% if res.content %}<div class="resource-text">{{ res.content|linebreaks }}</div>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </article>
+  <div class="actions" style="margin-top:24px;">
+    <a class="button secondary" href="{% url 'offline' %}">All saved offline lessons</a>
+    <a class="button ghost" href="{% url 'lesson' lesson.pk %}">Open live lesson (when online)</a>
+  </div>
+</main>
+</body>
+</html>

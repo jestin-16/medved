@@ -130,6 +130,7 @@ def user_can_access_next(user, next_url):
         return is_admin_user(user)
     if name in {
         "faculty_dashboard",
+        "curriculum_coverage",
         "faculty_lesson_create",
         "faculty_course_lesson_create",
         "faculty_lesson_edit",
@@ -142,6 +143,8 @@ def user_can_access_next(user, next_url):
         "faculty_simulation_create",
         "faculty_simulation_edit",
         "faculty_simulation_delete",
+        "faculty_simulation_archive",
+        "faculty_simulation_restore",
         "faculty_simulation_step_edit",
         "faculty_simulation_step_delete",
         "faculty_simulation_choice_edit",
@@ -162,7 +165,12 @@ def user_can_access_next(user, next_url):
                 return CourseResource.objects.filter(
                     pk=pk, course__instructor=user
                 ).exists()
-            if name in {"faculty_simulation_edit", "faculty_simulation_delete"}:
+            if name in {
+                "faculty_simulation_edit",
+                "faculty_simulation_delete",
+                "faculty_simulation_archive",
+                "faculty_simulation_restore",
+            }:
                 return Simulation.objects.filter(
                     pk=pk, course__instructor=user
                 ).exists()

@@ -118,8 +118,8 @@ class LessonAdmin(admin.ModelAdmin):
 
 @admin.register(CourseResource)
 class CourseResourceAdmin(admin.ModelAdmin):
-    list_display = ("title", "course", "resource_type", "atlas_topic", "approved_for_ai")
-    list_filter = ("resource_type", "approved_for_ai")
+    list_display = ("title", "course", "lesson", "resource_type", "visibility", "atlas_topic", "approved_for_ai")
+    list_filter = ("resource_type", "visibility", "approved_for_ai")
 
 
 class SimulationStepInline(admin.StackedInline):
@@ -129,8 +129,8 @@ class SimulationStepInline(admin.StackedInline):
 
 @admin.register(Simulation)
 class SimulationAdmin(admin.ModelAdmin):
-    list_display = ("title", "course", "discipline", "mode", "published", "public_sample")
-    list_filter = ("discipline", "mode", "published")
+    list_display = ("title", "course", "discipline", "mode", "published", "is_archived", "public_sample")
+    list_filter = ("discipline", "mode", "published", "is_archived")
     inlines = (SimulationStepInline,)
 
 

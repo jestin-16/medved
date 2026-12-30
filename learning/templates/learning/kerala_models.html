@@ -1,0 +1,9 @@
+{% load static %}
+<div class="km-models">
+  {% for model in models %}
+  <a href="{% url 'atlas' %}?model={{ model.key|urlencode }}">
+    {% if model.thumb %}<img loading="lazy" width="38" height="38" src="{% static model.thumb %}" alt="">{% else %}<i style="--i:url({% static 'learning/icons/box.svg' %})" aria-hidden="true"></i>{% endif %}
+    {{ model.title }}<span class="sr"> in the 3D atlas</span>
+  </a>
+  {% endfor %}
+</div>

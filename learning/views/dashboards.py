@@ -1,34 +1,29 @@
-import math
-import re
+"""Role dashboards, analytics, and administrator governance views."""
+
 from collections import Counter
 
-from django import forms
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.db import transaction
 from django.db.models import Count, Prefetch, Q
-from django.http import Http404, HttpResponseForbidden
+from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from .assistant import student_recommendations
-from .atlas import resolve_bookmark
-from .forms import AdminCourseCreateForm, FacultyLessonForm, QuestionForm
-from .models import (
+from ..assistant import student_recommendations
+from ..atlas import resolve_bookmark
+from ..forms import AdminCourseCreateForm
+from ..models import (
     Attempt,
     Course,
     CourseResource,
     FacultyApplication,
     Lesson,
-    LessonProgress,
     PracticeRun,
-    Question,
     RoleAuditEntry,
     Simulation,
 )
-from .roles import (
+from ..roles import (
     FACULTY_GROUP_NAME,
     approve_faculty_application,
     dashboard_url_for,
@@ -38,40 +33,11 @@ from .roles import (
     last_active_admin_guard,
     revoke_faculty_access,
 )
+from ..curriculum import PERIODS
+from ..services.analytics import compute_faculty_analytics
+from ..services.scoring import validate_and_score_simulation
 
 User = get_user_model()
-
-
-def _faculty_course_or_404(user, pk):
-    qs = Course.objects.all()
-    if not is_admin_user(user):
-        qs = qs.filter(instructor=user)
-    return get_object_or_404(qs, pk=pk)
-
-
-def _faculty_lesson_or_404(user, pk):
-    qs = Lesson.objects.select_related("course")
-    if not is_admin_user(user):
-        qs = qs.filter(course__instructor=user)
-    return get_object_or_404(qs, pk=pk)
-
-
-def _first_attempt_stats(attempts_qs):
-    """Return (first_student_count, missed_counter, annotated_attempts)."""
-    seen = {}
-    missed = Counter()
-    ordered = list(attempts_qs.select_related("student", "lesson").order_by("pk"))
-    counts = Counter()
-    annotated = []
-    for attempt in ordered:
-        counts[attempt.student_id] += 1
-        attempt_num = counts[attempt.student_id]
-        if attempt.student_id not in seen:
-            seen[attempt.student_id] = attempt
-            missed.update(a["objective"] for a in attempt.answers if not a.get("passed"))
-        annotated.append({"attempt": attempt, "number": attempt_num})
-    annotated.reverse()
-    return len(seen), missed, annotated
 
 
 @login_required
@@ -83,10 +49,12 @@ def dashboard(request):
 def student_dashboard(request):
     published_lessons = Lesson.objects.filter(published=True).order_by("pk")
     enrolled_courses = list(
-        request.user.courses.prefetch_related(
+        request.user.courses.select_related("instructor", "instructor__profile")
+        .prefetch_related(
             Prefetch("lessons", queryset=published_lessons),
             "lessons__questions",
-        ).order_by("title")
+        )
+        .order_by("title")
     )
     progress_map = {
         p.lesson_id: p
@@ -105,7 +73,9 @@ def student_dashboard(request):
             if is_done:
                 completed_count += 1
             else:
-                continue_candidates.append((prog.last_viewed if prog else None, l, course))
+                continue_candidates.append(
+                    (prog.last_viewed if prog else None, l, course)
+                )
             lesson_rows.append(
                 {
                     "lesson": l,
@@ -116,7 +86,7 @@ def student_dashboard(request):
                 }
             )
         total = len(lessons)
-        pct = round((completed_count / total) * 100) if total else 0
+        pct = min(100, round((completed_count / total) * 100)) if total else 0
         course_cards.append(
             {
                 "course": course,
@@ -158,12 +128,13 @@ def student_dashboard(request):
                 "completed_all": True,
             }
 
-    attempts = list(
-        request.user.attempts.select_related("lesson", "lesson__course")[:20]
+    all_attempts = list(
+        request.user.attempts.select_related("lesson", "lesson__course")
     )
+    attempts = all_attempts[:20]
 
     latest_by_lesson = {}
-    for attempt in request.user.attempts.select_related("lesson", "lesson__course"):
+    for attempt in all_attempts:
         latest_by_lesson.setdefault(attempt.lesson_id, attempt)
 
     objectives_to_review = []
@@ -192,19 +163,24 @@ def student_dashboard(request):
         for key in request.user.bookmarks.order_by("pk").values_list("key", flat=True)
     ]
 
+    sim_attempts = list(
+        request.user.simulation_attempts.select_related("simulation").exclude(
+            is_abandoned=True
+        )[:10]
+    )
+
     return render(
         request,
         "learning/dashboard_student.html",
         {
             "course_cards": course_cards,
             "continue_item": continue_item,
+            "study_period": PERIODS.get(getattr(getattr(request.user, "profile", None), "study_period", "")),
             "open_courses": open_courses,
             "attempts": attempts,
             "objectives_to_review": objectives_to_review[:10],
             "runs": request.user.practice_runs.order_by("-pk")[:10],
-            "sim_attempts": request.user.simulation_attempts.select_related(
-                "simulation"
-            )[:10],
+            "sim_attempts": sim_attempts,
             "recommendations": student_recommendations(request.user),
             "saved_models": saved_models,
             "latest_application": request.user.faculty_applications.first(),
@@ -237,10 +213,14 @@ def faculty_dashboard(request):
     lesson_ids = [
         l.pk for course in assigned_courses for l in course.lessons.all()
     ]
-    all_attempts = list(
-        Attempt.objects.filter(lesson_id__in=lesson_ids)
-        .select_related("student", "lesson", "lesson__course")
-        .order_by("pk")
+    all_attempts = (
+        list(
+            Attempt.objects.filter(lesson_id__in=lesson_ids)
+            .select_related("student", "lesson", "lesson__course")
+            .order_by("pk")
+        )
+        if lesson_ids
+        else []
     )
 
     seen_pairs = set()
@@ -300,12 +280,32 @@ def faculty_dashboard(request):
             }
         )
 
-    assigned_sims = list(
+    sim_qs = (
         Simulation.objects.filter(course__in=assigned_courses)
-        .select_related("course")
-        .prefetch_related("steps")
+        .select_related("course", "archived_by")
+        .prefetch_related("steps__choices__next_step")
+        .annotate(attempt_count=Count("attempts"))
         .order_by("course__title", "title")
     )
+    active_sims = []
+    archived_sims = []
+    for sim in sim_qs:
+        steps = list(sim.steps.all())
+        validation = validate_and_score_simulation(sim, steps=steps)
+        row = {
+            "sim": sim,
+            "step_count": validation.step_count,
+            "choice_count": validation.choice_count,
+            "max_score": validation.max_score,
+            "is_valid": validation.valid,
+            "error_count": len(validation.errors),
+            "attempt_count": sim.attempt_count,
+        }
+        if sim.is_archived:
+            archived_sims.append(row)
+        else:
+            active_sims.append(row)
+
     resource_count = CourseResource.objects.filter(course__in=assigned_courses).count()
 
     return render(
@@ -313,7 +313,8 @@ def faculty_dashboard(request):
         "learning/dashboard_faculty.html",
         {
             "course_cards": course_cards,
-            "assigned_sims": assigned_sims,
+            "assigned_sims": active_sims,
+            "archived_sims": archived_sims,
             "resource_count": resource_count,
             "stats": {
                 "courses": len(assigned_courses),
@@ -329,129 +330,14 @@ def faculty_dashboard(request):
 
 
 @login_required
-@require_http_methods(["GET", "POST"])
-def faculty_lesson_create(request, course_pk=None):
+def faculty_analytics(request):
     if not is_faculty_user(request.user):
         return HttpResponseForbidden("Approved faculty access required.")
-    initial = {}
-    if course_pk is not None:
-        course = _faculty_course_or_404(request.user, course_pk)
-        initial["course"] = course
-    elif not Course.objects.filter(instructor=request.user).exists() and not is_admin_user(request.user):
-        messages.warning(
-            request, "An administrator must assign a course to you before you can create lessons."
-        )
-        return redirect("faculty_dashboard")
-
-    form = FacultyLessonForm(
-        request.POST if request.method == "POST" else None,
-        initial=initial,
-        user=request.user,
-    )
-    if form.is_valid():
-        lesson = form.save(commit=False)
-        if not is_admin_user(request.user) and lesson.course.instructor_id != request.user.pk:
-            raise Http404
-        lesson.public_sample = False
-        lesson.save()
-        messages.success(request, f"Lesson '{lesson.title}' created.")
-        return redirect("faculty_lesson_questions", pk=lesson.pk)
-
     return render(
         request,
-        "learning/faculty_lesson_form.html",
-        {"form": form, "mode": "create"},
+        "learning/faculty_analytics.html",
+        compute_faculty_analytics(request.user),
     )
-
-
-@login_required
-@require_http_methods(["GET", "POST"])
-def faculty_lesson_edit(request, pk):
-    if not is_faculty_user(request.user):
-        return HttpResponseForbidden("Approved faculty access required.")
-    lesson = _faculty_lesson_or_404(request.user, pk)
-    form = FacultyLessonForm(
-        request.POST if request.method == "POST" else None,
-        instance=lesson,
-        user=request.user,
-        lock_course=True,
-    )
-    if form.is_valid():
-        updated = form.save(commit=False)
-        updated.course = lesson.course
-        updated.public_sample = lesson.public_sample
-        updated.save()
-        messages.success(request, f"Saved changes to '{updated.title}'.")
-        return redirect("faculty_dashboard")
-
-    return render(
-        request,
-        "learning/faculty_lesson_form.html",
-        {"form": form, "lesson": lesson, "mode": "edit"},
-    )
-
-
-@login_required
-@require_http_methods(["GET", "POST"])
-def faculty_lesson_questions(request, pk):
-    if not is_faculty_user(request.user):
-        return HttpResponseForbidden("Approved faculty access required.")
-    lesson = _faculty_lesson_or_404(request.user, pk)
-    form = QuestionForm(request.POST if request.method == "POST" else None)
-    if form.is_valid():
-        q = form.save(commit=False)
-        q.lesson = lesson
-        q.save()
-        messages.success(request, "Question added to lesson.")
-        return redirect("faculty_lesson_questions", pk=lesson.pk)
-
-    return render(
-        request,
-        "learning/faculty_questions.html",
-        {
-            "lesson": lesson,
-            "questions": lesson.questions.order_by("pk"),
-            "form": form,
-        },
-    )
-
-
-@login_required
-@require_http_methods(["GET", "POST"])
-def faculty_question_edit(request, pk):
-    if not is_faculty_user(request.user):
-        return HttpResponseForbidden("Approved faculty access required.")
-    qs = Question.objects.select_related("lesson", "lesson__course")
-    if not is_admin_user(request.user):
-        qs = qs.filter(lesson__course__instructor=request.user)
-    question = get_object_or_404(qs, pk=pk)
-    form = QuestionForm(
-        request.POST if request.method == "POST" else None, instance=question
-    )
-    if form.is_valid():
-        form.save()
-        messages.success(request, "Question updated. Existing student grade snapshots are preserved.")
-        return redirect("faculty_lesson_questions", pk=question.lesson_id)
-    return render(
-        request,
-        "learning/faculty_question_edit.html",
-        {"question": question, "lesson": question.lesson, "form": form},
-    )
-
-
-@login_required
-@require_POST
-def faculty_question_delete(request, pk):
-    if not is_faculty_user(request.user):
-        return HttpResponseForbidden("Approved faculty access required.")
-    qs = Question.objects.select_related("lesson", "lesson__course")
-    if not is_admin_user(request.user):
-        qs = qs.filter(lesson__course__instructor=request.user)
-    question = get_object_or_404(qs, pk=pk)
-    lesson_id = question.lesson_id
-    question.delete()
-    messages.success(request, "Question deleted. Past student attempts remain intact.")
-    return redirect("faculty_lesson_questions", pk=lesson_id)
 
 
 @login_required
@@ -471,7 +357,11 @@ def admin_dashboard(request):
     )
 
     uq = request.GET.get("uq", "").strip()
-    users_qs = User.objects.select_related("profile").prefetch_related("groups").order_by("username")
+    users_qs = (
+        User.objects.select_related("profile")
+        .prefetch_related("groups")
+        .order_by("username")
+    )
     if uq:
         users_qs = users_qs.filter(
             Q(username__icontains=uq)
@@ -506,7 +396,10 @@ def admin_dashboard(request):
     )
     active_faculty = list(
         User.objects.filter(
-            is_active=True, is_staff=True, groups__name=FACULTY_GROUP_NAME, is_superuser=False
+            is_active=True,
+            is_staff=True,
+            groups__name=FACULTY_GROUP_NAME,
+            is_superuser=False,
         )
         .select_related("profile")
         .distinct()
@@ -679,7 +572,9 @@ def admin_course_roster(request, pk):
             username = request.POST.get("username", "").strip()
             student = User.objects.filter(username=username, is_active=True).first()
             if not student:
-                messages.error(request, f"No active user found with username '{username}'.")
+                messages.error(
+                    request, f"No active user found with username '{username}'."
+                )
             else:
                 course.students.add(student)
                 messages.success(request, f"Added {student.username} to {course.title}.")
@@ -691,7 +586,11 @@ def admin_course_roster(request, pk):
         return redirect("admin_course_roster", pk=course.pk)
 
     enrolled_ids = set(course.students.values_list("pk", flat=True))
-    candidates = User.objects.filter(is_active=True).exclude(pk__in=enrolled_ids).order_by("username")[:50]
+    candidates = (
+        User.objects.filter(is_active=True)
+        .exclude(pk__in=enrolled_ids)
+        .order_by("username")[:50]
+    )
     return render(
         request,
         "learning/admin_roster.html",
@@ -716,221 +615,3 @@ def admin_lesson_sample_toggle(request, pk):
         f"'{lesson.title}' public sample status set to {'enabled' if lesson.public_sample else 'disabled'}.",
     )
     return redirect("admin_dashboard")
-
-
-@login_required
-def courses(request):
-    published = Prefetch("lessons", queryset=Lesson.objects.filter(published=True))
-    teaching = (
-        request.user.teaching.prefetch_related(published)
-        if is_faculty_user(request.user)
-        else []
-    )
-    return render(
-        request,
-        "learning/courses.html",
-        {
-            "runs": request.user.practice_runs.order_by("-pk")[:10],
-            "courses": request.user.courses.prefetch_related(published),
-            "teaching": teaching,
-            "attempts": request.user.attempts.select_related("lesson")[:20],
-        },
-    )
-
-
-def accessible_lesson(user, pk):
-    allowed = Q(public_sample=True)
-    if user.is_authenticated:
-        allowed |= Q(course__students=user) | Q(course__instructor=user)
-    return get_object_or_404(
-        Lesson.objects.select_related("course")
-        .filter(allowed, published=True)
-        .distinct(),
-        pk=pk,
-    )
-
-
-@require_http_methods(["GET", "POST"])
-def lesson(request, pk):
-    if (
-        request.method == "GET"
-        and request.GET.get("preview") == "1"
-        and is_faculty_user(request.user)
-    ):
-        obj = _faculty_lesson_or_404(request.user, pk)
-    else:
-        obj = accessible_lesson(request.user, pk)
-
-    enrolled = (
-        request.user.is_authenticated
-        and obj.course.students.filter(pk=request.user.pk).exists()
-    )
-    progress = None
-    if enrolled and obj.published:
-        with transaction.atomic():
-            progress, _ = LessonProgress.objects.get_or_create(
-                student=request.user, lesson=obj
-            )
-            if request.method == "POST" and "mark_complete" in request.POST:
-                done = request.POST.get("mark_complete") == "1"
-                progress.completed = done
-                progress.completed_at = timezone.now() if done else None
-                progress.save(update_fields=["completed", "completed_at", "last_viewed"])
-                messages.success(
-                    request,
-                    "Lesson marked as completed." if done else "Lesson marked as in progress.",
-                )
-                return redirect("lesson", pk=obj.pk)
-            progress.save(update_fields=["last_viewed"])
-
-    resources = list(
-        CourseResource.objects.filter(
-            Q(lesson=obj) | (Q(course=obj.course) & Q(atlas_topic=obj.atlas_topic) if obj.atlas_topic else Q(pk__in=[]))
-        )
-        .distinct()
-        .order_by("-created")
-    )
-    return render(
-        request,
-        "learning/lesson.html",
-        {
-            "lesson": obj,
-            "enrolled": enrolled,
-            "progress": progress,
-            "resources": resources,
-        },
-    )
-
-
-def _evaluate_structured_answer(question, response_text):
-    raw_kw = [
-        k.strip().lower()
-        for k in (question.expected_keywords or "").split(",")
-        if k.strip()
-    ]
-    norm_text = re.sub(r"\s+", " ", (response_text or "").lower())
-    matched = [kw for kw in raw_kw if kw in norm_text]
-    missing = [kw for kw in raw_kw if kw not in norm_text]
-    if raw_kw:
-        needed = max(1, math.ceil(len(raw_kw) * 0.5))
-        passed = len(matched) >= needed
-    else:
-        passed = len(norm_text.strip()) >= 12
-    return passed, matched, missing
-
-
-@require_http_methods(["GET", "POST"])
-def quiz(request, pk):
-    lesson = accessible_lesson(request.user, pk)
-    enrolled = (
-        request.user.is_authenticated
-        and lesson.course.students.filter(pk=request.user.pk).exists()
-    )
-    questions = list(lesson.questions.order_by("pk"))
-    form = forms.Form(request.POST if request.method == "POST" else None)
-    for q in questions:
-        if q.question_type == Question.TYPE_STRUCTURED:
-            form.fields[str(q.pk)] = forms.CharField(
-                label=q.prompt,
-                widget=forms.Textarea(
-                    attrs={"rows": 3, "placeholder": "Write your structured response…"}
-                ),
-            )
-        else:
-            form.fields[str(q.pk)] = forms.ChoiceField(
-                label=q.prompt, choices=q.options.items(), widget=forms.RadioSelect
-            )
-
-    if questions and form.is_valid():
-        answers = []
-        for q in questions:
-            if q.question_type == Question.TYPE_STRUCTURED:
-                response_text = form.cleaned_data[str(q.pk)].strip()
-                passed, matched, missing = _evaluate_structured_answer(
-                    q, response_text
-                )
-                answers.append(
-                    {
-                        "type": "structured",
-                        "objective": q.objective,
-                        "prompt": q.prompt,
-                        "selected": response_text,
-                        "correct": q.model_answer,
-                        "matched_keywords": matched,
-                        "missing_keywords": missing,
-                        "passed": passed,
-                        "explanation": q.explanation,
-                    }
-                )
-            else:
-                selected = form.cleaned_data[str(q.pk)]
-                answers.append(
-                    {
-                        "type": "mcq",
-                        "objective": q.objective,
-                        "prompt": q.prompt,
-                        "selected": q.options[selected],
-                        "correct": q.options[q.correct],
-                        "passed": selected == q.correct,
-                        "explanation": q.explanation,
-                    }
-                )
-        score = sum(a["passed"] for a in answers)
-        if enrolled:
-            with transaction.atomic():
-                attempt = Attempt.objects.create(
-                    student=request.user, lesson=lesson, score=score, answers=answers
-                )
-                LessonProgress.objects.update_or_create(
-                    student=request.user,
-                    lesson=lesson,
-                    defaults={"completed": True, "completed_at": timezone.now()},
-                )
-            return redirect("result", pk=attempt.pk)
-        return render(
-            request,
-            "learning/result.html",
-            {"lesson": lesson, "answers": answers, "score": score},
-        )
-    return render(
-        request,
-        "learning/quiz.html",
-        {"lesson": lesson, "form": form, "enrolled": enrolled},
-    )
-
-
-@login_required
-def result(request, pk):
-    attempt = get_object_or_404(request.user.attempts.select_related("lesson"), pk=pk)
-    return render(
-        request,
-        "learning/result.html",
-        {
-            "lesson": attempt.lesson,
-            "score": attempt.score,
-            "answers": attempt.answers,
-            "saved": True,
-        },
-    )
-
-
-@login_required
-def report(request, pk):
-    if not is_faculty_user(request.user):
-        raise Http404
-    qs = Lesson.objects.select_related("course")
-    if not is_admin_user(request.user):
-        qs = qs.filter(course__instructor=request.user)
-    lesson = get_object_or_404(qs, pk=pk)
-    count, missed, annotated = _first_attempt_stats(lesson.attempts)
-    return render(
-        request,
-        "learning/report.html",
-        {
-            "lesson": lesson,
-            "missed": missed.most_common(),
-            "count": count,
-            "attempts": [row["attempt"] for row in annotated],
-            "annotated_attempts": annotated,
-        },
-    )

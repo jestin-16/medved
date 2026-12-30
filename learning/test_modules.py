@@ -559,10 +559,31 @@ class ModulesEndToEndTests(TestCase):
         attempt.refresh_from_db()
         self.assertEqual(attempt.history[0]["choice_label"], "Original option")
 
-        # GET on delete endpoints returns 405; POST deletes simulation
+        # GET on delete endpoints returns 405; permanent delete blocked when attempts exist
         del_sim_url = reverse("faculty_simulation_delete", args=[sim.pk])
         self.assertEqual(self.client.get(del_sim_url).status_code, 405)
+        blocked = self.client.post(del_sim_url, follow=True)
+        self.assertContains(blocked, "Cannot permanently delete")
+        self.assertTrue(Simulation.objects.filter(pk=sim.pk).exists())
+        self.assertTrue(SimulationAttempt.objects.filter(pk=attempt.pk).exists())
+
+        # Archiving preserves history; unused draft can be permanently deleted
         self.assertRedirects(
-            self.client.post(del_sim_url), reverse("faculty_dashboard")
+            self.client.post(reverse("faculty_simulation_archive", args=[sim.pk])),
+            reverse("faculty_dashboard"),
         )
-        self.assertFalse(Simulation.objects.filter(pk=sim.pk).exists())
+        sim.refresh_from_db()
+        self.assertTrue(sim.is_archived)
+        self.assertTrue(SimulationAttempt.objects.filter(pk=attempt.pk).exists())
+
+        unused_draft = Simulation.objects.create(
+            course=self.private_course,
+            title="Unused Draft",
+            overview="Draft",
+            published=False,
+        )
+        self.assertRedirects(
+            self.client.post(reverse("faculty_simulation_delete", args=[unused_draft.pk])),
+            reverse("faculty_dashboard"),
+        )
+        self.assertFalse(Simulation.objects.filter(pk=unused_draft.pk).exists())

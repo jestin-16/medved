@@ -1,0 +1,89 @@
+{% extends 'learning/base.html' %}
+{% load static %}
+{% block title %}{{ programme.name }} · {{ stage.name }} · Kerala curriculum{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/kerala.css' %}">{% endblock %}
+{% block content %}
+<div class="km">
+  <a class="km-back" href="{% url 'library' %}">← Study library</a>
+  <h1>Kerala curriculum map</h1>
+  <div class="km-tabs" role="group" aria-label="Programme">
+    {% for slug, option in programmes.items %}
+      <a href="{% url 'kerala_stage' slug 1 %}" {% if code == slug %}aria-current="true"{% endif %}>{{ option.name }}</a>
+    {% endfor %}
+  </div>
+  <div class="km-layout">
+    <aside>
+      <div class="km-track">
+        <h2>{{ programme.name }}</h2>
+        <small>{{ programme.scheme }}</small>
+        <ol aria-label="Study periods">
+          {% for term in programme.stages %}
+          <li><a href="{% url 'kerala_stage' code forloop.counter %}" {% if period == forloop.counter %}aria-current="page"{% endif %}>{{ term.name }}</a></li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div class="km-source">
+        <strong>KUHS source</strong>
+        <a href="{{ programme.source }}" target="_blank" rel="noopener">Course PDF ↗</a> <small>pp. {{ programme.pages }}</small>
+        {% if amendments %}<a href="{{ amendments }}" target="_blank" rel="noopener">Amendments ↗</a>{% endif %}
+      </div>
+    </aside>
+    <div class="km-main">
+      <div class="km-intro">
+        <div class="kicker">{{ programme.name }} · {{ stage.name }}</div>
+        <h2>{{ stage.title }}</h2>
+        <ul>{% for subject in stage.subjects.values %}<li>{{ subject }}</li>{% endfor %}</ul>
+      </div>
+      {% if linked %}
+        <h3>Unit materials</h3>
+        {% for link in linked %}
+        <section class="unit-material">
+          <small>{{ link.unit_title }} · {{ link.kind }} · {% if link.status == 'sample' %}Practice sample, pending faculty review{% else %}Faculty-reviewed link{% endif %}</small>
+          {% if link.lesson_id %}<a href="{% url 'lesson' link.lesson_id %}">{{ link.lesson.title }} →</a>
+          {% elif link.simulation_id %}<a href="{% url 'simulation_detail' link.simulation_id %}">{{ link.simulation.title }} →</a>
+          {% else %}
+            <strong>{{ link.resource.title }}</strong>
+            {% if link.resource.summary %}<p>{{ link.resource.summary }}</p>{% endif %}
+            {% if link.resource.content %}{{ link.resource.content|linebreaks }}{% endif %}
+            {% if link.resource.file %}<a href="{% url 'resource_download' link.resource_id %}">Download file</a>{% endif %}
+            {% if link.resource.external_url %}<a href="{{ link.resource.external_url }}" rel="noopener">Open reference ↗</a>{% endif %}
+          {% endif %}
+        </section>
+        {% endfor %}
+      {% endif %}
+      <h3>Suggested study activity</h3>
+      <p>{{ stage.activity }}</p>
+      {% if lessons or cases %}
+        <small>Additional matches by topic</small>
+        <div class="km-material">
+          {% for lesson in lessons %}
+          <a href="{% url 'lesson' lesson.pk %}"><small>Lesson</small><span>{{ lesson.title }}</span> →</a>
+          {% endfor %}
+          {% for case in cases %}
+          <a href="{% url 'simulation_detail' case.pk %}"><small>Simulation</small><span>{{ case.title }}</span> →</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if units %}
+        <h3>Applied Anatomy <small>ANAT 105 · 60 theory hours</small></h3>
+        <p>Choose a unit to see its study task and 3D views. <a href="{% url 'organ_study' %}">Open the Unit IX uterus study →</a></p>
+        {% for unit, views in units %}
+        <details id="unit-{{ forloop.counter }}" {% if forloop.first %}open{% endif %}>
+          <summary><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ unit.name }} <small>{{ unit.hours }} h</small></summary>
+          <p>{{ unit.task }}</p>
+          {% if forloop.counter == 9 %}<p><a class="button" href="{% url 'organ_study' %}">Explore the uterus in 3D →</a></p>{% endif %}
+          {% if unit.reference %}<p><a href="{{ unit.reference }}" target="_blank" rel="noopener">Explore female organs in the Human Reference Atlas ↗</a></p>{% endif %}
+          {% include 'learning/kerala_models.html' with models=views %}
+        </details>
+        {% endfor %}
+      {% elif models %}
+        <h3>Related 3D views</h3>
+        {% include 'learning/kerala_models.html' %}
+      {% elif not lessons and not cases and not linked %}
+        <p class="km-empty">No matching MEDVED materials are available to you for this period.</p>
+      {% endif %}
+      <p class="km-note">MEDVED summarises selected subjects from Kerala University of Health Sciences. Study suggestions and topic matches are independent of KUHS. Check your admission scheme with your college. These activities carry no university credit or clinical sign-off.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

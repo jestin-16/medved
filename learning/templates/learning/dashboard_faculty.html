@@ -80,23 +80,32 @@
     <div class="dash-card">
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Simulation</th><th>Course</th><th>Discipline</th><th>Mode</th><th>Steps</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Simulation</th><th>Course</th><th>Steps / Choices</th><th>Max score</th><th>Attempts</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody>
-            {% for s in assigned_sims %}
+            {% for row in assigned_sims %}
               <tr>
-                <td><strong>{{ s.title }}</strong></td>
-                <td>{{ s.course.title }}</td>
-                <td>{{ s.get_discipline_display }}</td>
-                <td>{{ s.get_mode_display }}</td>
-                <td>{{ s.steps.count }}</td>
-                <td>{% if s.published %}<span class="pill pill-published">Published</span>{% else %}<span class="pill pill-pending">Draft</span>{% endif %}</td>
+                <td><strong>{{ row.sim.title }}</strong><br><small class="muted-text">{{ row.sim.get_discipline_display }} · {{ row.sim.get_mode_display }}</small></td>
+                <td>{{ row.sim.course.title }}</td>
+                <td>{{ row.step_count }} / {{ row.choice_count }}</td>
+                <td>{{ row.max_score }} pt{{ row.max_score|pluralize }}</td>
+                <td>{{ row.attempt_count }}</td>
+                <td>
+                  {% if row.sim.published %}<span class="pill pill-published">Published</span>{% else %}<span class="pill pill-pending">Draft</span>{% endif %}
+                  {% if not row.is_valid %}<span class="pill pill-declined" title="{{ row.error_count }} validation issue(s)">{{ row.error_count }} issue{{ row.error_count|pluralize }}</span>{% endif %}
+                </td>
                 <td class="action-links">
                   <div class="card-actions" style="flex-wrap:nowrap;">
-                    <a class="button secondary btn-sm" href="{% url 'faculty_simulation_edit' s.pk %}">Manage</a>
-                    <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_delete' s.pk %}" onsubmit="return confirm('Delete this simulation and all its steps and choices?');">
+                    <a class="button secondary btn-sm" href="{% url 'faculty_simulation_edit' row.sim.pk %}">Manage</a>
+                    <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_archive' row.sim.pk %}" onsubmit="return confirm('Archive {{ row.sim.title|escapejs }}? {% if row.attempt_count %}{{ row.attempt_count }} attempt(s) will be preserved.{% else %}It will be hidden from students and can be restored anytime.{% endif %}');">
                       {% csrf_token %}
-                      <button type="submit" class="button danger-soft btn-sm">Delete</button>
+                      <button type="submit" class="button ghost btn-sm">Archive</button>
                     </form>
+                    {% if row.attempt_count == 0 %}
+                      <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_delete' row.sim.pk %}" onsubmit="return confirm('Permanently delete unused draft {{ row.sim.title|escapejs }}?');">
+                        {% csrf_token %}
+                        <button type="submit" class="button danger-soft btn-sm">Delete</button>
+                      </form>
+                    {% endif %}
                   </div>
                 </td>
               </tr>
@@ -106,7 +115,37 @@
       </div>
     </div>
   {% else %}
-    <div class="dash-card"><p class="empty-note">No virtual simulations created for your assigned courses yet.</p></div>
+    <div class="dash-card"><p class="empty-note">No active virtual simulations created for your assigned courses yet.</p></div>
+  {% endif %}
+
+  {% if archived_sims %}
+    <details class="dash-card" style="margin-top:16px;">
+      <summary><strong>Archived simulations ({{ archived_sims|length }})</strong> — hidden from active student listings with learning history preserved</summary>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>Simulation</th><th>Course</th><th>Archived</th><th>Preserved attempts</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for row in archived_sims %}
+              <tr>
+                <td><strong>{{ row.sim.title }}</strong> <span class="pill pill-revoked">Archived</span></td>
+                <td>{{ row.sim.course.title }}</td>
+                <td>{{ row.sim.archived_at|date:"j M Y, H:i" }}{% if row.sim.archived_by %}<br><small class="muted-text">by {{ row.sim.archived_by.username }}</small>{% endif %}</td>
+                <td>{{ row.attempt_count }}</td>
+                <td>
+                  <div class="card-actions" style="flex-wrap:nowrap;">
+                    <a class="button secondary btn-sm" href="{% url 'faculty_simulation_edit' row.sim.pk %}">View</a>
+                    <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_restore' row.sim.pk %}">
+                      {% csrf_token %}
+                      <button type="submit" class="button btn-sm">Restore</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
   {% endif %}
 </section>
 

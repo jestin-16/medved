@@ -8,12 +8,20 @@
     <h1>{{ lesson.title }}</h1>
     {{ lesson.body|linebreaks }}
   </div>
+  {% if lesson.sample_key == "kuhs-airway-v1" %}
+    {% include "learning/airway.html" %}
+  <p>{% if airway_reviewed %}Faculty-reviewed unit link{% else %}Self-study sample · Faculty review pending{% endif %}</p>
+  {% if not enrolled and lesson.course.open_enrolment %}
+    {% if user.is_authenticated %}<form method="post" action="{% url 'enrol' lesson.course_id %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'lesson' lesson.pk %}"><button>Join course to save scores</button></form>
+    {% else %}<p><a href="{% url 'login' %}?next={% url 'lesson' lesson.pk %}">Sign in</a> and join the course to save scores. You can also practise as a guest.</p>{% endif %}
+  {% endif %}
+  {% endif %}
   {% if lesson.planes_diagram %}{% include "learning/planes.html" %}{% endif %}
   <div class="actions">
     {% if lesson.atlas_topic %}<a href="{% url 'atlas' %}?model={{ lesson.atlas_topic }}">Explore {{ lesson.get_atlas_topic_display }} in 3D →</a>{% endif %}
-    {% if lesson.questions.exists %}<a class="button" href="{% url 'quiz' lesson.pk %}">Start quiz <span aria-hidden="true">→</span></a>{% endif %}
-    {% if enrolled and not lesson.questions.exists %}
-      <form method="post" id="lesson-complete-form" data-lesson-id="{{ lesson.pk }}">{% csrf_token %}
+    {% if has_questions %}<a class="button" href="{% url 'quiz' lesson.pk %}">Start quiz <span aria-hidden="true">→</span></a>{% endif %}
+    {% if enrolled and not has_questions %}
+      <form method="post" id="lesson-complete-form" data-lesson-id="{{ lesson.pk }}" data-has-quiz="0">{% csrf_token %}
         {% if progress.completed %}
           <button type="submit" name="mark_complete" value="0" class="button secondary">Completed ✓ (Mark incomplete)</button>
         {% else %}
@@ -21,7 +29,7 @@
         {% endif %}
       </form>
     {% endif %}
-    <button type="button" id="save-offline-btn" class="button ghost" data-url="{% url 'lesson' lesson.pk %}" data-title="{{ lesson.title }}" data-course="{{ lesson.course.title }}" {% if lesson.atlas_topic %}data-thumb="{% static 'learning/thumbs/' %}{{ lesson.atlas_topic }}.webp"{% endif %}>Save for offline study</button>
+    <button type="button" id="save-offline-btn" class="button ghost" data-lesson-id="{{ lesson.pk }}" data-url="{% url 'lesson' lesson.pk %}" data-offline-url="{% url 'lesson_offline_content' lesson.pk %}" data-title="{{ lesson.title }}" data-course="{{ lesson.course.title }}" {% if lesson.atlas_topic %}data-thumb="{% static 'learning/thumbs/' %}{{ lesson.atlas_topic }}.webp"{% endif %}>Save for offline study</button>
     {% if lesson.source_url %}<a class="source" href="{{ lesson.source_url }}">Lesson source ↗</a>{% endif %}
     {% if user.is_authenticated %}<a class="source" href="{% url 'dashboard' %}">Back to dashboard</a>{% endif %}
   </div>

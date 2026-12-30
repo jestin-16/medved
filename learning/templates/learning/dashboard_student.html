@@ -10,6 +10,12 @@
   <a class="button" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas</a>
 </div>
 
+<p class="card-actions">
+  {% if study_period %}<a href="{% url 'kerala_stage' study_period.slug study_period.number %}">{{ study_period.label }} →</a>
+  {% else %}<a href="{% url 'kerala_map' %}">Kerala curriculum map →</a>{% endif %}
+  <a class="source" href="{% url 'account_profile' %}#id_study_period">{% if study_period %}Change{% else %}Choose{% endif %} study period</a>
+</p>
+
 {% if latest_application and not is_faculty %}
   <div class="status-banner status-{{ latest_application.status }}">
     <strong>Faculty application: {{ latest_application.get_status_display }}</strong>
@@ -199,10 +205,10 @@
           <tbody>
             {% for sa in sim_attempts %}
               <tr>
-                <td>{{ sa.simulation.title }}</td>
+                <td>{{ sa.simulation_title_snapshot|default:sa.simulation.title }}{% if sa.simulation.is_archived %} <span class="pill pill-revoked">Archived</span>{% endif %}</td>
                 <td>{% if sa.completed %}<span class="pill pill-completed">Completed</span>{% else %}<span class="pill pill-pending">In progress</span>{% endif %}</td>
                 <td>{{ sa.score }}/{{ sa.max_score }}</td>
-                <td>{% if sa.completed %}<a href="{% url 'simulation_attempt_detail' sa.pk %}">Review →</a>{% else %}<a href="{% url 'simulation_play' sa.simulation_id %}">Resume →</a>{% endif %}</td>
+                <td>{% if sa.completed %}<a href="{% url 'simulation_attempt_detail' sa.pk %}">Review →</a>{% elif not sa.simulation.is_archived %}<a href="{% url 'simulation_play' sa.simulation_id %}">Resume →</a>{% else %}<span class="muted-text">Archived</span>{% endif %}</td>
               </tr>
             {% endfor %}
           </tbody>

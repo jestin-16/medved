@@ -7,7 +7,7 @@
 <h1>{{ lesson.title }}</h1>
 
 <h2>Missed objectives</h2>
-<p>Incorrect answers on each student’s first attempt · {{ count }} student{{ count|pluralize }}</p>
+<p>Incorrect answers on each student’s first attempt · {{ count }} student{{ count|pluralize }}{% if former_count %} ({{ former_count }} former student{{ former_count|pluralize }} preserved){% endif %}</p>
 {% if missed %}
   <div class="table-wrap">
     <table class="data-table">
@@ -27,11 +27,12 @@
 {% if annotated_attempts %}
   <div class="table-wrap">
     <table class="data-table">
-      <thead><tr><th>Student</th><th>Attempt</th><th>Score</th><th>Submitted</th></tr></thead>
+      <thead><tr><th>Student</th><th>Cohort status</th><th>Attempt</th><th>Score</th><th>Submitted</th></tr></thead>
       <tbody>
         {% for row in annotated_attempts %}
           <tr>
             <td>{{ row.attempt.student.username }}</td>
+            <td>{% if row.attempt.student_id in active_student_ids %}<span class="pill pill-approved">Enrolled</span>{% else %}<span class="pill pill-revoked">Former</span>{% endif %}</td>
             <td>{% if row.number == 1 %}<span class="pill">First attempt</span>{% else %}<span class="pill pill-pending">Retake #{{ row.number }}</span>{% endif %}</td>
             <td><strong>{{ row.attempt.score }}/{{ row.attempt.answers|length }}</strong></td>
             <td>{{ row.attempt.created|date:"j M, H:i" }}</td>

@@ -1,0 +1,57 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Curriculum coverage{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/kerala.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="kicker">Faculty workspace</div>
+<h1>Curriculum coverage</h1>
+<p>Map existing material to a subject or unit. Students see reviewed links only when they have access to the original material. Pilot samples are marked separately.</p>
+<form method="get" class="map-picker">
+  <label>Study period<select name="period">
+    {% for value, title in periods %}<option value="{{ value }}" {% if value == selected.key %}selected{% endif %}>{{ title }}</option>{% endfor %}
+  </select></label>
+  <button>Show coverage</button>
+</form>
+<div class="card-actions">
+  <a href="{% url 'kerala_stage' selected.slug selected.number %}">Open study map →</a>
+  {% if selected.key == "nursing-2021-p01" %}<a href="{% url 'organ_study' %}">Preview Unit IX notes →</a>{% endif %}
+</div>
+{% if materials %}
+<form method="post" class="map-picker dash-card">
+  {% csrf_token %}
+  <label>Subject or unit<select name="unit" required>
+    {% for key, row in rows.items %}<option value="{{ key }}">{{ row.title }}</option>{% endfor %}
+  </select></label>
+  <label>Course material<select name="material" required>
+    <option value="">Select an item</option>
+    {% for key, pair in materials.items %}<option value="{{ key }}">{{ pair.0|capfirst }} · {{ pair.1.course.title }} · {{ pair.1.title }}</option>{% endfor %}
+  </select></label>
+  <button name="action" value="add">Add draft link</button>
+</form>
+{% else %}<p>No materials assigned to you yet.</p>{% endif %}
+<h2 id="coverage">{{ selected.label }}</h2>
+<p>Coverage reflects your assigned materials. A draft or retired link never changes publication or grades.</p>
+{% for key, row in rows.items %}
+<section class="coverage-row">
+  <div><strong>{{ row.title }}</strong> <span class="pill">{{ row.state }}</span></div>
+  {% for link in row.links %}
+    <form method="post">
+      {% csrf_token %}<input type="hidden" name="link" value="{{ link.pk }}">
+      <div>
+        <small>{{ link.kind }} · {{ link.target.course }} · {{ link.get_status_display }}{% if not link.available %} · Unavailable{% endif %}</small>
+        <div>
+        {% if link.lesson_id %}<a href="{% url 'lesson' link.lesson_id %}?preview=1">{{ link.target.title }}</a>
+        {% elif link.simulation_id %}<a href="{% url 'faculty_simulation_edit' link.simulation_id %}">{{ link.target.title }}</a>
+        {% else %}<a href="{% url 'faculty_resource_edit' link.resource_id %}">{{ link.target.title }}</a>{% endif %}
+        </div>
+      </div>
+      <div class="card-actions">
+        {% if link.available and link.status != "reviewed" %}<button name="action" value="reviewed">Mark reviewed</button>{% endif %}
+        {% if link.status != "draft" %}<button class="button secondary" name="action" value="draft">Move to draft</button>{% endif %}
+        {% if link.status != "retired" %}<button class="button ghost" name="action" value="retired">Retire link</button>{% endif %}
+      </div>
+    </form>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

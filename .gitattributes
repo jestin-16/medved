@@ -1,0 +1,2 @@
+# The verified upstream crosswalk has a byte-for-byte checksum.
+learning/static/learning/models/hra/crosswalk.csv -text whitespace=cr-at-eol

@@ -1,9 +1,11 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
+from django.core.files.uploadedfile import UploadedFile
 from django.db import transaction
 from django.db.models import Q
 
+from .curriculum import PERIOD_CHOICES
 from .models import (
     Course,
     CourseResource,
@@ -17,6 +19,13 @@ from .models import (
     UserProfile,
 )
 from .roles import FACULTY_GROUP_NAME, ensure_profile
+from .services.resources import (
+    permitted_courses_for_resources,
+    permitted_lessons_for_resources,
+    validate_resource_file,
+    validate_resource_relations,
+)
+from .services.scoring import validate_and_score_simulation
 
 User = get_user_model()
 
@@ -161,6 +170,11 @@ class FacultyApplyForm(forms.Form):
 
 
 class ProfileForm(forms.Form):
+    study_period = forms.ChoiceField(
+        label="Programme, scheme and study period (optional)",
+        choices=[("", "No study preference"), *PERIOD_CHOICES],
+        required=False,
+    )
     full_name = forms.CharField(max_length=150, label="Full name")
     email = forms.EmailField(label="Email address")
     institution = forms.CharField(max_length=160, required=False, label="Institution")
@@ -277,6 +291,13 @@ class AdminCourseCreateForm(forms.ModelForm):
 
 
 class CourseResourceForm(forms.ModelForm):
+    visibility = forms.ChoiceField(
+        choices=CourseResource.VISIBILITY_CHOICES,
+        required=False,
+        initial=CourseResource.VISIBILITY_ENROLLED,
+        help_text="Public resources attached to a lesson stay private unless the lesson is published and marked as a public sample.",
+    )
+
     class Meta:
         model = CourseResource
         fields = (
@@ -285,6 +306,7 @@ class CourseResourceForm(forms.ModelForm):
             "atlas_topic",
             "title",
             "resource_type",
+            "visibility",
             "summary",
             "content",
             "file",
@@ -296,18 +318,58 @@ class CourseResourceForm(forms.ModelForm):
             "content": forms.Textarea(attrs={"rows": 6}),
         }
 
-    def __init__(self, *args, user=None, lock_course=False, **kwargs):
+    def __init__(self, *args, user=None, lock_course=False, selected_course_id=None, **kwargs):
+        self.user = user
+        self.lock_course = lock_course
         super().__init__(*args, **kwargs)
-        if user is not None and not user.is_superuser:
-            courses = Course.objects.filter(instructor=user)
-            self.fields["course"].queryset = courses
-            self.fields["lesson"].queryset = Lesson.objects.filter(course__in=courses)
-        elif self.instance.pk and self.instance.course_id:
-            self.fields["lesson"].queryset = Lesson.objects.filter(
-                course_id=self.instance.course_id
-            )
+        self.fields["course"].queryset = permitted_courses_for_resources(user)
         if lock_course:
             self.fields["course"].disabled = True
+
+        # Determine active course for filtering lessons
+        course_id = selected_course_id
+        if lock_course and self.instance.pk and self.instance.course_id:
+            course_id = self.instance.course_id
+        elif course_id is None:
+            if self.is_bound and self.data.get(self.add_prefix("course")):
+                try:
+                    course_id = int(self.data.get(self.add_prefix("course")))
+                except (TypeError, ValueError):
+                    course_id = None
+            elif self.instance.pk and self.instance.course_id:
+                course_id = self.instance.course_id
+            elif self.initial.get("course"):
+                init_c = self.initial["course"]
+                course_id = init_c.pk if hasattr(init_c, "pk") else init_c
+
+        self.fields["lesson"].queryset = permitted_lessons_for_resources(
+            user, course_id=course_id
+        )
+        self.fields["lesson"].empty_label = "Course-level (no specific lesson)"
+
+    def clean_visibility(self):
+        val = self.cleaned_data.get("visibility")
+        if val:
+            return val
+        if self.instance.pk and self.instance.visibility:
+            return self.instance.visibility
+        return CourseResource.VISIBILITY_ENROLLED
+
+    def clean_file(self):
+        uploaded = self.cleaned_data.get("file")
+        if uploaded and isinstance(uploaded, UploadedFile):
+            validate_resource_file(uploaded)
+        return uploaded
+
+    def clean(self):
+        cleaned = super().clean()
+        course = self.instance.course if (self.lock_course and self.instance.pk) else cleaned.get("course")
+        lesson = cleaned.get("lesson")
+        visibility = cleaned.get("visibility") or CourseResource.VISIBILITY_ENROLLED
+        rel_errors = validate_resource_relations(course, lesson, visibility)
+        for field_name, message in rel_errors.items():
+            self.add_error(field_name, message)
+        return cleaned
 
 
 class SimulationForm(forms.ModelForm):
@@ -331,11 +393,34 @@ class SimulationForm(forms.ModelForm):
         }
 
     def __init__(self, *args, user=None, lock_course=False, **kwargs):
+        self.lock_course = lock_course
         super().__init__(*args, **kwargs)
         if user is not None and not user.is_superuser:
             self.fields["course"].queryset = Course.objects.filter(instructor=user)
         if lock_course:
             self.fields["course"].disabled = True
+
+    def clean_published(self):
+        publish = self.cleaned_data.get("published", False)
+        if not publish:
+            return False
+        if not self.instance.pk:
+            raise forms.ValidationError(
+                "Save new simulations as a draft first, add steps and a valid outcome, then publish."
+            )
+        if self.instance.is_archived:
+            raise forms.ValidationError(
+                "Restore this archived simulation before publishing it."
+            )
+        validation = validate_and_score_simulation(self.instance)
+        if not validation.valid:
+            summary = " ".join(validation.errors[:3])
+            if len(validation.errors) > 3:
+                summary += f" (+{len(validation.errors) - 3} more issue(s).)"
+            raise forms.ValidationError(
+                f"Cannot publish simulation until validation issues are fixed: {summary}"
+            )
+        return True
 
 
 class SimulationStepForm(forms.ModelForm):
@@ -379,6 +464,18 @@ class SimulationChoiceForm(forms.ModelForm):
         widgets = {"feedback": forms.Textarea(attrs={"rows": 3})}
 
     def __init__(self, *args, simulation=None, **kwargs):
+        self.simulation = simulation
         super().__init__(*args, **kwargs)
         if simulation is not None:
             self.fields["next_step"].queryset = simulation.steps.order_by("step_order", "pk")
+            self.fields["next_step"].empty_label = "Select destination step…"
+
+    def clean_next_step(self):
+        next_step = self.cleaned_data.get("next_step")
+        if (
+            next_step is not None
+            and self.simulation is not None
+            and next_step.simulation_id != self.simulation.pk
+        ):
+            raise forms.ValidationError("Destination step must belong to this simulation.")
+        return next_step

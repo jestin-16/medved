@@ -2,16 +2,43 @@
 {% block title %}Offline Study Library{% endblock %}
 {% block content %}
 <section class="paper report-paper">
-  <div class="kicker">Low-bandwidth &amp; offline mode</div>
-  <h1>Saved lessons for offline study</h1>
-  <p>Lessons you explicitly save are cached on this device so you can read them without an internet connection. Grades, private reports, and student records are never placed in shared offline caches.</p>
-  <p id="offline-queue-status" class="muted-text" role="status"></p>
+  <div class="section-row" style="align-items:flex-start;gap:12px;flex-wrap:wrap;">
+    <div>
+      <div class="kicker">Low-bandwidth &amp; offline mode</div>
+      <h1>Saved lessons for offline study</h1>
+    </div>
+    <span id="offline-conn-badge" class="pill pill-approved" role="status">Checking connection…</span>
+  </div>
+
+  <p>Lessons you explicitly save are stored privately for {% if user.is_authenticated %}<strong>{{ user_display_name }}</strong>{% else %}this guest session{% endif %} using stripped lesson content without personal dashboard details, grades, or account records. Private cached lessons are removed when you sign out.</p>
+
+  <div class="dash-card" style="margin:18px 0;">
+    {% csrf_token %}
+    <div class="stat-strip" style="margin:0 0 12px;">
+      <div class="stat-box"><span>Pending updates</span><strong id="offline-pending-count">0</strong></div>
+      <div class="stat-box"><span>Last successful sync</span><strong id="offline-last-sync" style="font-size:15px;">Never</strong></div>
+      <div class="stat-box"><span>Storage scope</span><strong style="font-size:15px;">{% if user.is_authenticated %}Account #{{ user.pk }}{% else %}Guest{% endif %}</strong></div>
+    </div>
+    <p id="offline-queue-status" class="muted-text" role="status"></p>
+    <p id="offline-sync-error" class="flash flash-error" role="alert" hidden></p>
+    <p id="offline-sync-note" class="flash flash-success" role="status" hidden></p>
+    <div class="card-actions" style="margin-top:12px;">
+      <button type="button" id="offline-sync-btn" class="button">{% if user.is_authenticated %}Sync pending progress now{% else %}Sign in to sync progress{% endif %}</button>
+      <button type="button" id="offline-clear-cache-btn" class="button ghost">Remove all saved copies</button>
+    </div>
+    {% if not user.is_authenticated %}
+      <p class="muted-text" style="margin-top:10px;">Guest mode can save published public sample lessons for offline reading. Progress synchronization requires signing in.</p>
+    {% endif %}
+  </div>
+
   <div class="dash-card" id="offline-saved-list">
     <p class="empty-note">Checking locally cached lessons…</p>
   </div>
+
   <div class="actions" style="margin-top:20px;">
     <a class="button" href="{% url 'home' %}">Return home</a>
     <a class="button secondary" href="{% url 'library' %}">Study library</a>
+    {% if user.is_authenticated %}<a class="button ghost" href="{% url 'dashboard' %}">Dashboard</a>{% endif %}
   </div>
 </section>
 {% endblock %}

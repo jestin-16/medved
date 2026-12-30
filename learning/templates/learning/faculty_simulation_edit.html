@@ -5,16 +5,93 @@
   <div>
     <div class="kicker">{{ sim.course.title }} · Simulation builder</div>
     <h1>{{ sim.title }}</h1>
+    <div class="card-actions" style="margin-top:8px;">
+      {% if sim.is_archived %}
+        <span class="pill pill-revoked">Archived</span>
+      {% elif sim.published %}
+        <span class="pill pill-published">Published</span>
+      {% else %}
+        <span class="pill pill-pending">Draft</span>
+      {% endif %}
+      {% if validation.valid %}
+        <span class="pill pill-approved">Graph valid</span>
+      {% else %}
+        <span class="pill pill-declined">{{ validation.errors|length }} validation issue{{ validation.errors|length|pluralize }}</span>
+      {% endif %}
+    </div>
   </div>
   <div class="card-actions">
-    <a class="button secondary btn-sm" href="{% url 'simulation_detail' sim.pk %}">Preview</a>
-    <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_delete' sim.pk %}" onsubmit="return confirm('Delete this simulation and all its steps and choices?');">
-      {% csrf_token %}
-      <button type="submit" class="button danger-soft btn-sm">Delete simulation</button>
-    </form>
+    <a class="button secondary btn-sm" href="{% url 'simulation_detail' sim.pk %}?preview=1">Preview simulation</a>
+    {% if sim.is_archived %}
+      <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_restore' sim.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="button btn-sm">Restore simulation</button>
+      </form>
+    {% else %}
+      <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_archive' sim.pk %}" onsubmit="return confirm('Archive this simulation? {% if attempt_count %}{{ attempt_count }} student attempt(s) will be preserved and hidden from active student listings.{% else %}It will be hidden from active listings and can be restored anytime.{% endif %}');">
+        {% csrf_token %}
+        <button type="submit" class="button secondary btn-sm">Archive{% if attempt_count %} ({{ attempt_count }} attempt{{ attempt_count|pluralize }}){% endif %}</button>
+      </form>
+    {% endif %}
+    {% if can_delete %}
+      <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_delete' sim.pk %}" onsubmit="return confirm('Permanently delete this unused {% if sim.published %}simulation{% else %}draft simulation{% endif %} and all its steps and choices? This cannot be undone.');">
+        {% csrf_token %}
+        <button type="submit" class="button danger-soft btn-sm">{% if sim.published %}Delete unused{% else %}Delete draft{% endif %}</button>
+      </form>
+    {% else %}
+      <button type="button" class="button danger-soft btn-sm" disabled title="Protected because {{ attempt_count }} student attempt(s) exist. Archive instead.">Delete blocked ({{ attempt_count }})</button>
+    {% endif %}
     <a class="button ghost btn-sm" href="{% url 'faculty_dashboard' %}">← Faculty workspace</a>
   </div>
 </div>
+
+<div class="stat-strip">
+  <div class="stat-box"><span>Steps</span><strong>{{ validation.step_count }}</strong></div>
+  <div class="stat-box"><span>Choices</span><strong>{{ validation.choice_count }}</strong></div>
+  <div class="stat-box"><span>Max achievable score</span><strong>{{ validation.max_score }} pt{{ validation.max_score|pluralize }}</strong></div>
+  <div class="stat-box"><span>Student attempts</span><strong>{{ attempt_count }}</strong></div>
+  <div class="stat-box"><span>In progress</span><strong>{{ in_progress_count }}</strong></div>
+</div>
+
+{% if sim.is_archived %}
+  <div class="status-banner status-revoked">
+    <strong>This simulation is archived.</strong>
+    It was archived{% if sim.archived_at %} on {{ sim.archived_at|date:"j M Y, H:i" }}{% endif %}{% if sim.archived_by %} by {{ sim.archived_by.username }}{% endif %}. Students cannot start new attempts, and all {{ attempt_count }} historical record(s) remain preserved.
+  </div>
+{% endif %}
+
+{% if validation.errors %}
+  <div class="status-banner status-declined" role="alert">
+    <strong>Validation issues blocking publication ({{ validation.errors|length }})</strong>
+    <p class="muted-text" style="margin:4px 0 8px;">Incomplete or invalid simulations can be saved as drafts. Fix these issues before publishing.</p>
+    <ul style="margin:0;padding-left:20px;">
+      {% for err in validation.errors %}
+        <li>{{ err }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  <div class="status-banner status-approved">
+    <strong>{% if sim.published %}Validation passed.{% else %}Ready to publish.{% endif %}</strong>
+    Starting step, all branching paths, terminal outcome(s), and exact path-based maximum score ({{ validation.max_score }} pt{{ validation.max_score|pluralize }}) passed validation.
+  </div>
+{% endif %}
+
+{% if validation.warnings %}
+  <div class="status-banner status-pending" role="status">
+    <strong>Authoring notices</strong>
+    <ul style="margin:6px 0 0;padding-left:20px;">
+      {% for w in validation.warnings %}<li>{{ w }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% if in_progress_count %}
+  <div class="status-banner status-pending">
+    <strong>Active learner attempts notice:</strong>
+    {{ in_progress_count }} attempt{{ in_progress_count|pluralize }} {{ in_progress_count|pluralize:"is,are" }} currently in progress. Editing or deleting steps/choices increments the scenario version (v{{ sim.content_version }}) and keeps completed attempt snapshots intact; learners on deleted steps will be prompted to start fresh safely.
+  </div>
+{% endif %}
 
 <div class="dash-grid-2">
   <section class="dash-card form-card">
@@ -59,17 +136,23 @@
 </div>
 
 <section class="dash-section">
-  <h2>Scenario steps &amp; branching choices ({{ steps|length }})</h2>
+  <h2>Scenario steps &amp; branching choices ({{ validation.step_count }} steps, {{ validation.choice_count }} choices)</h2>
   {% for step in steps %}
     <article class="dash-card sim-step-card">
       <div class="course-card-head">
         <div>
-          <div class="card-kicker">Step {{ step.step_order }}{% if step.is_terminal %} · Outcome step{% endif %}</div>
+          <div class="card-kicker">
+            Step {{ step.step_order }}
+            {% if step.pk == validation.start_step_id %} · Starting step{% endif %}
+            {% if step.is_terminal %} · Outcome step{% endif %}
+            {% if step.pk in validation.unreachable_step_ids %} · <span class="pill pill-declined">Unreachable</span>{% endif %}
+            {% if step.pk in validation.cycle_step_ids %} · <span class="pill pill-declined">Cycle</span>{% endif %}
+          </div>
           <h3>{{ step.title }}</h3>
         </div>
         <div class="card-actions">
           <a class="button secondary btn-sm" href="{% url 'faculty_simulation_step_edit' step.pk %}">Edit step</a>
-          <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_step_delete' step.pk %}" onsubmit="return confirm('Delete this step and its branching choices?');">
+          <form class="inline-action-form" method="post" action="{% url 'faculty_simulation_step_delete' step.pk %}" onsubmit="return confirm('Delete this step and its branching choices? {% if attempt_count %}Completed attempts keep their snapshot, while in-progress attempts on this step will be prompted to restart.{% endif %}');">
             {% csrf_token %}
             <button type="submit" class="button danger-soft btn-sm">Delete</button>
           </form>
@@ -93,14 +176,14 @@
                   <span class="sim-choice-meta">
                     {% if c.is_optimal %}<span class="sim-meta-pill is-optimal">Optimal</span>{% endif %}
                     <span class="sim-meta-pill">{{ c.points }} pt{{ c.points|pluralize }}</span>
-                    <span class="sim-meta-pill">{% if c.next_step %}→ Step {{ c.next_step.step_order }}{% else %}→ End{% endif %}</span>
+                    <span class="sim-meta-pill">{% if c.next_step %}→ Step {{ c.next_step.step_order }}{% else %}⚠ Missing destination{% endif %}</span>
                   </span>
                 </div>
                 <p class="sim-choice-feedback">{{ c.feedback }}</p>
               </div>
               <div class="sim-choice-actions">
                 <a class="button secondary btn-sm" href="{% url 'faculty_simulation_choice_edit' c.pk %}">Edit</a>
-                <form method="post" action="{% url 'faculty_simulation_choice_delete' c.pk %}" onsubmit="return confirm('Delete this choice?');">
+                <form method="post" action="{% url 'faculty_simulation_choice_delete' c.pk %}" onsubmit="return confirm('Delete this choice? Past completed attempts keep their saved history.');">
                   {% csrf_token %}
                   <button type="submit" class="button danger-soft btn-sm">Delete</button>
                 </form>

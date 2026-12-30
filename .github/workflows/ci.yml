@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  django-sqlite:
+    name: Django checks & tests (SQLite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Django system check
+        run: python manage.py check
+
+      - name: Check migration consistency
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run migrations (SQLite)
+        run: python manage.py migrate --noinput
+
+      - name: Run test suite (SQLite)
+        run: python manage.py test --verbosity=2
+
+  django-postgres:
+    name: Django migrations & tests (PostgreSQL)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: medved_test
+          POSTGRES_USER: medved
+          POSTGRES_PASSWORD: ci-test-password-not-secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U medved -d medved_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: medved_test
+      POSTGRES_USER: medved
+      POSTGRES_PASSWORD: ci-test-password-not-secret
+      DJANGO_DEBUG: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check migration consistency
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Apply migrations (PostgreSQL)
+        run: python manage.py migrate --noinput
+
+      - name: Run test suite (PostgreSQL)
+        run: python manage.py test --verbosity=2
+
+  frontend-build:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Three.js bundles
+        run: npm run build

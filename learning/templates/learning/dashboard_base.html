@@ -19,6 +19,9 @@
         <a href="{% url 'faculty_dashboard' %}" class="{% if request.resolver_match.url_name == 'faculty_dashboard' or 'faculty_lesson' in request.resolver_match.url_name or 'faculty_question' in request.resolver_match.url_name %}active{% endif %}">
           <i style="--i:url(/static/learning/icons/book-open.svg)"></i>Faculty workspace
         </a>
+        <a href="{% url 'curriculum_coverage' %}" class="{% if request.resolver_match.url_name == 'curriculum_coverage' %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Curriculum coverage
+        </a>
         <a href="{% url 'faculty_resources' %}" class="{% if request.resolver_match.url_name == 'faculty_resources' %}active{% endif %}">
           <i style="--i:url(/static/learning/icons/layers.svg)"></i>Course resources
         </a>

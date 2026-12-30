@@ -1,53 +1,86 @@
 {% extends 'learning/base.html' %}
-{% block title %}{{ sim.title }} · Step {{ step.step_order }}{% endblock %}
+{% block title %}{{ sim.title }}{% if step %} · Step {{ step.step_order }}{% endif %}{% endblock %}
 {% block content %}
 <section class="paper report-paper">
+  {% if is_preview %}
+    <div class="status-banner status-pending" role="status">
+      <strong>Faculty preview mode</strong> — choices are not recorded as student attempts.
+      <a href="{% url 'faculty_simulation_edit' sim.pk %}">Back to builder →</a>
+    </div>
+  {% endif %}
+  {% if content_updated and not stale_attempt %}
+    <div class="status-banner status-pending" role="status">
+      <strong>Scenario updated:</strong> This simulation was edited since your attempt began. You can continue from here or restart for the latest version.
+    </div>
+  {% endif %}
+
   <div class="section-row">
     <div>
-      <div class="kicker">{{ sim.title }} · Step {{ step.step_order }}</div>
-      <h1>{{ step.title }}</h1>
+      <div class="kicker">{{ sim.title }}{% if step %} · Step {{ step.step_order }}{% endif %}</div>
+      <h1>{% if step %}{{ step.title }}{% else %}Scenario updated{% endif %}</h1>
     </div>
     <div class="pill">Score: {{ score }}/{{ max_score }}</div>
   </div>
 
-  {% if step.clinical_vitals %}
-    <div class="vitals-strip" aria-label="Simulated clinical parameters">
-      {% for k, v in step.clinical_vitals.items %}
-        <div class="vital-chip"><span>{{ k }}</span><strong>{{ v }}</strong></div>
-      {% endfor %}
+  {% if stale_attempt %}
+    <div class="status-banner status-declined" role="alert">
+      <strong>This attempt cannot continue on the edited step.</strong>
+      <p>Your recorded decisions are preserved below. Start a fresh attempt to play the updated scenario.</p>
     </div>
-  {% endif %}
-
-  <div class="dash-card" style="margin:18px 0;">
-    {{ step.prompt|linebreaks }}
-    {% if sim.atlas_topic %}
-      <p><a href="{% url 'atlas' %}?model={{ sim.atlas_topic }}" target="_blank" rel="noopener">Open {{ sim.get_atlas_topic_display }} 3D reference ↗</a></p>
+    <form method="post" style="margin-top:16px;">
+      {% csrf_token %}
+      {% if is_preview %}<input type="hidden" name="preview" value="1">{% endif %}
+      <input type="hidden" name="restart" value="1">
+      <button type="submit" class="button">Start fresh attempt</button>
+    </form>
+  {% else %}
+    {% if step.clinical_vitals %}
+      <div class="vitals-strip" aria-label="Simulated clinical parameters">
+        {% for k, v in step.clinical_vitals.items %}
+          <div class="vital-chip"><span>{{ k }}</span><strong>{{ v }}</strong></div>
+        {% endfor %}
+      </div>
     {% endif %}
-  </div>
 
-  {% if history %}
-    <div class="status-banner status-{% if history.last.is_optimal %}approved{% else %}pending{% endif %}">
-      <strong>Previous decision feedback ({{ history.last.step_title }})</strong>
-      <p>{{ history.last.feedback }}</p>
+    <div class="dash-card" style="margin:18px 0;">
+      {{ step.prompt|linebreaks }}
+      {% if sim.atlas_topic %}
+        <p><a href="{% url 'atlas' %}?model={{ sim.atlas_topic }}" target="_blank" rel="noopener">Open {{ sim.get_atlas_topic_display }} 3D reference ↗</a></p>
+      {% endif %}
     </div>
+
+    {% if history %}
+      {% with last_item=history|last %}
+        <div class="status-banner status-{% if last_item.is_optimal %}approved{% else %}pending{% endif %}">
+          <strong>Previous decision feedback ({{ last_item.step_title }})</strong>
+          <p>{{ last_item.feedback }}</p>
+        </div>
+      {% endwith %}
+    {% endif %}
+
+    <form method="post" class="sim-choices">
+      {% csrf_token %}
+      {% if is_preview %}<input type="hidden" name="preview" value="1">{% endif %}
+      {% if attempt_id %}<input type="hidden" name="attempt_id" value="{{ attempt_id }}">{% endif %}
+      {% if attempt_token %}<input type="hidden" name="attempt_token" value="{{ attempt_token }}">{% endif %}
+      <input type="hidden" name="expected_step_id" value="{{ step.pk }}">
+      <input type="hidden" name="expected_seq" value="{{ step_seq }}">
+      <h2>Choose your next action</h2>
+      {% for c in choices %}
+        <button type="submit" name="choice_id" value="{{ c.pk }}" class="choice">
+          <span>{{ forloop.counter }}</span>{{ c.label }}
+        </button>
+      {% empty %}
+        <p class="empty-note">No choices configured for this step.</p>
+      {% endfor %}
+    </form>
+
+    <form method="post" style="margin-top:20px;">
+      {% csrf_token %}
+      {% if is_preview %}<input type="hidden" name="preview" value="1">{% endif %}
+      <input type="hidden" name="restart" value="1">
+      <button type="submit" class="plain">Restart scenario</button>
+    </form>
   {% endif %}
-
-  <form method="post" class="sim-choices">
-    {% csrf_token %}
-    <h2>Choose your next action</h2>
-    {% for c in choices %}
-      <button type="submit" name="choice_id" value="{{ c.pk }}" class="choice">
-        <span>{{ forloop.counter }}</span>{{ c.label }}
-      </button>
-    {% empty %}
-      <p class="empty-note">No choices configured for this step.</p>
-    {% endfor %}
-  </form>
-
-  <form method="post" style="margin-top:20px;">
-    {% csrf_token %}
-    <input type="hidden" name="restart" value="1">
-    <button type="submit" class="plain">Restart scenario</button>
-  </form>
 </section>
 {% endblock %}

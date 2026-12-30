@@ -2145,6 +2145,30 @@ dialog::backdrop {
   border-style: solid;
   background: #eaf7f4;
 }
+.flash-success {
+  background: #eef9f6;
+  border-color: #b4dbd4;
+  color: #005b53;
+}
+.button[disabled],
+button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.form-card input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d4dde3;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+}
+.form-card input[type="number"]:focus {
+  outline: 2px solid #009e90;
+  border-color: transparent;
+}
 @media (max-width: 680px) {
   .sim-choice-row {
     flex-direction: column;

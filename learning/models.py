@@ -34,6 +34,7 @@ class Course(models.Model):
 
 
 class Lesson(models.Model):
+    sample_key = models.SlugField(max_length=80, unique=True, null=True, editable=False)
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="lessons")
     title = models.CharField(max_length=150)
     body = models.TextField()
@@ -134,6 +135,7 @@ class PracticeRun(models.Model):
 
 
 class UserProfile(models.Model):
+    study_period = models.CharField(max_length=60, blank=True)
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile"
     )
@@ -230,6 +232,7 @@ class LessonProgress(models.Model):
     last_viewed = models.DateTimeField(auto_now=True)
     completed = models.BooleanField(default=False)
     completed_at = models.DateTimeField(null=True, blank=True)
+    client_updated_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ("-last_viewed", "-pk")
@@ -245,6 +248,47 @@ class LessonProgress(models.Model):
         return f"{self.student.username} · {self.lesson.title} ({state})"
 
 
+class OfflineSyncEvent(models.Model):
+    STATUS_SYNCED = "synced"
+    STATUS_SKIPPED = "skipped"
+    STATUS_CHOICES = [
+        (STATUS_SYNCED, "Synced"),
+        (STATUS_SKIPPED, "Skipped"),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="offline_sync_events",
+    )
+    client_event_id = models.CharField(max_length=80)
+    lesson = models.ForeignKey(
+        Lesson,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="offline_sync_events",
+    )
+    completed = models.BooleanField(default=True)
+    client_timestamp = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(
+        max_length=24, choices=STATUS_CHOICES, default=STATUS_SYNCED
+    )
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created", "-pk")
+        constraints = (
+            models.UniqueConstraint(
+                fields=("user", "client_event_id"),
+                name="unique_offline_event_per_user",
+            ),
+        )
+
+    def __str__(self):
+        return f"{self.user.username} · {self.client_event_id} ({self.status})"
+
+
 class CourseResource(models.Model):
     KIND_NOTE = "study_note"
     KIND_DOCUMENT = "document"
@@ -255,6 +299,13 @@ class CourseResource(models.Model):
         (KIND_DOCUMENT, "Uploaded document"),
         (KIND_LINK, "Reference link"),
         (KIND_PROCEDURE, "Procedure guide"),
+    ]
+
+    VISIBILITY_ENROLLED = "enrolled"
+    VISIBILITY_PUBLIC = "public"
+    VISIBILITY_CHOICES = [
+        (VISIBILITY_ENROLLED, "Enrolled students only"),
+        (VISIBILITY_PUBLIC, "Publicly accessible"),
     ]
 
     course = models.ForeignKey(
@@ -274,6 +325,13 @@ class CourseResource(models.Model):
     resource_type = models.CharField(
         max_length=24, choices=KIND_CHOICES, default=KIND_NOTE
     )
+    visibility = models.CharField(
+        max_length=16,
+        choices=VISIBILITY_CHOICES,
+        default=VISIBILITY_ENROLLED,
+        db_index=True,
+        help_text="Public resources attached to a lesson stay private unless the lesson is published and marked as a public sample.",
+    )
     summary = models.TextField(blank=True)
     content = models.TextField(blank=True)
     file = models.FileField(upload_to="course_resources/%Y/%m/", blank=True)
@@ -290,6 +348,23 @@ class CourseResource(models.Model):
 
     class Meta:
         ordering = ("-created", "-pk")
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        errors = {}
+        if self.lesson_id and self.course_id and self.lesson.course_id != self.course_id:
+            errors["lesson"] = "Selected lesson must belong to the same course."
+        if (
+            self.visibility == self.VISIBILITY_PUBLIC
+            and self.lesson_id
+            and (not self.lesson.published or not self.lesson.public_sample)
+        ):
+            errors["visibility"] = (
+                "Resources linked to unpublished or non-public-sample lessons cannot be public."
+            )
+        if errors:
+            raise ValidationError(errors)
 
     def __str__(self):
         return f"{self.course} · {self.title}"
@@ -324,6 +399,16 @@ class Simulation(models.Model):
     learning_objectives = models.TextField(blank=True)
     published = models.BooleanField(default=False)
     public_sample = models.BooleanField(default=False)
+    is_archived = models.BooleanField(default=False, db_index=True)
+    archived_at = models.DateTimeField(null=True, blank=True)
+    archived_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="archived_simulations",
+    )
+    content_version = models.PositiveIntegerField(default=1)
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -380,8 +465,10 @@ class SimulationAttempt(models.Model):
         related_name="simulation_attempts",
     )
     simulation = models.ForeignKey(
-        Simulation, on_delete=models.CASCADE, related_name="attempts"
+        Simulation, on_delete=models.PROTECT, related_name="attempts"
     )
+    simulation_title_snapshot = models.CharField(max_length=160, blank=True)
+    content_version = models.PositiveIntegerField(default=1)
     current_step = models.ForeignKey(
         SimulationStep,
         null=True,
@@ -393,6 +480,8 @@ class SimulationAttempt(models.Model):
     score = models.PositiveIntegerField(default=0)
     max_score = models.PositiveIntegerField(default=0)
     completed = models.BooleanField(default=False)
+    is_abandoned = models.BooleanField(default=False, db_index=True)
+    abandoned_at = models.DateTimeField(null=True, blank=True)
     created = models.DateTimeField(auto_now_add=True)
     completed_at = models.DateTimeField(null=True, blank=True)
 
@@ -433,3 +522,55 @@ class TutorMessage(models.Model):
 
     class Meta:
         ordering = ("pk",)
+
+
+class CurriculumLink(models.Model):
+    """One mapping to a catalogue key. Access always follows the original object."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        REVIEWED = "reviewed", "Reviewed"
+        RETIRED = "retired", "Retired"
+        SAMPLE = "sample", "Pilot sample"
+
+    unit = models.CharField(max_length=100, db_index=True)
+    lesson = models.ForeignKey(Lesson, null=True, on_delete=models.CASCADE)
+    resource = models.ForeignKey(CourseResource, null=True, on_delete=models.CASCADE)
+    simulation = models.ForeignKey(Simulation, null=True, on_delete=models.CASCADE)
+    status = models.CharField(max_length=12, choices=Status, default=Status.DRAFT)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
+    )
+    reviewed_at = models.DateTimeField(null=True)
+
+    @property
+    def target(self):
+        return self.lesson or self.resource or self.simulation
+
+    @property
+    def available(self):
+        if self.lesson_id:
+            return self.lesson.published
+        if self.simulation_id:
+            return self.simulation.published and not self.simulation.is_archived
+        return not self.resource.lesson_id or self.resource.lesson.published
+
+    @property
+    def kind(self):
+        return "Lesson" if self.lesson_id else "Resource" if self.resource_id else "Simulation"
+
+    class Meta:
+        constraints = (
+            models.CheckConstraint(
+                condition=(
+                    models.Q(lesson__isnull=False, resource__isnull=True, simulation__isnull=True)
+                    | models.Q(lesson__isnull=True, resource__isnull=False, simulation__isnull=True)
+                    | models.Q(lesson__isnull=True, resource__isnull=True, simulation__isnull=False)
+                ),
+                name="one_curriculum_target",
+            ),
+            *[
+                models.UniqueConstraint(fields=["unit", kind], name=f"unit_unique_{kind}")
+                for kind in ("lesson", "resource", "simulation")
+            ],
+        )

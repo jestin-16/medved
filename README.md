@@ -1,6 +1,6 @@
 # MEDVED
 
-A Django learning platform with an interactive Three.js anatomy atlas, model identification practice, graded lessons and instructor reports. The atlas includes all 2,234 meshes, 3,432 searchable concepts and 15 display groups from a pinned BodyParts3D distribution. Sixteen study views have curated descriptions, activities and links to OpenStax. See the [pilot proposal](docs/proposal.md) for the wider roadmap.
+A Django learning platform with an interactive Three.js anatomy atlas, virtual clinical and procedural simulations, grounded RAG study assistant, model identification practice, graded lessons, cohort analytics, and account-isolated offline reading. The atlas includes all 2,234 meshes, 3,432 searchable concepts and 15 display groups from a pinned BodyParts3D distribution. Sixteen study views have curated descriptions, activities and links to OpenStax. See the [pilot proposal](docs/proposal.md) for the wider roadmap and the [Phase 1 stabilization report](docs/STABILIZATION_REPORT.md) for recent integrity and pilot-readiness work.
 
 ## Local use
 
@@ -21,9 +21,10 @@ The bundled JS, fonts, icons and model files are ready to serve. The viewer need
 - Open [MEDVED Home](http://127.0.0.1:8000/) for the public overview, featured 3D previews (heart, brain, skull), featured course, sample lesson and account entry points. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
 - Open [3D Atlas](http://127.0.0.1:8000/atlas/). Press `/` to search names, FMA concepts or FJ mesh IDs. Drag to orbit, right-drag to pan, and scroll or pinch to zoom. Use the camera menu for standard directions. Select a mesh or label to inspect it, or choose a row in Parts to isolate it.
 - Open [Full body](http://127.0.0.1:8000/atlas/?model=body) in Systems to combine layers. The initial combination shows the skeleton, heart, arteries and veins. Tick other layers to add them. Each group downloads on demand. A bookmark preserves the model or system, excluding temporary camera and layer changes.
-- [Create a student account](http://127.0.0.1:8000/signup/student/) (or choose a role at `/signup/`) and join **3D anatomy foundations** in the [study library](http://127.0.0.1:8000/library/). The [student dashboard](http://127.0.0.1:8000/dashboard/student/) shows Continue learning, course progress, graded lessons, missed objectives, 3D practice history and saved models. Guest bookmarks transfer to the account on this browser when signing in or signing up.
+- [Create a student account](http://127.0.0.1:8000/signup/student/) (or choose a role at `/signup/`) and join **3D anatomy foundations** in the [study library](http://127.0.0.1:8000/library/). The [student dashboard](http://127.0.0.1:8000/dashboard/student/) shows Continue learning, course progress, graded lessons, missed objectives, simulation history, 3D practice history, study recommendations and saved models. Guest bookmarks transfer to the account on this browser when signing in or signing up.
+- [Virtual simulations](http://127.0.0.1:8000/simulations/) support branching case studies, procedures and practical demonstrations with graph-validated path scoring, duplicate-submit protection, faculty preview mode, and archiving that preserves historical attempts.
 - [Practice](http://127.0.0.1:8000/practice/) draws five distinct models. Scores for completed rounds are saved for signed-in students. This is a self-study activity. Model identifiers are visible to the browser.
-- The public anatomical planes lesson remains in the library. Its quiz saves results for enrolled students only.
+- [Offline saved lessons](http://127.0.0.1:8000/offline/) store stripped lesson copies (`/lessons/<id>/offline-content/`) isolated by account without personal dashboard details or grades. Private cached content is removed on sign-out or account change. Progress updates queue per account, sync in batches of up to 50 with idempotency keys (`client_event_id`), preserve failed items for retry, and respect required graded quizzes.
 
 ## Accounts, roles and provisioning
 
@@ -36,61 +37,122 @@ MEDVED uses Django authentication with server-side role routing at `/dashboard/`
 1. Run `.venv/bin/python manage.py createsuperuser` to create an administrator account (no administrator password is shipped).
 2. In `/dashboard/admin/`, review pending faculty applications (approve or decline with audit notes), revoke active faculty access without deleting student history, search users and courses, assign instructors, toggle open/closed enrolment, manage course rosters and control `public_sample` lesson flags.
 3. The `Faculty` permission group is provisioned automatically on `migrate` (via migration and `post_migrate`) so role workflows work on an empty database without demo data. Keep student accounts non-staff.
-4. Approved instructors author lessons, link 3D atlas topics, create and edit three-option questions, and view first-attempt and retake reports (`/reports/<lesson_id>/`) scoped strictly to their assigned courses.
+4. Approved instructors author lessons, link 3D atlas topics, create and edit multiple-choice and structured short-answer questions, manage validated branching simulations (with archive/restore and protected deletion when attempts exist), manage course resources (validated cross-course links, file types, sizes, and `enrolled`/`public` visibility), and inspect cohort-accurate analytics (`/dashboard/faculty/analytics/`) and lesson reports (`/reports/<lesson_id>/`) scoped strictly to their assigned courses.
 5. Account management routes include `/login/`, `/logout/` (POST), `/account/` (profile editing), `/account/password/` (password change), and `/password-reset/` (Django token-based reset).
 
 ## Key routes
 
 - `/` — Public homepage (`home`)
+- `/healthz/` — Lightweight application and database health check (`health_check`)
 - `/atlas/` — Interactive 3D Anatomy Atlas (`atlas`)
-- `/simulations/` — Virtual medical & healthcare simulations (`simulations`)
+- `/simulations/`, `/simulations/<id>/`, `/simulations/<id>/play/` — Virtual medical & healthcare simulations
 - `/assistant/` — Grounded RAG AI study assistant, summarizer & quiz generator (`assistant`)
 - `/library/` — Multi-discipline study library and open courses
 - `/practice/` — 5-model 3D identification practice
-- `/offline/`, `/manifest.webmanifest`, `/sw.js`, `/api/offline-sync/` — PWA offline caching and progress sync
+- `/offline/`, `/lessons/<id>/offline-content/`, `/manifest.webmanifest`, `/sw.js`, `/api/offline-sync/` — Account-isolated PWA offline reading and batched progress sync
+- `/api/atlas/resources/`, `/api/faculty/lessons/`, `/resources/<id>/download/` — Authorized resource APIs and downloads
 - `/signup/`, `/signup/student/`, `/signup/faculty/` — Registration entry points
 - `/login/`, `/logout/`, `/password-reset/` — Authentication and recovery
 - `/account/`, `/account/faculty-apply/`, `/account/password/` — Profile, faculty status, password change
 - `/dashboard/` — Role-based redirect to `/dashboard/student/`, `/dashboard/faculty/`, or `/dashboard/admin/`
-- `/dashboard/faculty/resources/`, `/dashboard/faculty/analytics/` — Faculty resource management & learning analytics
+- `/dashboard/faculty/resources/`, `/dashboard/faculty/analytics/` — Faculty resource management & cohort learning analytics
+- `/dashboard/faculty/simulations/new/`, `/dashboard/faculty/simulations/<id>/edit/`, `.../archive/`, `.../restore/`, `.../delete/` — Simulation authoring, validation, preview, archiving and restoration
 - `/courses/`, `/lessons/<id>/`, `/lessons/<id>/quiz/`, `/results/<id>/`, `/reports/<id>/` — Courses, lessons, quizzes, saved results and instructor reports
 
+## Code structure
+
+Business logic and HTTP views are organized by domain:
+
+- `learning/services/` — `access.py`, `scoring.py`, `simulations.py`, `analytics.py`, `resources.py`, `offline.py`
+- `learning/views/` — `accounts.py`, `dashboards.py`, `courses.py`, `assessments.py`, `simulations.py`, `resources.py`, `assistant.py`, `offline.py` (with `learning/study.py` for public homepage, atlas, library, bookmarks and practice, and `learning/modules_views.py` kept as a compatibility re-export shim)
+
 ## Environment variables
+
+Copy [`.env.example`](.env.example) to `.env` for Docker Compose or production configuration:
 
 - `DJANGO_DEBUG` (`1` locally; set `0` in production)
 - `DJANGO_SECRET_KEY` (required when `DJANGO_DEBUG=0`)
 - `DJANGO_ALLOWED_HOSTS` (comma-separated hostnames, defaults to `localhost,127.0.0.1,[::1]`)
-- `DJANGO_HTTPS` (`1` behind a trusted TLS proxy)
+- `DJANGO_CSRF_TRUSTED_ORIGINS` (comma-separated origins for HTTPS reverse proxies)
+- `DJANGO_HTTPS` (`1` behind a trusted TLS proxy), `DJANGO_HSTS_SECONDS` (default `3600`), `DJANGO_HSTS_INCLUDE_SUBDOMAINS` (`0` or `1`)
 - `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` (optional PostgreSQL connection)
+- `MAX_RESOURCE_UPLOAD_BYTES` (upload size limit in bytes; defaults to `10485760` / 10 MiB)
 - `DJANGO_EMAIL_BACKEND` (defaults to `django.core.mail.backends.console.EmailBackend`; set to `django.core.mail.backends.smtp.EmailBackend` for SMTP)
-- `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL` (SMTP configuration for password reset emails)
+- `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `EMAIL_USE_SSL`, `DEFAULT_FROM_EMAIL`
+- `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_SECONDS` (optional local Ollama endpoint for grounded tutor generation; defaults to local BM25 synthesis when unset or unreachable)
 
 ## Docker and PostgreSQL
 
-This optional stack uses its own database and does not copy local SQLite users. Save two independent secrets in the ignored `.env` file as `DJANGO_SECRET_KEY` and `POSTGRES_PASSWORD`. Generate each with `openssl rand -hex 48`. Keep the same database password across restarts.
+This optional stack uses its own database and does not copy local SQLite users. Copy `.env.example` to `.env` and set two independent secrets as `DJANGO_SECRET_KEY` and `POSTGRES_PASSWORD` (generate each with `openssl rand -hex 48`). Keep the same database password across restarts.
 
 ```bash
+cp .env.example .env
+# Edit .env to set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
 docker compose build web
 docker compose run --rm web python manage.py migrate
 docker compose run --rm web python manage.py seed_demo
 docker compose run --rm web python manage.py seed_atlas
+docker compose run --rm web python manage.py seed_curriculum
 docker compose up -d
 ```
 
-Open [the containerised app](http://127.0.0.1:8010/). Gunicorn serves the app, WhiteNoise serves static assets and PostgreSQL persists in a named volume. Stop with `docker compose down`. Run migrations before starting an updated build. A deployment needs its own DNS, TLS, access controls and tested backups. Set `DJANGO_ALLOWED_HOSTS` to the hostnames, and use `DJANGO_HTTPS=1` only behind a trusted TLS proxy that overwrites the forwarded protocol header. Review the [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/), including host-specific HSTS options. The local development server uses debug mode and a development-only secret.
+Open [the containerised app](http://127.0.0.1:8010/) (health check: `http://127.0.0.1:8010/healthz/`). Gunicorn serves the app as non-root UID `10001`, WhiteNoise serves static assets, PostgreSQL persists in the `data` named volume, and uploaded course resources persist in the `media` named volume (`/app/media`). Stop with `docker compose down` (do **not** pass `-v` unless intentionally deleting persistent data).
+
+### Backup and restore
+
+**PostgreSQL (Docker Compose):**
+
+```bash
+# Backup database
+docker compose exec -T db pg_dump -U medved -d medved -Fc > medved_backup.dump
+
+# Restore database into a running clean database
+docker compose exec -T db pg_restore -U medved -d medved --clean --if-exists < medved_backup.dump
+```
+
+**Uploaded media volume (Docker Compose):**
+
+```bash
+# Backup /app/media
+docker compose exec -T web tar -czf - -C /app media > medved_media_backup.tar.gz
+
+# Restore /app/media
+docker compose exec -T web tar -xzf - -C /app < medved_media_backup.tar.gz
+```
+
+**SQLite (local development):**
+
+```bash
+.venv/bin/python -c "import sqlite3; s=sqlite3.connect('db.sqlite3'); d=sqlite3.connect('tmp/db_backup.sqlite3'); s.backup(d); d.close(); s.close()"
+```
+
+### Production deployment checklist
+
+- Set `DJANGO_DEBUG=0` and a unique random `DJANGO_SECRET_KEY`.
+- Set `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` to the exact institutional hostnames/origins.
+- Terminate TLS at a trusted reverse proxy that overwrites `X-Forwarded-Proto`, and set `DJANGO_HTTPS=1`. Enable `DJANGO_HSTS_INCLUDE_SUBDOMAINS=1` and raise `DJANGO_HSTS_SECONDS` only once all subdomains enforce HTTPS.
+- Configure SMTP variables for password-reset emails.
+- Run `python manage.py migrate` before starting each updated image.
+- Configure automated off-host backups for both PostgreSQL and the `/app/media` volume and test restoration periodically.
+- Serve `/media/` downloads exclusively through MEDVED's authorized `/resources/<id>/download/` endpoint rather than exposing `/app/media` directly via Nginx/proxy.
+- Monitor `/healthz/` and application logs; review the [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/).
 
 ## Development and verification
 
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py makemigrations --check --dry-run
+.venv/bin/python manage.py migrate
 .venv/bin/python manage.py test
+npm run build
 ```
 
-Edit Three.js source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Keep the generated bundle and its notice with the source. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app. Test assets, permissions, enrolment, scoring and results before deployment.
+Tests run automatically with an isolated temporary `MEDIA_ROOT` via `config/test_runner.py`, so uploaded test fixtures never touch `media/`. GitHub Actions (`.github/workflows/ci.yml`) runs Django checks, migrations, and tests on both SQLite and PostgreSQL 15 plus the frontend build.
+
+Edit Three.js source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Keep the generated bundle and its notice with the source. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
 
 ## Sources and limits
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. See the [official terms](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geometry and terminology come from [Human Atlas, revision 1c38bf3](https://github.com/ashemag/human-atlas/tree/1c38bf35c254a891200d3cedecfd57abebe83d8d/public). MEDVED repacks this simplified distribution by topic, adjusts display groups, colours and lighting, adds vertex shading, and renders thumbnails. The [upstream attribution](learning/static/learning/models/ATTRIBUTION.md) and [software notices](learning/static/learning/third-party.txt) are bundled.
 
-This adult male reference has partial structures and approximate labels. Some concepts overlap. Colours are illustrative and markers can point to underlying structures. The material is for education and needs faculty review before classroom assessment. Keep patient data out of this app. The broader proposal's AI tutor, branching simulations and offline progress sync remain future work.
+This adult male reference has partial structures and approximate labels. Some concepts overlap. Colours are illustrative and markers can point to underlying structures. The material is for education and needs faculty review before classroom assessment. Keep patient data out of this app.

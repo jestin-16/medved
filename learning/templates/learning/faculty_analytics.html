@@ -10,20 +10,23 @@
 </div>
 
 <section class="dash-card">
-  <h2>Course completion rates</h2>
+  <h2>Current cohort course completion</h2>
+  <p class="section-note">Calculated strictly from actively enrolled students and published lessons (bounded 0–100%). Former students’ historical records are tracked separately below.</p>
   {% if course_metrics %}
     <div class="chart-list">
       {% for m in course_metrics %}
         <div class="chart-row">
           <div class="chart-label">
             <strong>{{ m.course.title }}</strong>
-            <small class="muted-text">{{ m.students }} student{{ m.students|pluralize }} · {{ m.published }} published lesson{{ m.published|pluralize }} ({{ m.completed_pairs }}/{{ m.possible_pairs }} completions)</small>
+            <small class="muted-text">
+              Active cohort: {{ m.students }} student{{ m.students|pluralize }} · {{ m.published }} published lesson{{ m.published|pluralize }} ({{ m.completed_pairs }}/{{ m.possible_pairs }} completions)
+              {% if m.former_students %} · Historical records preserved for {{ m.former_students }} former student{{ m.former_students|pluralize }} ({{ m.historical_completed_pairs }} completed){% endif %}
+            </small>
           </div>
           <div class="chart-bar-wrap">
-            <svg width="100%" height="18" viewBox="0 0 200 18" preserveAspectRatio="none" role="img" aria-label="{{ m.course.title }} completion {{ m.completion_pct }}%">
-              <rect x="0" y="3" width="200" height="12" rx="6" fill="#e9f0f2"/>
-              <rect x="0" y="3" width="{{ m.completion_pct|add:m.completion_pct }}" height="12" rx="6" fill="#007e75"/>
-            </svg>
+            <div class="progress-bar" role="progressbar" aria-valuenow="{{ m.completion_pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ m.course.title }} completion {{ m.completion_pct }}%" style="width:100%;">
+              <span style="width:{{ m.completion_pct }}%"></span>
+            </div>
             <strong>{{ m.completion_pct }}%</strong>
           </div>
         </div>
@@ -34,62 +37,74 @@
   {% endif %}
 </section>
 
-<div class="dash-grid-2">
-  <section class="dash-card">
-    <h2>First attempt vs retake quiz accuracy</h2>
-    {% if lesson_stats %}
-      <div class="chart-list">
-        {% for row in lesson_stats %}
-          <div class="chart-row">
-            <div class="chart-label">
-              <strong><a href="{% url 'report' row.lesson.pk %}">{{ row.lesson.title }}</a></strong>
-              <small class="muted-text">{{ row.students }} student{{ row.students|pluralize }}</small>
-            </div>
-            <div class="chart-bar-wrap">
-              <span>1st: <strong>{{ row.first_avg }}%</strong>{% if row.retake_avg != None %} · Retakes: <strong>{{ row.retake_avg }}%</strong>{% endif %}</span>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    {% else %}
-      <p class="empty-note">No graded quiz attempts recorded yet.</p>
-    {% endif %}
-  </section>
+<section class="dash-card" style="margin-top:18px;">
+  <h2>First attempt vs retake quiz accuracy</h2>
+  <p class="section-note">Distinguishes currently enrolled cohort accuracy from all-time historical performance (including former students).</p>
+  {% if lesson_stats %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Lesson</th><th>Students (active / former)</th><th>Current cohort</th><th>All-time historical</th></tr></thead>
+        <tbody>
+          {% for row in lesson_stats %}
+            <tr>
+              <td><strong><a href="{% url 'report' row.lesson.pk %}">{{ row.lesson.title }}</a></strong>{% if not row.lesson.published %} <span class="pill pill-pending">Draft</span>{% endif %}</td>
+              <td>{{ row.current_students }} / {{ row.former_students }}</td>
+              <td>
+                {% if row.current_first_avg != None %}
+                  1st: <strong>{{ row.current_first_avg }}%</strong>{% if row.current_retake_avg != None %} · Retake: <strong>{{ row.current_retake_avg }}%</strong>{% endif %}
+                {% else %}
+                  <span class="muted-text">No active attempts</span>
+                {% endif %}
+              </td>
+              <td>
+                1st: <strong>{{ row.first_avg }}%</strong>{% if row.retake_avg != None %} · Retake: <strong>{{ row.retake_avg }}%</strong>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-note">No graded quiz attempts recorded yet.</p>
+  {% endif %}
+</section>
 
-  <section class="dash-card">
-    <h2>Simulation performance</h2>
-    {% if sim_stats %}
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Scenario</th><th>Completions</th><th>Average score</th></tr></thead>
-          <tbody>
-            {% for row in sim_stats %}
-              <tr>
-                <td>{{ row.sim.title }}</td>
-                <td>{{ row.completions }}</td>
-                <td><strong>{{ row.avg_pct }}%</strong></td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    {% else %}
-      <p class="empty-note">No completed simulation attempts yet.</p>
-    {% endif %}
-  </section>
-</div>
+<section class="dash-card" style="margin-top:18px;">
+  <h2>Simulation performance</h2>
+  {% if sim_stats %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Scenario</th><th>Completed (active)</th><th>In progress / Abandoned</th><th>Completion rate</th><th>Average score</th></tr></thead>
+        <tbody>
+          {% for row in sim_stats %}
+            <tr>
+              <td>{{ row.sim.title }}{% if row.is_archived %} <span class="pill pill-revoked">Archived</span>{% endif %}</td>
+              <td>{{ row.completions }} ({{ row.current_completions }})</td>
+              <td>{{ row.in_progress }} / {{ row.abandoned }}</td>
+              <td>{{ row.completion_rate }}%</td>
+              <td>{% if row.avg_pct != None %}<strong>{{ row.avg_pct }}%</strong>{% else %}<span class="muted-text">—</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-note">No simulation attempts recorded yet.</p>
+  {% endif %}
+</section>
 
-<section class="dash-card">
+<section class="dash-card" style="margin-top:18px;">
   <h2>Areas requiring additional attention (first-attempt gaps)</h2>
   {% if learning_gaps %}
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Lesson</th><th>Objective</th><th>Students missed on 1st attempt</th></tr></thead>
+        <thead><tr><th>Lesson</th><th>Objective</th><th>Current cohort misses</th><th>All-time misses</th></tr></thead>
         <tbody>
           {% for g in learning_gaps %}
             <tr>
               <td>{{ g.lesson }}</td>
               <td><strong>{{ g.objective }}</strong></td>
+              <td>{{ g.current_misses }}</td>
               <td>{{ g.misses }}</td>
             </tr>
           {% endfor %}

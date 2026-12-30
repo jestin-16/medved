@@ -9,11 +9,14 @@ from collections import Counter
 from pathlib import Path
 
 from django.conf import settings
-from django.db.models import Q
 from django.urls import reverse
 
 from .atlas import TOPICS
-from .models import CourseResource, Lesson, Simulation, SimulationAttempt
+from .services.access import (
+    accessible_lessons_qs,
+    accessible_resources_qs,
+    accessible_simulations_qs,
+)
 
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
@@ -64,25 +67,11 @@ def _read_resource_file_text(resource):
     return ""
 
 
-def _accessible_filter(user):
-    allowed = Q(course__lessons__public_sample=True)
-    if user and user.is_authenticated:
-        allowed |= Q(course__students=user) | Q(course__instructor=user)
-    return allowed
-
-
 def build_rag_corpus(user, course_id=None):
     """Collect passage chunks strictly from approved resources accessible to the user."""
     passages = []
 
-    lesson_filter = Q(public_sample=True)
-    if user and user.is_authenticated:
-        lesson_filter |= Q(course__students=user) | Q(course__instructor=user)
-    lessons_qs = (
-        Lesson.objects.select_related("course")
-        .filter(lesson_filter, published=True)
-        .distinct()
-    )
+    lessons_qs = accessible_lessons_qs(user).prefetch_related("questions")
     if course_id:
         lessons_qs = lessons_qs.filter(course_id=course_id)
 
@@ -115,14 +104,7 @@ def build_rag_corpus(user, course_id=None):
                     }
                 )
 
-    res_filter = Q(lesson__public_sample=True) | Q(course__open_enrolment=True)
-    if user and user.is_authenticated:
-        res_filter |= Q(course__students=user) | Q(course__instructor=user)
-    res_qs = (
-        CourseResource.objects.select_related("course", "lesson")
-        .filter(res_filter, approved_for_ai=True)
-        .distinct()
-    )
+    res_qs = accessible_resources_qs(user).filter(approved_for_ai=True)
     if course_id:
         res_qs = res_qs.filter(course_id=course_id)
 
@@ -157,12 +139,7 @@ def build_rag_corpus(user, course_id=None):
                 }
             )
 
-    sim_filter = Q(public_sample=True)
-    if user and user.is_authenticated:
-        sim_filter |= Q(course__students=user) | Q(course__instructor=user)
-    sims_qs = Simulation.objects.select_related("course").filter(
-        sim_filter, published=True
-    ).distinct()
+    sims_qs = accessible_simulations_qs(user, include_archived=False)
     if course_id:
         sims_qs = sims_qs.filter(course_id=course_id)
     for sim in sims_qs:
@@ -281,8 +258,9 @@ def _call_ollama(question, passages):
         data=payload,
         headers={"Content-Type": "application/json"},
     )
+    timeout = int(getattr(settings, "OLLAMA_TIMEOUT_SECONDS", 8))
     try:
-        with urllib.request.urlopen(req, timeout=8) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             text = (data.get("response") or "").strip()
             return text or None
@@ -486,10 +464,16 @@ def student_recommendations(user):
                     }
                 )
 
-    # 2. Incomplete simulation or low simulation score
+    # 2. Incomplete simulation or low simulation score (active simulations only)
     for sa in user.simulation_attempts.select_related("simulation")[:5]:
+        if (
+            sa.simulation.is_archived
+            or not sa.simulation.published
+        ):
+            continue
         if sa.completed and sa.max_score and sa.score < sa.max_score:
-            title = f"Replay simulation: {sa.simulation.title}"
+            sim_title = sa.simulation_title_snapshot or sa.simulation.title
+            title = f"Replay simulation: {sim_title}"
             if title not in seen_titles:
                 seen_titles.add(title)
                 recs.append(
