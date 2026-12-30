@@ -133,7 +133,7 @@ def advance_authenticated_attempt(attempt_id, sim, choice_id, expected_step_id=N
     """
     with transaction.atomic():
         attempt = (
-            SimulationAttempt.objects.select_for_update()
+            SimulationAttempt.objects.select_for_update(of=("self",))
             .select_related("current_step")
             .get(pk=attempt_id)
         )
