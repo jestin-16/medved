@@ -1,5 +1,6 @@
 import gzip
 import json
+import re
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
@@ -12,6 +13,19 @@ from .models import Bookmark, Course, PracticeRun
 
 
 class AtlasFiles(SimpleTestCase):
+    def test_viewers_import_the_same_versioned_chunk(self):
+        directory = Path(__file__).parent / "static/learning"
+        chunks = set()
+        for name in ("atlas", "organ", "specimen"):
+            source = (directory / f"{name}.bundle.js").read_text()
+            imports = re.findall(r'"\./(viewer\.shared-[A-Z0-9]+\.js)"', source)
+            self.assertEqual(len(imports), 1, name)
+            chunks.update(imports)
+        self.assertEqual(len(chunks), 1)
+        chunk = directory / chunks.pop()
+        self.assertTrue(chunk.is_file())
+        self.assertTrue(chunk.with_suffix(".js.LEGAL.txt").is_file())
+
     def test_complete_model_pack(self):
         base = Path(__file__).parent / "static/learning"
         directory = base / "models"
@@ -118,6 +132,17 @@ class AtlasTests(TestCase):
         )
         self.assertContains(self.client.get(url), "?model=heart")
         self.assertEqual(lesson.questions.count(), 3)
+
+    def test_practice_has_a_preview_before_javascript_and_retry_keeps_question(self):
+        page = self.client.get(reverse("practice"))
+        game = self.client.session["practice"]
+        key = game["questions"][0]["answer"]
+        self.assertContains(page, f'thumbs/{key}.webp')
+        self.assertContains(page, 'alt="Anatomy model to identify"')
+        self.assertContains(page, 'href="/practice/">Retry 3D')
+        self.assertNotContains(page, "Preparing model")
+        self.client.get(reverse("practice"))
+        self.assertEqual(self.client.session["practice"], game)
 
     def test_practice_rejects_invalid_choice(self):
         self.client.get("/practice/")

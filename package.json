@@ -2,7 +2,7 @@
   "name": "medved-atlas",
   "private": true,
   "scripts": {
-    "build": "esbuild atlas=frontend/atlas.js specimen=frontend/specimen.js organ=frontend/organ.js --bundle --format=esm --minify --legal-comments=linked --splitting --entry-names=[name].bundle --chunk-names=viewer.shared --outdir=learning/static/learning"
+    "build": "esbuild atlas=frontend/atlas.js specimen=frontend/specimen.js organ=frontend/organ.js --bundle --format=esm --minify --legal-comments=linked --splitting --entry-names=[name].bundle --chunk-names=viewer.shared-[hash] --outdir=learning/static/learning"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.2.8",

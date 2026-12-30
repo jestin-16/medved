@@ -1,4 +1,6 @@
-<section class="stage" aria-label="Interactive anatomy model">
+{% load static %}
+<section class="stage{% if game %} fallback{% endif %}" aria-label="Anatomy model">
+  {% if game %}<img class="practice-preview" src="{% static 'learning/thumbs/' %}{{ key }}.webp" alt="Anatomy model to identify" fetchpriority="high">{% endif %}
   <canvas id="scene" tabindex="0" aria-label="Drag to rotate. Use plus or minus to zoom."></canvas>
   {% if not game %}<div id="mobile-title"></div>{% endif %}
   <div id="annotations"></div>
@@ -8,7 +10,7 @@
     </select><i style="--i:url(/static/learning/icons/chevron-down.svg)"></i></label>
     {% if not game %}<button class="view" id="labels" aria-pressed="true"><i style="--i:url(/static/learning/icons/tags.svg)"></i>Labels</button>{% endif %}
   </div>
-  <div id="status" role="status">Preparing model…</div>
+  <div id="status" role="status">{% if game %}Still image · <a href="{% url 'practice' %}">Retry 3D</a>{% else %}Preparing model…{% endif %}</div>
   <div class="tools">
     <button class="ic" id="out" aria-label="Zoom out" title="Zoom out"><i style="--i:url(/static/learning/icons/minus.svg)"></i></button>
     <button class="ic" id="in" aria-label="Zoom in" title="Zoom in"><i style="--i:url(/static/learning/icons/plus.svg)"></i></button>

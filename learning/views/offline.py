@@ -91,9 +91,10 @@ self.addEventListener('fetch', (event) => {
 
   if (url.pathname.startsWith('/static/')) {
     const isCodeAsset = url.pathname.endsWith('.css') || url.pathname.endsWith('.js');
-    if (isCodeAsset) {
+    if (isCodeAsset && !url.pathname.startsWith('/static/learning/viewer.shared-')) {
       event.respondWith(
-        fetch(req)
+        // Revalidate stable entry URLs before using the offline copy.
+        fetch(req, { cache: 'no-cache' })
           .then((res) => {
             if (res.ok) {
               const copy = res.clone();

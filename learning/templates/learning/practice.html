@@ -6,7 +6,7 @@
   {% include 'learning/stage.html' %}
   <section><div class="kicker">3D practice · {{ game.answers|length|add:1 }} of 5</div>
     <h1>Identify the model</h1>
-    <p>Rotate the model and choose the best match.</p>
+    <p id="practice-prompt">Choose the best match for the model shown.</p>
     <form method="post">{% csrf_token %}
     <input type="hidden" name="token" value="{{ game.id }}"><input type="hidden" name="index" value="{{ game.answers|length }}">
     {% for option,label in choices %}<button class="choice" name="choice" value="{{ option }}"><span>{{ forloop.counter }}</span>{{ label }}</button>{% endfor %}
@@ -14,7 +14,7 @@
     <p>{% if user.is_authenticated %}Completed rounds appear in My courses.{% else %}Guest practice · Sign in to keep your scores.{% endif %}</p>
   </section>
 </div>
-<script type="module" src="{% static 'learning/atlas.bundle.js' %}"></script>
+<script type="module" src="{% static 'learning/atlas.bundle.js' %}?v=2"></script>
 {% else %}
 <section class="paper">
 <div class="kicker">3D practice · Round complete</div><h1>{{ game.score }} of 5 correct</h1>

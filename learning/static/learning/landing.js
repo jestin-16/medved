@@ -305,7 +305,7 @@ async function loadSpecimen() {
   if (navigator.connection?.saveData) return;
   display.classList.add("is-loading");
   try {
-    specimenPromise ??= import("./specimen.bundle.js").then(({ createSpecimen }) => {
+    specimenPromise ??= import("./specimen.bundle.js?v=2").then(({ createSpecimen }) => {
       const manifest = JSON.parse(document.querySelector("#preview-manifest").textContent);
       return createSpecimen(canvas, manifest, updateHotspots);
     });

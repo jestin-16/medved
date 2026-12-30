@@ -152,7 +152,7 @@ npm run build
 
 Tests run automatically with an isolated temporary `MEDIA_ROOT` via `config/test_runner.py`, so uploaded test fixtures never touch `media/`. GitHub Actions (`.github/workflows/ci.yml`) runs Django checks, migrations, and tests on both SQLite and PostgreSQL 15 plus the frontend build.
 
-Edit Three.js source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Keep the generated bundle and its notice with the source. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
+Edit Three.js source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Commit all three generated entry bundles together with the matching `viewer.shared-<hash>.js` and its notice. Remove obsolete shared chunks from the source tree when the hash changes. The hash keeps cached imports tied to the correct build. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
 
 ## Sources and limits
 

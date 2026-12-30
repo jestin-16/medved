@@ -658,6 +658,24 @@ dialog::backdrop {
   bottom: 2%;
   width: 90%;
 }
+.practice-preview {
+  position: absolute;
+  inset: 8% 10% 20%;
+  width: 80%;
+  height: 72%;
+  object-fit: contain;
+}
+.practice .fallback canvas {
+  visibility: hidden;
+}
+.practice .stage:not(.fallback) .practice-preview {
+  display: none;
+}
+.practice .fallback #status {
+  width: max-content;
+  max-width: 90%;
+  bottom: 4%;
+}
 .course-banner,
 .practice {
   background: #f0f7f8;

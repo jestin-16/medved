@@ -38,6 +38,6 @@
 <p><a href="{% static 'learning/models/ATTRIBUTION.md' %}">Dataset credits</a> · <a href="{% static 'learning/third-party.txt' %}">Software licences</a></p></dialog>
 {% if sample %}<noscript><a href="{% url 'lesson' sample.pk %}">{{ sample.title }}</a></noscript>{% endif %}
 {% csrf_token %}{{ topics|json_script:"topics" }}{{ saved|json_script:"bookmarks" }}
-<script type="module" src="{% static 'learning/atlas.bundle.js' %}"></script>
+<script type="module" src="{% static 'learning/atlas.bundle.js' %}?v=2"></script>
 {% endblock %}
 {% block footer %}{% endblock %}

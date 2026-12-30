@@ -562,7 +562,7 @@ async function bookmark() {
 }
 function fallback() {
   $("scene").style.background = "none";
-  if (topics?.[current] || practice) {
+  if (topics?.[current]) {
     $("scene").style.background =
       "center / 65% auto no-repeat url(" +
       base +
@@ -576,7 +576,7 @@ function fallback() {
 async function load() {
   if (!viewer) return fallback();
   const ticket = ++generation;
-  message("Loading model…");
+  if (!practice) message("Loading model…");
   spin(false);
   $("annotations").replaceChildren();
   selected = null;
@@ -584,13 +584,20 @@ async function load() {
   if (root) $("picked").hidden = true;
   try {
     if (!(await viewer.show(ids))) return;
+    if (practice) {
+      // Keep the server-rendered preview until the first frame is painted.
+      await new Promise(requestAnimationFrame);
+      if (viewer.renderer.getContext().isContextLost()) return;
+      stage.classList.remove("fallback");
+      $("practice-prompt").textContent = "Rotate the model and choose the best match.";
+    }
     message("");
     $("direction").value = "Anterior";
     if (root) makeLabels();
   } catch (error) {
     if (ticket === generation) {
       console.error(error);
-      message("Unable to open this model. Reload to retry.");
+      if (!practice) message("Unable to open this model. Reload to retry.");
     }
   }
 }
@@ -612,6 +619,7 @@ async function init() {
     console.error(error);
   }
   if (practice) {
+    if (!viewer) return;
     current = practice.dataset.key;
     ids = data.studies[current];
     await load();
@@ -655,5 +663,5 @@ async function init() {
 }
 init().catch((error) => {
   console.error(error);
-  message("Atlas unavailable. Refresh to try again.");
+  if (!practice) message("Atlas unavailable. Refresh to try again.");
 });
