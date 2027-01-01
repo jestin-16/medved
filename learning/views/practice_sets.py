@@ -8,9 +8,11 @@ from django import forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -43,45 +45,47 @@ def _missed_competency_keys_for_user(user):
     return missed
 
 
+def _catalogue_search(queryset, query):
+    if query:
+        queryset = queryset.filter(
+            Q(code__icontains=query) | Q(wording__icontains=query)
+            | Q(subject__name__icontains=query) | Q(edition__slug__icontains=query)
+        )
+    return queryset.order_by("edition__slug", "code", "pk")
+
+
 @login_required
 def competency_bookmarks(request):
     filter_missed = request.GET.get("filter") == "missed"
     missed_keys = _missed_competency_keys_for_user(request.user)
-    bookmarks = list(
-        CompetencyBookmark.objects.select_related(
-            "competency__edition", "competency__subject", "competency__topic"
-        ).filter(student=request.user, competency__is_active=True)
-    )
-    comps = [b.competency for b in bookmarks]
+    saved = CompetencyBookmark.objects.filter(student=request.user, competency__is_active=True)
+    missed_ids = [
+        pk for pk, slug, code in saved.values_list(
+            "competency_id", "competency__edition__slug", "competency__code"
+        ) if f"{slug}:{code}" in missed_keys
+    ]
+    queue = saved.filter(competency_id__in=missed_ids) if filter_missed else saved
+    saved_page = Paginator(
+        queue.select_related("competency__edition", "competency__subject").order_by("-pk"), 20,
+    ).get_page(request.GET.get("saved_page"))
+    comps = [b.competency for b in saved_page]
     progress_map = summarize_competency_progress(request.user, comps)
-    rows = []
-    for b in bookmarks:
-        c = b.competency
-        is_missed = c.stable_key in missed_keys
-        if filter_missed and not is_missed:
-            continue
-        rows.append(
-            {
-                "bookmark": b,
-                "competency": c,
-                "is_missed": is_missed,
-                "progress": progress_map.get(c.pk, {}),
-            }
-        )
-    available_competencies = list(
-        Competency.objects.select_related("edition", "subject")
-        .filter(is_active=True)
-        .exclude(pk__in=[c.pk for c in comps])
-        .order_by("edition__slug", "code")[:100]
+    rows = [
+        {"competency": c, "is_missed": c.stable_key in missed_keys, "progress": progress_map[c.pk]}
+        for c in comps
+    ]
+    query = request.GET.get("q", "").strip()[:120]
+    available = Competency.objects.filter(is_active=True).select_related("edition").exclude(
+        pk__in=saved.values("competency_id")
     )
+    page = Paginator(_catalogue_search(available, query), 20).get_page(request.GET.get("page"))
     return render(
         request,
         "learning/competency_bookmarks.html",
         {
-            "rows": rows,
-            "filter_missed": filter_missed,
-            "missed_count": sum(1 for c in comps if c.stable_key in missed_keys),
-            "available_competencies": available_competencies,
+            "rows": rows, "saved_page": saved_page,
+            "filter_missed": filter_missed, "missed_count": len(missed_ids),
+            "query": query, "available_competencies": page,
         },
     )
 
@@ -120,7 +124,10 @@ def competency_bookmark_toggle(request, competency_pk):
         request,
         f"{'Saved' if saved else 'Removed'} competency bookmark {competency.code}.",
     )
-    return redirect("competency_bookmarks")
+    target = reverse("competency_bookmarks")
+    if request.GET:
+        target += "?" + request.GET.urlencode()
+    return redirect(target)
 
 
 def _practice_question_queryset(user, *, subject=None, topic=None, competency=None, core_only=False):
@@ -155,11 +162,11 @@ class PracticeFilters(forms.Form):
 def practice_sets(request):
     subjects = list(Subject.objects.select_related("edition").order_by("edition__slug", "code"))
     topics = list(Topic.objects.select_related("subject").order_by("subject__code", "seq"))
-    competencies = list(
-        Competency.objects.select_related("edition", "subject")
-        .filter(is_active=True)
-        .order_by("edition__slug", "code")[:200]
-    )
+    query = request.GET.get("q", "").strip()[:120]
+    competencies = Paginator(
+        _catalogue_search(Competency.objects.select_related("edition").filter(is_active=True), query),
+        100,
+    ).get_page(request.GET.get("page"))
     error_message = ""
     if request.method == "POST":
         title = (request.POST.get("title") or "").strip()[:160] or "Formative practice set"
@@ -226,6 +233,7 @@ def practice_sets(request):
             "subjects": subjects,
             "topics": topics,
             "competencies": competencies,
+            "query": query,
             "saved_sets": saved_sets,
             "recent_attempts": recent_attempts,
             "error_message": error_message,

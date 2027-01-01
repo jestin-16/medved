@@ -113,6 +113,33 @@ class PracticeProgressRevisionTests(TestCase):
         self.client.post(url, {"action": "remove"})
         self.assertEqual(CompetencyBookmark.objects.filter(student=self.s1).count(), 1)
 
+    def test_catalogue_search_and_paging_beyond_old_cutoffs(self):
+        self.client.force_login(self.s1)
+        Competency.objects.bulk_create([
+            Competency(
+                edition=self.ed, subject=self.an, topic=self.t_an,
+                code=f"AN2.{i:03}", wording=f"Synthetic exercise {i}", source_wording="Fixture",
+            ) for i in range(1, 212)
+        ])
+        target = Competency.objects.get(code="AN2.211")
+        url = reverse("competency_bookmarks")
+        self.assertNotContains(self.client.get(url), target.code)
+        self.assertContains(self.client.get(url, {"page": 11}), target.code)
+        self.assertContains(self.client.get(url, {"q": "exercise 211"}), target.code)
+        self.assertContains(self.client.get(reverse("practice_sets"), {"page": 3}), target.code)
+        self.assertContains(self.client.get(reverse("practice_sets"), {"q": "an2.211"}), target.code)
+        toggle = reverse("competency_bookmark_toggle", args=[target.pk])
+        self.assertRedirects(self.client.post(toggle + "?q=an2.211", {"action": "save"}), url + "?q=an2.211")
+        Attempt.objects.create(
+            student=self.s1, lesson=self.lesson, score=0,
+            answers=[{"competency_keys": [target.stable_key], "passed": False}],
+        )
+        page = self.client.get(url, {"filter": "missed"})
+        self.assertEqual(page.context["missed_count"], 1)
+        self.assertEqual(page.context["rows"][0]["competency"], target)
+        self.client.force_login(self.s2)
+        self.assertEqual(self.client.get(url).context["missed_count"], 0)
+
     def test_practice_sets_dedup_access_and_no_official_grade_mutation(self):
         self.client.force_login(self.s1)
         # Invalid topic/subject combination rejected
