@@ -146,7 +146,7 @@ Start new application branches from the latest `origin/main`. The [public planni
 
 When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0016 add the catalogue, competency links, profile preferences, practice records and written assignments. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
 
-Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
+Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Timed sets use a session countdown that survives refreshes and allows late formative feedback. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
 
 ### Faculty-reviewed written assignments
 

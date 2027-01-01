@@ -1,6 +1,7 @@
 """Competency bookmarks (MBBS-026), formative practice sets (MBBS-042), and revision queue (MBBS-047)."""
 
 import json
+import math
 import uuid
 
 from django import forms
@@ -246,6 +247,23 @@ def practice_set_take(request, pk):
         )[: pset.question_count]
     )
     current_versions = {str(q.pk): q.version for q in questions}
+    timer = None
+    if pset.timed_minutes and questions:
+        timer_key = f"{request.user.pk}:{pset.pk}"
+        timers = request.session.get("practice_timers", {})
+        now = timezone.now().timestamp()
+        timer = timers.get(timer_key)
+        if request.method == "POST" and (
+            not timer or request.POST.get("timer_token") != timer["token"]
+        ):
+            messages.warning(request, "This timer is no longer active. Open the current practice set to try again.")
+            return redirect("practice_set_take", pk=pset.pk)
+        if not timer:
+            timer = {"token": uuid.uuid4().hex, "started": now}
+            timers[timer_key] = timer
+            request.session["practice_timers"] = dict(list(timers.items())[-25:])
+        elapsed = max(0, now - timer["started"])
+        remaining = max(0, math.ceil(pset.timed_minutes * 60 - elapsed))
     form = forms.Form(request.POST if request.method == "POST" else None)
     items = []
     for q in questions:
@@ -271,12 +289,15 @@ def practice_set_take(request, pk):
 
     if request.method == "POST" and questions:
         raw_versions = request.POST.get("question_versions", "")
-        if raw_versions:
+        if raw_versions or timer:
             try:
                 submitted = json.loads(raw_versions)
             except ValueError:
                 submitted = None
             if submitted != current_versions:
+                if timer:
+                    timers.pop(timer_key)
+                    request.session["practice_timers"] = timers
                 messages.warning(
                     request,
                     "One or more questions changed while you practised. Please review and submit again.",
@@ -300,12 +321,17 @@ def practice_set_take(request, pk):
             total=len(answers),
             answers=answers,
         )
+        if timer:
+            timers.pop(timer_key)
+            request.session["practice_timers"] = timers
         return render(
             request,
             "learning/practice_set_result.html",
             {
                 "practice_set": pset,
                 "attempt": attempt,
+                "elapsed_seconds": math.ceil(elapsed) if timer else None,
+                "over_time": timer and elapsed > pset.timed_minutes * 60,
                 "answers": answers,
                 "score": score,
                 "total": len(answers),
@@ -320,6 +346,8 @@ def practice_set_take(request, pk):
             "form": form,
             "question_items": items,
             "question_versions_json": json.dumps(current_versions),
+            "timer_token": timer["token"] if timer else "",
+            "remaining_seconds": remaining if timer else None,
             "insufficient": len(questions) < pset.question_count and len(questions) > 0,
             "found_count": len(questions),
             "has_hotspot": any(q.question_type == Question.TYPE_HOTSPOT for q in questions),

@@ -4,6 +4,9 @@
 <section class="paper">
   <div class="kicker">Formative practice result · Not an official grade</div>
   <h1>{{ score }} of {{ total }} correct</h1>
+  {% if practice_set.timed_minutes %}
+    <p>{{ elapsed_seconds }} seconds elapsed · {% if over_time %}Finished after{% else %}Finished within{% endif %} the {{ practice_set.timed_minutes }}-minute target.</p>
+  {% endif %}
   {% for a in answers %}
     <div class="review">
       <h3>{{ forloop.counter }}. {{ a.prompt }}</h3>

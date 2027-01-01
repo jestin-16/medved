@@ -159,6 +159,37 @@ class PracticeProgressRevisionTests(TestCase):
         # s2 cannot open s1's practice set
         self.assertEqual(self.client.get(take_url).status_code, 404)
 
+    def test_timed_set_keeps_clock_and_allows_late_formative_feedback(self):
+        self.client.force_login(self.s1)
+        created = self.client.post(reverse("practice_sets"), {"timed_minutes": 2})
+        url = created["Location"]
+        page = self.client.get(url)
+        self.assertContains(page, 'data-seconds="120"')
+        token = page.context["timer_token"]
+        data = {
+            "timer_token": token, "question_versions": page.context["question_versions_json"],
+            str(self.q_multi.pk): "B",
+        }
+        session = self.client.session
+        timer = next(iter(session["practice_timers"].values()))
+        timer["started"] -= 125
+        session.save()
+        refreshed = self.client.get(url)
+        self.assertEqual(refreshed.context["timer_token"], token)
+        self.assertContains(refreshed, 'data-seconds="0"')
+        self.assertEqual(self.client.post(url, {**data, "timer_token": "stale"}).status_code, 302)
+        self.assertFalse(PracticeSetAttempt.objects.exists())
+        result = self.client.post(url, data)
+        self.assertContains(result, "Finished after the 2-minute target")
+        self.assertContains(result, "1 of 1 correct")
+        self.client.post(url, data)
+        self.assertEqual(PracticeSetAttempt.objects.count(), 1)
+        self.assertFalse(Attempt.objects.exists())
+        new_page = self.client.get(url)
+        self.assertNotEqual(new_page.context["timer_token"], token)
+        data["timer_token"] = new_page.context["timer_token"]
+        self.assertContains(self.client.post(url, data), "Finished within")
+
     def test_practice_set_rejects_stale_or_malformed_filters(self):
         self.client.force_login(self.s1)
         self.c2.is_active = False

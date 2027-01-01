@@ -10,8 +10,12 @@
   <a href="{% url 'practice_sets' %}">← Practice sets</a>
   <div class="kicker">Formative practice (does not affect official grades)</div>
   <h1>{{ practice_set.title }}</h1>
-  {% if practice_set.timed_minutes %}
-    <p id="practice-timer" data-seconds="{{ practice_set.timed_minutes|add:0 }}">Time suggested: {{ practice_set.timed_minutes }} minute{{ practice_set.timed_minutes|pluralize }}.</p>
+  {% if timer_token %}
+    <div class="status-banner status-pending">
+      <strong id="practice-timer" role="timer" data-seconds="{{ remaining_seconds }}">{{ remaining_seconds }} seconds left</strong>
+      <span id="timer-note" role="status">You can finish after the timer ends.</span>
+    </div>
+    <script defer src="{% static 'learning/practice-timer.js' %}"></script>
   {% endif %}
   {% if insufficient %}
     <p class="review"><strong>Note:</strong> {{ found_count }} accessible question{{ found_count|pluralize }} matched (fewer than requested {{ practice_set.question_count }}).</p>
@@ -19,6 +23,7 @@
   {% if question_items %}
     <form method="post">
       {% csrf_token %}
+      {% if timer_token %}<input type="hidden" name="timer_token" value="{{ timer_token }}">{% endif %}
       <input type="hidden" name="question_versions" value="{{ question_versions_json }}">
       {% for item in question_items %}
         <fieldset>
