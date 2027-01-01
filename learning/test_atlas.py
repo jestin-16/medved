@@ -67,7 +67,8 @@ class AtlasTests(TestCase):
         home_resp = self.client.get("/")
         self.assertEqual(home_resp.status_code, 200)
         self.assertContains(home_resp, "Explore anatomy in 3D")
-        self.assertContains(home_resp, "3D anatomy foundations")
+        self.assertNotContains(home_resp, "3D anatomy foundations")
+        self.assertContains(self.client.get(reverse("library")), "3D anatomy foundations")
         self.assertNotContains(home_resp, "atlas.bundle.js")
 
         redir = self.client.get("/?model=heart")

@@ -1,19 +1,15 @@
 {% extends 'learning/base.html' %}{% load static %}
 {% block title %}Discover the human body in 3D{% endblock %}
 {% block extra_head %}
-  <meta name="description" content="Explore interactive 3D anatomy, structured medical lessons, virtual simulations, and competency assessments on MEDVED.">
+  <meta name="description" content="Explore the human body in 3D with MEDVED’s interactive anatomy atlas and guided lessons.">
   <link rel="preload" href="{% static 'learning/inter.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'learning/space-grotesk.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'learning/landing.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'learning/landing.css' %}?v=7">
 {% endblock %}
-{% block nav_start %}<a class="home-nav" href="{% url 'home' %}" aria-current="page">Home</a>{% endblock %}
-{% block nav_end %}{% if not user.is_authenticated %}<a href="#roles" data-role-tab="tab-faculty">For faculty</a>{% endif %}{% endblock %}
+{% block primary_links %}{% endblock %}
 {% block nav_signup %}<a class="join" href="{% url 'signup' %}"><span class="wide">Get started</span><span class="compact">Sign up</span><svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endblock %}
 
 {% block content %}
-<div class="hv-page">
-
-  {# ─────────────────── SECTION A — HERO ─────────────────── #}
   <section class="hv-hero" id="top" aria-labelledby="hero-title">
     <div class="hv-particles" aria-hidden="true"></div>
     <div class="hv-wrap">
@@ -70,433 +66,32 @@
     </div>
   </section>
 
-  <div class="hv-study" id="how-it-works">
-    <section class="hv-section hv-wrap" id="systems" aria-labelledby="systems-title">
-      <div class="hv-heading-row">
-        <div>
-          <span class="hv-kicker">01 &nbsp; / &nbsp; Explore</span>
-          <h2 id="systems-title">Choose a body system<span>.</span></h2>
-        </div>
-        <a class="hv-inline" href="{% url 'atlas' %}?model=body">All {{ counts.systems }} systems <i class="hv-out" aria-hidden="true"></i></a>
-      </div>
-
-      <div class="hv-explorer">
-        <div class="hv-index" role="tablist" aria-label="Body systems" aria-orientation="vertical">
-          {% for sys in body_systems %}
-            <button type="button" role="tab" id="pick-{{ sys.key }}" aria-controls="model-{{ sys.key }}"
-                    {% if forloop.first %}aria-selected="true"{% else %}aria-selected="false" tabindex="-1"{% endif %}>
-              <img alt="" width="54" height="54" loading="lazy" src="{% static sys.image %}">
-              <span>{{ sys.name }}</span>
-              <small>{{ sys.parts }} parts</small>
-              <i class="hv-right" aria-hidden="true"></i>
-            </button>
-          {% endfor %}
-        </div>
-        {% for sys in body_systems %}
-          <div class="hv-plate" id="model-{{ sys.key }}" role="tabpanel" aria-labelledby="pick-{{ sys.key }}"{% if not forloop.first %} hidden{% endif %}>
-            <a class="hv-plate-image" href="{% url 'atlas' %}?model={{ sys.atlas_model }}" aria-label="Open {{ sys.name }} model in 3D Atlas">
-              <span class="hv-figure">Fig. 0{{ forloop.counter }} &nbsp; / &nbsp; {{ sys.sub_links.0.1 }}</span>
-              <img src="{% static sys.image %}" alt="{{ sys.name }} anatomy model" width="540" height="540" loading="lazy" decoding="async">
-              <span class="hv-launch"><i class="hv-cube" aria-hidden="true"></i> Open in 3D</span>
-            </a>
-            <div class="hv-caption">
-              <h3>{{ sys.name }} system</h3>
-              <p>{{ sys.description }}</p>
-              {% if sys.sub_links|length > 1 %}
-                <div class="hv-related">
-                  {% for model_key, label in sys.sub_links %}
-                    <a href="{% url 'atlas' %}?model={{ model_key }}">{{ label }}</a>
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-      <div class="hv-more">
-        <strong>More in the atlas</strong>
-        {% for key, sys_name, label, count in extra_systems %}
-          <a href="{% url 'atlas' %}?model={{ key }}">{{ label }} <i class="hv-out" aria-hidden="true"></i></a>
-        {% endfor %}
-        <a href="{% url 'atlas' %}?model=body">Full body <i class="hv-out" aria-hidden="true"></i></a>
-      </div>
-    </section>
-
-    <section class="hv-section hv-tools" id="features" aria-labelledby="features-title">
-      <div class="hv-wrap">
-        <div class="hv-center">
-          <span class="hv-kicker">02 &nbsp; / &nbsp; Study</span>
-          <h2 id="features-title">Anatomy in practice<span>.</span></h2>
-        </div>
-        <div class="hv-tabs hv-tool-tabs" role="tablist" aria-label="Study tools">
-          <button type="button" role="tab" aria-selected="true" aria-controls="demo-layers" id="tab-layers"><i class="hv-layers" aria-hidden="true"></i>Body layers</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="demo-lesson" id="tab-lesson" tabindex="-1"><i class="hv-book" aria-hidden="true"></i>Lessons</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="demo-sim" id="tab-sim" tabindex="-1"><i class="hv-pulse" aria-hidden="true"></i>Simulations</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="demo-ai" id="tab-ai" tabindex="-1"><i class="hv-bulb" aria-hidden="true"></i>AI assistant</button>
-        </div>
-        <div class="hv-tool" role="tabpanel" id="demo-layers" aria-labelledby="tab-layers">
-          <div class="hv-tool-copy">
-            <h3>Inside the rib cage</h3>
-            <p>Switch each layer on or off to see where the heart sits between the lungs and behind the ribs.</p>
-            <div class="hv-layer-toggles" role="group" aria-label="Preview anatomical layers">
-              <button type="button" data-layer="skel" aria-pressed="true">Ribs</button>
-              <button type="button" data-layer="resp" aria-pressed="true">Lungs</button>
-              <button type="button" data-layer="cardio" aria-pressed="true">Heart</button>
-            </div>
-            <a class="hv-inline" href="{% url 'atlas' %}?model=body">Explore the full body <i class="hv-right" aria-hidden="true"></i></a>
-          </div>
-          <div class="hv-layer-stage" aria-hidden="true">
-            <img class="hv-layer hv-layer-skel" src="{% static 'learning/thumbs/ribs.webp' %}" loading="lazy" alt="">
-            <img class="hv-layer hv-layer-resp" src="{% static 'learning/thumbs/lungs.webp' %}" loading="lazy" alt="">
-            <img class="hv-layer hv-layer-cardio" src="{% static 'learning/thumbs/heart.webp' %}" loading="lazy" alt="">
-            <span>Choose a layer to show it here.</span>
-          </div>
-        </div>
-        <div class="hv-tool" role="tabpanel" id="demo-lesson" aria-labelledby="tab-lesson" hidden>
-          <div class="hv-tool-copy">
-            <h3>Anatomical planes</h3>
-            <p>Choose a plane to see how it divides the body. Notice how the view changes for the frontal plane.</p>
-            {% if sample %}
-              <a class="hv-inline" href="{% url 'lesson' sample.pk %}">Free lesson · {{ sample.title }} <i class="hv-right" aria-hidden="true"></i></a>
-            {% else %}
-              <a class="hv-inline" href="{% url 'library' %}">Browse lessons <i class="hv-right" aria-hidden="true"></i></a>
-            {% endif %}
-          </div>
-          <div class="hv-planes illustrated">{% include 'learning/planes.html' %}</div>
-        </div>
-        <div class="hv-tool" role="tabpanel" id="demo-sim" aria-labelledby="tab-sim" hidden>
-          <div class="hv-tool-copy">
-            <h3>Clinical simulations</h3>
-            <p>Review a patient’s vital signs, decide what to do next and see how your choices affect the case.</p>
-            {% if sample_simulation %}
-              <a class="hv-inline" href="{% url 'simulation_detail' sample_simulation.pk %}">Open sample case <i class="hv-right" aria-hidden="true"></i></a>
-            {% endif %}
-            <a class="hv-inline" href="{% url 'simulations' %}">All simulations <i class="hv-out" aria-hidden="true"></i></a>
-          </div>
-          <div class="hv-monitor">
-            <span class="hv-kicker">Sample monitor</span>
-            <h4>{{ sample_simulation.title|default:"Vital signs" }}</h4>
-            <svg viewBox="0 0 420 86" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
-              <path id="beat" d="M0 48h28q9-18 18 0h11l5 9 8-50 7 67 6-26h13q14-33 30 0h14"/>
-              <use href="#beat" x="140"/><use href="#beat" x="280"/>
-            </svg>
-            <dl><div><dt>HR</dt><dd>104 <small>bpm</small></dd></div><div><dt>SpO₂</dt><dd>95%</dd></div><div><dt>RR</dt><dd>20 <small>/min</small></dd></div></dl>
-          </div>
-        </div>
-        <div class="hv-tool" role="tabpanel" id="demo-ai" aria-labelledby="tab-ai" hidden>
-          <div class="hv-tool-copy">
-            <h3>Ask a study question</h3>
-            <p>Try a sample question and see which course material the assistant draws on. For coursework only.</p>
-            <div class="hv-ai-prompts" role="group" aria-label="Sample question topic">
-              <button type="button" data-ai-prompt="plane" aria-pressed="true">Body planes</button>
-              <button type="button" data-ai-prompt="heart" aria-pressed="false">Circulation</button>
-            </div>
-            <a class="hv-inline" href="{% url 'assistant' %}">Open study assistant <i class="hv-right" aria-hidden="true"></i></a>
-          </div>
-          <div class="hv-thread" aria-live="polite">
-            <p id="ai-user-msg">Which anatomical plane divides the upper and lower parts of the body?</p>
-            <div>
-              <span class="hv-kicker">Sample answer</span>
-              <p id="ai-bot-msg">The transverse (horizontal) plane separates the body into superior (upper) and inferior (lower) portions.</p>
-              <small id="ai-bot-cite">Anatomical planes · Public sample lesson</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hv-section hv-wrap hv-quiz-grid" id="quiz-preview" aria-labelledby="quiz-title">
-      <div class="hv-quiz-intro">
-        <span class="hv-kicker">03 &nbsp; / &nbsp; Practise</span>
-        <h2 id="quiz-title">Test your recall<span>.</span></h2>
-        <p>Try {{ sample_quiz|length }} sample question{{ sample_quiz|length|pluralize }}. Check the explanation after each answer, then try identifying models in 3D.</p>
-        <div class="hv-practice-links">
-          <a class="hv-inline" href="{% url 'practice' %}">Start 3D practice <i class="hv-right" aria-hidden="true"></i></a>
-          {% if sample %}
-            <a class="hv-inline" href="{% url 'lesson' sample.pk %}">Free lesson <i class="hv-out" aria-hidden="true"></i></a>
-          {% endif %}
-        </div>
-        <div class="hv-deck" aria-hidden="true">
-          <img loading="lazy" src="{% static 'learning/thumbs/hand.webp' %}" alt="">
-          <img loading="lazy" src="{% static 'learning/thumbs/skull.webp' %}" alt="">
-          <img loading="lazy" src="{% static 'learning/thumbs/spine.webp' %}" alt="">
-        </div>
-      </div>
-      <div class="hv-quiz-card" hidden id="sample-quiz">
-        <div class="hv-quiz-top">
-          <span class="hv-quiz-topic" id="quiz-topic">Sample quiz</span>
-          <span class="hv-quiz-counter" id="quiz-counter">Question 1 of {{ sample_quiz|length }}</span>
-        </div>
-        <div class="hv-quiz-progress" aria-hidden="true"><span id="quiz-progress-bar"></span></div>
-
-        <div id="quiz-stage">
-          <h3 class="hv-quiz-prompt" id="quiz-prompt" tabindex="-1"></h3>
-          <div class="hv-quiz-choices" id="quiz-choices" role="group" aria-label="Answer choices"></div>
-          <div class="hv-quiz-feedback" id="quiz-feedback" aria-live="polite" hidden>
-            <div class="hv-quiz-feedback-inner">
-              <strong id="quiz-verdict"></strong>
-              <p id="quiz-explanation"></p>
-            </div>
-          </div>
-          <div class="hv-quiz-footer">
-            <span class="hv-quiz-status" id="quiz-status">Select an answer to check your understanding.</span>
-            <button type="button" class="hv-btn hv-btn-primary hv-btn-sm" id="quiz-next" hidden>Next question<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        </div>
-
-        <div class="hv-quiz-done" id="quiz-done" hidden>
-          <span class="hv-kicker">Practice complete</span>
-          <h3 id="quiz-score-heading" tabindex="-1"></h3>
-          <p id="quiz-score-note">Ready to test yourself on interactive 3D models instead of text prompts?</p>
-          <div class="hv-quiz-done-actions">
-            <a class="hv-btn hv-btn-primary" href="{% url 'practice' %}">Try 3D identification<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <button type="button" class="hv-btn hv-btn-secondary" id="quiz-retry">Try again</button>
-          </div>
-        </div>
-      </div>
-      <noscript><p>Enable JavaScript for the sample quiz or <a class="hv-inline" href="{% url 'library' %}">browse lessons</a>.</p></noscript>
-    </section>
-
-    <section class="hv-section hv-roles" id="roles" aria-labelledby="roles-title">
-      <div class="hv-wrap">
-        <div class="hv-heading-row">
-          <div>
-            <span class="hv-kicker">Workspaces</span>
-            <h2 id="roles-title">Find your role<span>.</span></h2>
-          </div>
-          <div class="hv-tabs hv-role-tabs" role="tablist" aria-label="Choose platform role">
-          <button type="button" role="tab" id="tab-students" aria-selected="true" aria-controls="panel-students">Students</button>
-          <button type="button" role="tab" id="tab-faculty" aria-selected="false" aria-controls="panel-faculty" tabindex="-1">Faculty</button>
-          <button type="button" role="tab" id="tab-admins" aria-selected="false" aria-controls="panel-admins" tabindex="-1">Administrators</button>
-          </div>
-        </div>
-
-        <div class="hv-role-panels">
-          {# Students #}
-          <div class="hv-role-panel" role="tabpanel" id="panel-students" aria-labelledby="tab-students">
-            <div class="hv-role-copy">
-              <span class="hv-role-meta">Open registration</span>
-              <h3>Your study plan</h3>
-              <p>Save models, track your scores and see which topics need another look.</p>
-              <ul class="hv-check-list">
-                <li>Resume a lesson on any device</li>
-                <li>Read saved lessons offline</li>
-                <li>Review missed quiz questions</li>
-                <li>Ask the assistant about a lesson</li>
-              </ul>
-              <div class="hv-role-actions">
-                {% if user.is_authenticated %}
-                  <a class="hv-btn hv-dark" href="{% url 'dashboard' %}">Go to dashboard<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                {% else %}
-                  <a class="hv-btn hv-dark" href="{% url 'signup_student' %}">Create student account<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                {% endif %}
-              </div>
-            </div>
-            <div class="hv-ui-frame" aria-label="Student dashboard interface preview">
-              <div class="hv-ui-chrome">
-                <span class="hv-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Student dashboard</span>
-                <span class="hv-preview-label">Preview</span>
-              </div>
-              <div class="hv-ui-body">
-                <div class="hv-ui-hero-card">
-                  <span class="hv-ui-kicker">Continue learning</span>
-                  <strong>{% if foundations %}{{ foundations.title }}{% else %}3D anatomy foundations{% endif %}</strong>
-                  <div class="hv-ui-progress"><span></span></div>
-                  <small>Resume lesson · Linked 3D atlas model ready</small>
-                </div>
-                <div class="hv-ui-list">
-                  <div class="hv-ui-row"><span>Anatomical planes</span><em class="is-done">Completed</em></div>
-                  <div class="hv-ui-row"><span>Heart chambers &amp; vessels</span><em class="is-prog">In progress</em></div>
-                  <div class="hv-ui-row"><span>Acute Chest Pain Triage</span><em>Simulation</em></div>
-                </div>
-                <div class="hv-ui-thumbs">
-                  <div><img src="{% static 'learning/thumbs/heart.webp' %}" alt="" loading="lazy"><span>Heart</span></div>
-                  <div><img src="{% static 'learning/thumbs/brain.webp' %}" alt="" loading="lazy"><span>Brain</span></div>
-                  <div><img src="{% static 'learning/thumbs/skull.webp' %}" alt="" loading="lazy"><span>Skull</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {# Faculty #}
-          <div class="hv-role-panel" role="tabpanel" id="panel-faculty" aria-labelledby="tab-faculty" hidden>
-            <div class="hv-role-copy">
-              <span class="hv-role-meta">Approval required</span>
-              <h3>Build lessons around 3D models</h3>
-              <p>Keep studying while an administrator reviews your application. Once assigned a course, you can teach and follow your cohort’s progress.</p>
-              <ul class="hv-check-list">
-                <li>Link lessons to the 3D atlas</li>
-                <li>Write quizzes and short-answer questions</li>
-                <li>Create simulations and share resources</li>
-                <li>See which questions students miss</li>
-              </ul>
-              <div class="hv-role-actions">
-                {% if is_faculty %}
-                  <a class="hv-btn hv-dark" href="{% url 'faculty_dashboard' %}">Faculty dashboard<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                {% elif user.is_authenticated %}
-                  <a class="hv-btn hv-dark" href="{% url 'faculty_apply' %}">Apply for faculty access<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                {% else %}
-                  <a class="hv-btn hv-dark" href="{% url 'signup_faculty' %}">Apply for faculty access<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                {% endif %}
-              </div>
-            </div>
-            <div class="hv-ui-frame" aria-label="Faculty dashboard interface preview">
-              <div class="hv-ui-chrome">
-                <span class="hv-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Faculty workspace</span>
-                <span class="hv-preview-label">Preview</span>
-              </div>
-              <div class="hv-ui-body">
-                <div class="hv-ui-metrics">
-                  <div><span>Courses</span><strong>{{ platform_stats.courses }}</strong></div>
-                  <div><span>Lessons</span><strong>{{ platform_stats.lessons }}</strong></div>
-                  <div><span>Simulations</span><strong>{{ platform_stats.simulations }}</strong></div>
-                </div>
-                <div class="hv-ui-table">
-                  <div class="hv-ui-row hv-ui-th"><span>Lesson</span><span>Topic</span><span>Status</span></div>
-                  <div class="hv-ui-row"><span>Anatomical planes</span><span>Core</span><em class="is-done">Published</em></div>
-                  <div class="hv-ui-row"><span>Cardiac chambers</span><span>Heart</span><em class="is-done">Published</em></div>
-                  <div class="hv-ui-row"><span>Cranial vault</span><span>Skull</span><em class="is-prog">Draft</em></div>
-                </div>
-                <div class="hv-ui-note">Review first attempts as students submit quizzes.</div>
-              </div>
-            </div>
-          </div>
-
-          {# Administrators #}
-          <div class="hv-role-panel" role="tabpanel" id="panel-admins" aria-labelledby="tab-admins" hidden>
-            <div class="hv-role-copy">
-              <span class="hv-role-meta">Administrator access only</span>
-              <h3>Manage access and courses</h3>
-              <p>Manage teaching permissions and decide who can access each course. Administrator accounts are assigned internally.</p>
-              <ul class="hv-check-list">
-                <li>Review teaching applications</li>
-                <li>Assign instructors and manage rosters</li>
-                <li>Choose public sample lessons</li>
-                <li>Review the history of role changes</li>
-              </ul>
-              <div class="hv-role-actions">
-                {% if is_admin %}
-                  <a class="hv-btn hv-dark" href="{% url 'admin_dashboard' %}">Administrator dashboard<svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                {% elif user.is_authenticated %}
-                  <a class="hv-btn hv-btn-secondary" href="{% url 'account_profile' %}">Account settings</a>
-                {% else %}
-                  <a class="hv-btn hv-btn-secondary" href="{% url 'login' %}">Administrator sign in</a>
-                {% endif %}
-              </div>
-            </div>
-            <div class="hv-ui-frame" aria-label="Administrator dashboard interface preview">
-              <div class="hv-ui-chrome">
-                <span class="hv-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Platform governance</span>
-                <span class="hv-preview-label">Preview</span>
-              </div>
-              <div class="hv-ui-body">
-                <div class="hv-ui-review-card">
-                  <span class="hv-ui-kicker">Faculty review queue</span>
-                  <strong>Applicant verification</strong>
-                  <small>Check the applicant’s institution and department before granting access.</small>
-                  <div class="hv-ui-actions">
-                    <span class="hv-ui-chip-ok">Approve</span>
-                    <span class="hv-ui-chip-muted">Decline</span>
-                  </div>
-                </div>
-                <div class="hv-ui-list">
-                  <div class="hv-ui-row"><span>Course roster assignment</span><em class="is-done">Active</em></div>
-                  <div class="hv-ui-row"><span>Public sample lesson toggle</span><em class="is-done">Audited</em></div>
-                  <div class="hv-ui-row"><span>Role change history</span><em>Logged</em></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hv-cta hv-wrap" aria-labelledby="cta-title">
-      <div>
-        <h2 id="cta-title">{% if user.is_authenticated %}Continue your studies{% else %}Start learning for free{% endif %}<span>.</span></h2>
-        <p>{% if user.is_authenticated %}Revisit your saved models or return to your latest lesson.{% else %}Open the atlas now or create an account to save your progress.{% endif %}</p>
-      </div>
-      <div class="hv-cta-actions">
-        {% if user.is_authenticated %}
-          <a class="hv-btn hv-dark" href="{% url 'dashboard' %}">Open dashboard <i class="hv-right" aria-hidden="true"></i></a>
-        {% else %}
-          <a class="hv-btn hv-dark" href="{% url 'signup' %}">Create account <i class="hv-right" aria-hidden="true"></i></a>
-        {% endif %}
-        <a class="hv-inline" href="{% url 'atlas' %}">Explore 3D atlas <i class="hv-out" aria-hidden="true"></i></a>
-      </div>
-    </section>
-  </div>
-</div>
-{{ sample_quiz|json_script:"sample-quiz-data" }}
-<script type="module" src="{% static 'learning/landing.js' %}?v=4"></script>
+  <section class="hv-models hv-wrap" aria-labelledby="models-title">
+    <h2 id="models-title">Choose a model<span>.</span></h2>
+    <div class="hv-gallery">
+      {% for key, title in models %}
+        <a class="hv-model" href="{% url 'atlas' %}?model={{ key }}">
+          <span class="hv-specimen">
+            <img src="{% static 'learning/thumbs/' %}{{ key }}.webp" width="540" height="540" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="hv-model-name">{{ title }}</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 16 16 4M5 4h11v11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+<script type="module" src="{% static 'learning/landing.js' %}?v=5"></script>
 {% endblock %}
 
-{# ─────────────────── SECTION I — FOOTER ─────────────────── #}
 {% block footer %}
 <footer class="hv-footer">
   <div class="hv-wrap">
-    <div class="hv-footer-grid">
-      <div class="hv-footer-brand">
-        <a class="brand" href="{% url 'home' %}">
-          <img src="{% static 'learning/mark.svg' %}" width="30" height="30" alt="">
-          <span>MEDVED</span>
-        </a>
-        <p>Anatomy and clinical practice for medical, nursing and allied health students.</p>
-      </div>
-
-      <div class="hv-footer-col">
-        <h3>Platform</h3>
-        <ul>
-          <li><a href="{% url 'atlas' %}">3D Anatomy Atlas</a></li>
-          <li><a href="{% url 'simulations' %}">Virtual Simulations</a></li>
-          <li><a href="{% url 'library' %}">Study library</a></li>
-          <li><a href="{% url 'kerala_map' %}">Kerala curriculum</a></li>
-          <li><a href="{% url 'practice' %}">3D practice</a></li>
-          <li><a href="{% url 'assistant' %}">AI Study Assistant</a></li>
-          <li><a href="{% url 'offline' %}">Offline lessons</a></li>
-        </ul>
-      </div>
-
-      <div class="hv-footer-col">
-        <h3>Body systems</h3>
-        <ul>
-          {% for sys in body_systems %}
-            <li><a href="{% url 'atlas' %}?model={{ sys.atlas_model }}">{{ sys.name }}</a></li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="hv-footer-col">
-        <h3>Account and credits</h3>
-        <ul>
-          {% if user.is_authenticated %}
-            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-            <li><a href="{% url 'account_profile' %}">Account &amp; profile</a></li>
-          {% else %}
-            <li><a href="{% url 'login' %}">Sign in</a></li>
-            <li><a href="{% url 'signup_student' %}">Student registration</a></li>
-            <li><a href="{% url 'signup_faculty' %}">Faculty application</a></li>
-          {% endif %}
-          <li><a href="{% static 'learning/models/ATTRIBUTION.md' %}">Dataset credits</a></li>
-          <li><a href="{% static 'learning/third-party.txt' %}">Software licences</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="hv-footer-bottom">
-      <div class="hv-footer-legal">
-        <span>&copy; {% now "Y" %} MEDVED. Educational use only.</span>
-        <span class="hv-dot" aria-hidden="true"></span>
-        <span>3D geometry from BodyParts3D, &copy; The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) via <a href="https://github.com/ashemag/human-atlas" target="_blank" rel="noopener">Human Atlas</a>.</span>
-      </div>
-      <button type="button" class="hv-back-top" id="back-to-top" aria-label="Back to top">
-        <span>Top</span>
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5v-9m0 0L4.25 7.25M8 3.5l3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
+    <span>&copy; {% now "Y" %} MEDVED · Educational use only</span>
+    <a href="{% if user.is_authenticated %}{% url 'faculty_apply' %}{% else %}{% url 'signup_faculty' %}{% endif %}">For faculty</a>
+    <a href="{% static 'learning/models/ATTRIBUTION.md' %}">Model credits</a>
+    <a href="{% static 'learning/third-party.txt' %}">Software licences</a>
   </div>
 </footer>
 {% endblock %}

@@ -3,7 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from .atlas import TOPICS
-from .models import Course, Lesson, Simulation
+from .models import Course, Lesson, Question, Simulation
 
 
 class LandingTests(TestCase):
@@ -20,7 +20,18 @@ class LandingTests(TestCase):
             self.assertContains(page, f"{reverse('atlas')}?model={key}")
         self.assertContains(page, reverse("signup"))
         self.assertContains(page, reverse("signup_faculty"))
-        self.assertContains(page, reverse("practice"))
+        self.assertContains(page, reverse("login"))
+        self.assertNotContains(page, 'id="primary-links"')
+        self.assertNotContains(page, 'class="nav-toggle"')
+        for name in ("practice", "simulations", "assistant"):
+            self.assertNotContains(page, reverse(name))
+
+    def test_full_navigation_is_available_inside_the_app(self):
+        page = self.client.get(reverse("library"))
+        self.assertContains(page, 'id="primary-links"')
+        self.assertContains(page, 'class="nav-toggle"')
+        for name in ("practice", "simulations", "assistant"):
+            self.assertContains(page, reverse(name))
 
     def test_signed_in_visitor_can_resume_learning(self):
         user = get_user_model().objects.create_user(username="new-learner")
@@ -30,9 +41,11 @@ class LandingTests(TestCase):
         self.assertContains(page, reverse("faculty_apply"))
         self.assertNotContains(page, 'class="join"')
 
-    def test_guest_home_only_previews_published_public_samples(self):
+    def test_home_does_not_fetch_or_embed_lesson_case_or_answer_data(self):
         teacher = get_user_model().objects.create_user(username="teacher")
-        course = Course.objects.create(title="3D anatomy foundations", instructor=teacher)
+        course = Course.objects.create(
+            title="3D anatomy foundations", instructor=teacher
+        )
         for title, published, public in (
             ("Draft case", False, True),
             ("Private case", True, False),
@@ -46,9 +59,25 @@ class LandingTests(TestCase):
                     public_sample=public,
                 )
 
-        with self.assertNumQueries(7):
+        Question.objects.create(
+            lesson=Lesson.objects.get(title="Public case"),
+            prompt="Example question",
+            option_a="First",
+            option_b="Second",
+            option_c="Third",
+            correct="A",
+            explanation="Example answer key",
+        )
+        with self.assertNumQueries(0):
             page = self.client.get(reverse("home"))
-        self.assertEqual(page.context["sample"].title, "Public case")
-        self.assertEqual(page.context["sample_simulation"].title, "Public case")
-        self.assertNotContains(page, "Draft case")
-        self.assertNotContains(page, "Private case")
+        for text in (
+            "Draft case",
+            "Private case",
+            "Public case",
+            course.title,
+            "Example question",
+            "Example answer key",
+        ):
+            self.assertNotContains(page, text)
+        for key in ("sample_quiz", "sample_simulation", "sample", "platform_stats"):
+            self.assertNotIn(key, page.context)

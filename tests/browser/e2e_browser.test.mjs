@@ -138,10 +138,33 @@ open(r"${PNG_PATH}", "wb").write(png)
 
   browser = await launchChromium({ width: 1440, height: 900 });
 
+  async function checkHome(signedIn) {
+    for (const width of [320, 390, 768, 1440]) {
+      await browser.setViewport(width, 900);
+      const layout = await browser.evalJs(`(() => {
+        const controls = document.querySelectorAll(".site-header a, .site-header button, main a, footer a");
+        return {
+          fits: Array.from(controls).every(control => {
+            const rect = control.getBoundingClientRect();
+            return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth;
+          }),
+          hasMenu: !!document.querySelector("#primary-links, .nav-toggle"),
+          secondary: document.querySelector(".hv-hero-actions a:last-child").pathname,
+          models: Array.from(document.querySelectorAll(".hv-model"), a => a.search),
+        };
+      })()`);
+      assert.ok(layout.fits, `Homepage controls clipped at ${width}px (signed in: ${signedIn})`);
+      assert.equal(layout.hasMenu, false);
+      assert.equal(layout.secondary, signedIn ? "/dashboard/" : "/library/");
+      assert.deepEqual(layout.models, ["?model=brain", "?model=heart", "?model=skull"]);
+    }
+  }
+
   // 3. WP5 isolation: unrelated pages MUST NOT request new widget bundles
   for (const route of ["/", "/library/", "/atlas/"]) {
     browser.requests.length = 0;
     await browser.goto(`${BASE_URL}${route}`, 400);
+    if (route === "/") await checkHome(false);
     const bad = browser.requests.filter((u) =>
       /(spotter|charts|pathway|microscopy|calculators)\.bundle\.js/.test(u),
     );
@@ -201,6 +224,8 @@ open(r"${PNG_PATH}", "wb").write(png)
 
   // 5. WP3C: Account profile browser check with 0 editions
   await login("e2e_learner1", "synth-pass-not-real");
+  await browser.goto(`${BASE_URL}/`);
+  await checkHome(true);
   await browser.goto(`${BASE_URL}/account/`, 400);
   const zeroEdOpts = await browser.evalJs(
     `document.querySelectorAll('select[name="curriculum_edition"] option').length`,
