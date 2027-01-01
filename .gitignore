@@ -8,3 +8,8 @@ tmp/
 node_modules/
 staticfiles/
 media/
+
+# The full local MBBS planning package contains restricted source text.
+# Publish reviewed planning changes on mbbs-implementation-planning-public.
+/docs/mbbs-implementation/
+/docs/ANTIGRAVITY_MBBS_BATCHES.md
