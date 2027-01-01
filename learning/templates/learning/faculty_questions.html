@@ -12,23 +12,31 @@
   </div>
 </div>
 
-<p class="section-note">Existing student grade snapshots are preserved when questions are edited or deleted.</p>
+<p class="section-note">Existing student grade snapshots are preserved when questions are edited or deleted. Supports 3-, 4-, or 5-option MCQs, structured answers, image attachments, and hotspot questions.</p>
 
 <div class="dash-grid-2">
   <section class="dash-card">
     <h2>Questions ({{ questions|length }})</h2>
     {% for q in questions %}
       <div class="question-item">
-        <div class="card-kicker">{{ q.get_question_type_display }} · {{ q.objective }}</div>
+        <div class="card-kicker">
+          {{ q.get_question_type_display }} · {{ q.objective }}
+          {% for comp in q.competencies.all %}<span class="pill">{{ comp.edition.slug }}:{{ comp.code }}</span>{% endfor %}
+        </div>
         <h3>{{ forloop.counter }}. {{ q.prompt }}</h3>
+        {% if q.image %}
+          <p><img src="{% url 'question_image' q.pk %}" alt="{{ q.image_alt }}" style="max-width:260px;height:auto;border-radius:8px;border:1px solid #d4e2e2;"></p>
+        {% endif %}
         {% if q.question_type == 'structured' %}
           <p><strong>Key concepts:</strong> {{ q.expected_keywords }}</p>
           <p><strong>Model answer:</strong> {{ q.model_answer }}</p>
+        {% elif q.question_type == 'hotspot' %}
+          <p><strong>Hotspots:</strong> {{ q.hotspot_json.spots|length }} spots · target <code>{{ q.hotspot_json.target_id }}</code></p>
         {% else %}
           <ul class="option-preview">
-            <li {% if q.correct == 'A' %}class="is-correct"{% endif %}><strong>A:</strong> {{ q.option_a }}</li>
-            <li {% if q.correct == 'B' %}class="is-correct"{% endif %}><strong>B:</strong> {{ q.option_b }}</li>
-            <li {% if q.correct == 'C' %}class="is-correct"{% endif %}><strong>C:</strong> {{ q.option_c }}</li>
+            {% for letter, text in q.options.items %}
+              <li {% if q.correct == letter %}class="is-correct"{% endif %}><strong>{{ letter }}:</strong> {{ text }}</li>
+            {% endfor %}
           </ul>
         {% endif %}
         <p class="muted-text"><strong>Explanation:</strong> {{ q.explanation }}</p>
@@ -41,13 +49,13 @@
         </div>
       </div>
     {% empty %}
-      <p class="empty-note">No questions added yet. Add a three-option question using the form.</p>
+      <p class="empty-note">No questions added yet. Add a question using the form.</p>
     {% endfor %}
   </section>
 
   <section class="dash-card">
     <h2>Add a question</h2>
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form.non_field_errors }}
       {% for field in form %}
@@ -55,6 +63,7 @@
           <label for="{{ field.id_for_label }}">{{ field.label }}</label>
           {{ field.errors }}
           {{ field }}
+          {% if field.help_text %}<small class="muted-text">{{ field.help_text }}</small>{% endif %}
         </div>
       {% endfor %}
       <button type="submit">Add question</button>

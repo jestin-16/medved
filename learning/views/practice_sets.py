@@ -1,0 +1,361 @@
+"""Competency bookmarks (MBBS-026), formative practice sets (MBBS-042), and revision queue (MBBS-047)."""
+
+import json
+import uuid
+
+from django import forms
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.db.models import Q
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_http_methods, require_POST
+
+from ..models import (
+    Attempt,
+    Competency,
+    CompetencyBookmark,
+    PracticeSet,
+    PracticeSetAttempt,
+    Question,
+    Subject,
+    Topic,
+)
+from ..services.access import accessible_lessons_qs
+from ..services.assessments import evaluate_question_answer, public_hotspot_payload
+from ..services.competency_progress import summarize_competency_progress
+from ..services.revision import due_revision_cards, record_revision_outcome
+
+
+def _missed_competency_keys_for_user(user):
+    """Extract competency stable keys ONLY from real assessed Attempt.answers snapshots."""
+    missed = set()
+    for answers in Attempt.objects.filter(student=user).values_list("answers", flat=True):
+        if not isinstance(answers, list):
+            continue
+        for entry in answers:
+            if isinstance(entry, dict) and not entry.get("passed"):
+                for k in entry.get("competency_keys") or []:
+                    missed.add(str(k))
+    return missed
+
+
+@login_required
+def competency_bookmarks(request):
+    filter_missed = request.GET.get("filter") == "missed"
+    missed_keys = _missed_competency_keys_for_user(request.user)
+    bookmarks = list(
+        CompetencyBookmark.objects.select_related(
+            "competency__edition", "competency__subject", "competency__topic"
+        ).filter(student=request.user, competency__is_active=True)
+    )
+    comps = [b.competency for b in bookmarks]
+    progress_map = summarize_competency_progress(request.user, comps)
+    rows = []
+    for b in bookmarks:
+        c = b.competency
+        is_missed = c.stable_key in missed_keys
+        if filter_missed and not is_missed:
+            continue
+        rows.append(
+            {
+                "bookmark": b,
+                "competency": c,
+                "is_missed": is_missed,
+                "progress": progress_map.get(c.pk, {}),
+            }
+        )
+    available_competencies = list(
+        Competency.objects.select_related("edition", "subject")
+        .filter(is_active=True)
+        .exclude(pk__in=[c.pk for c in comps])
+        .order_by("edition__slug", "code")[:100]
+    )
+    return render(
+        request,
+        "learning/competency_bookmarks.html",
+        {
+            "rows": rows,
+            "filter_missed": filter_missed,
+            "missed_count": sum(1 for c in comps if c.stable_key in missed_keys),
+            "available_competencies": available_competencies,
+        },
+    )
+
+
+@login_required
+@require_POST
+def competency_bookmark_toggle(request, competency_pk):
+    competency = get_object_or_404(Competency, pk=competency_pk, is_active=True)
+    action = (request.POST.get("action") or "toggle").strip().lower()
+    if action == "save":
+        CompetencyBookmark.objects.get_or_create(
+            student=request.user, competency=competency
+        )
+        saved = True
+    elif action == "remove":
+        CompetencyBookmark.objects.filter(
+            student=request.user, competency=competency
+        ).delete()
+        saved = False
+    else:
+        existing = CompetencyBookmark.objects.filter(
+            student=request.user, competency=competency
+        ).first()
+        if existing:
+            existing.delete()
+            saved = False
+        else:
+            CompetencyBookmark.objects.create(
+                student=request.user, competency=competency
+            )
+            saved = True
+
+    if request.headers.get("Accept", "").startswith("application/json"):
+        return JsonResponse({"competency_id": competency.pk, "saved": saved})
+    messages.success(
+        request,
+        f"{'Saved' if saved else 'Removed'} competency bookmark {competency.code}.",
+    )
+    return redirect("competency_bookmarks")
+
+
+def _practice_question_queryset(user, *, subject=None, topic=None, competency=None, core_only=False):
+    lessons = accessible_lessons_qs(user)
+    qs = Question.objects.select_related("lesson", "lesson__course").prefetch_related(
+        "competencies__edition"
+    ).filter(lesson__in=lessons)
+    comp_filter = Q(competencies__is_active=True)
+    if competency is not None:
+        comp_filter &= Q(competencies=competency)
+    if topic is not None:
+        comp_filter &= Q(competencies__topic=topic)
+    if subject is not None:
+        comp_filter &= Q(competencies__subject=subject)
+    if core_only:
+        comp_filter &= Q(competencies__core_status="Y")
+    if any([subject, topic, competency, core_only]):
+        qs = qs.filter(comp_filter)
+    return qs.distinct().order_by("pk")
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def practice_sets(request):
+    subjects = list(Subject.objects.select_related("edition").order_by("edition__slug", "code"))
+    topics = list(Topic.objects.select_related("subject").order_by("subject__code", "seq"))
+    competencies = list(
+        Competency.objects.select_related("edition", "subject")
+        .filter(is_active=True)
+        .order_by("edition__slug", "code")[:200]
+    )
+    error_message = ""
+    if request.method == "POST":
+        title = (request.POST.get("title") or "").strip()[:160] or "Formative practice set"
+        subject_id = request.POST.get("subject") or None
+        topic_id = request.POST.get("topic") or None
+        competency_id = request.POST.get("competency") or None
+        core_only = request.POST.get("core_only") == "1"
+        instant_rationale = request.POST.get("instant_rationale", "1") == "1"
+        try:
+            count = max(1, min(50, int(request.POST.get("question_count") or 10)))
+            timed = max(0, min(180, int(request.POST.get("timed_minutes") or 0)))
+        except ValueError:
+            error_message = "Question count and timer must be whole numbers."
+            count, timed = 10, 0
+
+        subject = Subject.objects.filter(pk=subject_id).first() if subject_id else None
+        topic = Topic.objects.filter(pk=topic_id).first() if topic_id else None
+        competency = Competency.objects.filter(pk=competency_id, is_active=True).first() if competency_id else None
+
+        if not error_message:
+            if subject and topic and topic.subject_id != subject.pk:
+                error_message = "Selected topic does not belong to the selected subject."
+            elif topic and competency and competency.topic_id != topic.pk:
+                error_message = "Selected competency does not belong to the selected topic."
+            elif subject and competency and competency.subject_id != subject.pk:
+                error_message = "Selected competency does not belong to the selected subject."
+
+        if not error_message:
+            available = _practice_question_queryset(
+                request.user,
+                subject=subject,
+                topic=topic,
+                competency=competency,
+                core_only=core_only,
+            )
+            if not available.exists():
+                error_message = "No accessible published questions match those filters."
+            else:
+                pset = PracticeSet.objects.create(
+                    owner=request.user,
+                    title=title,
+                    edition=competency.edition if competency else (subject.edition if subject else None),
+                    subject=subject,
+                    topic=topic,
+                    competency=competency,
+                    core_only=core_only,
+                    question_count=count,
+                    timed_minutes=timed,
+                    instant_rationale=instant_rationale,
+                )
+                return redirect("practice_set_take", pk=pset.pk)
+
+    saved_sets = list(PracticeSet.objects.filter(owner=request.user)[:15])
+    recent_attempts = list(PracticeSetAttempt.objects.filter(student=request.user)[:10])
+    return render(
+        request,
+        "learning/practice_sets.html",
+        {
+            "subjects": subjects,
+            "topics": topics,
+            "competencies": competencies,
+            "saved_sets": saved_sets,
+            "recent_attempts": recent_attempts,
+            "error_message": error_message,
+        },
+    )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def practice_set_take(request, pk):
+    pset = get_object_or_404(PracticeSet, pk=pk, owner=request.user)
+    questions = list(
+        _practice_question_queryset(
+            request.user,
+            subject=pset.subject,
+            topic=pset.topic,
+            competency=pset.competency,
+            core_only=pset.core_only,
+        )[: pset.question_count]
+    )
+    current_versions = {str(q.pk): q.version for q in questions}
+    form = forms.Form(request.POST if request.method == "POST" else None)
+    items = []
+    for q in questions:
+        key = str(q.pk)
+        if q.question_type == Question.TYPE_STRUCTURED:
+            form.fields[key] = forms.CharField(
+                label=q.prompt, widget=forms.Textarea(attrs={"rows": 3})
+            )
+            items.append({"field": form[key], "question": q, "type": "structured", "hotspot_json": None})
+        elif q.question_type == Question.TYPE_HOTSPOT:
+            payload = public_hotspot_payload(q)
+            form.fields[key] = forms.ChoiceField(
+                label=q.prompt,
+                choices=[(s["id"], f"Marker {i + 1}") for i, s in enumerate(payload["spots"])],
+                widget=forms.RadioSelect,
+            )
+            items.append({"field": form[key], "question": q, "type": "hotspot", "hotspot_json": json.dumps(payload)})
+        else:
+            form.fields[key] = forms.ChoiceField(
+                label=q.prompt, choices=list(q.options.items()), widget=forms.RadioSelect
+            )
+            items.append({"field": form[key], "question": q, "type": "mcq", "hotspot_json": None})
+
+    if request.method == "POST" and questions:
+        raw_versions = request.POST.get("question_versions", "")
+        if raw_versions:
+            try:
+                submitted = json.loads(raw_versions)
+            except ValueError:
+                submitted = None
+            if submitted != current_versions:
+                messages.warning(
+                    request,
+                    "One or more questions changed while you practised. Please review and submit again.",
+                )
+                return redirect("practice_set_take", pk=pset.pk)
+
+    if questions and form.is_valid():
+        answers = []
+        try:
+            for q in questions:
+                answers.append(evaluate_question_answer(q, form.cleaned_data[str(q.pk)]))
+        except ValidationError as exc:
+            messages.error(request, exc.messages[0])
+            return redirect("practice_set_take", pk=pset.pk)
+        score = sum(1 for a in answers if a["passed"])
+        attempt = PracticeSetAttempt.objects.create(
+            student=request.user,
+            practice_set=pset,
+            title_snapshot=pset.title,
+            score=score,
+            total=len(answers),
+            answers=answers,
+        )
+        return render(
+            request,
+            "learning/practice_set_result.html",
+            {
+                "practice_set": pset,
+                "attempt": attempt,
+                "answers": answers,
+                "score": score,
+                "total": len(answers),
+            },
+        )
+
+    return render(
+        request,
+        "learning/practice_set_take.html",
+        {
+            "practice_set": pset,
+            "form": form,
+            "question_items": items,
+            "question_versions_json": json.dumps(current_versions),
+            "insufficient": len(questions) < pset.question_count and len(questions) > 0,
+            "found_count": len(questions),
+            "has_hotspot": any(q.question_type == Question.TYPE_HOTSPOT for q in questions),
+        },
+    )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def revision_queue(request):
+    if request.method == "POST":
+        qid = request.POST.get("question_id")
+        raw_val = request.POST.get("answer", "")
+        token = (request.POST.get("review_token") or "").strip()
+        q = get_object_or_404(
+            Question.objects.filter(lesson__in=accessible_lessons_qs(request.user)),
+            pk=qid,
+        )
+        try:
+            snap = evaluate_question_answer(q, raw_val)
+        except ValidationError as exc:
+            messages.error(request, exc.messages[0])
+            return redirect("revision_queue")
+        record_revision_outcome(
+            request.user,
+            q.pk,
+            snap["passed"],
+            token=token or uuid.uuid4().hex,
+            now=timezone.now(),
+        )
+        if snap["passed"]:
+            messages.success(request, f"Correct! Moved forward in your revision schedule: {snap['explanation']}")
+        else:
+            messages.info(request, f"Reset to Box 1 for tomorrow's review. {snap['explanation']}")
+        return redirect("revision_queue")
+
+    cards = due_revision_cards(request.user, now=timezone.now(), limit=20)
+    return render(
+        request,
+        "learning/revision_queue.html",
+        {
+            "cards": [
+                {
+                    "card": c,
+                    "question": c.question,
+                    "review_token": f"rev:{c.pk}:{c.box}:{int(c.next_due_at.timestamp())}",
+                    "competencies": list(c.question.competencies.all()),
+                }
+                for c in cards
+            ],
+        },
+    )

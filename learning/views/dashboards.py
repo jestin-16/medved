@@ -35,6 +35,7 @@ from ..roles import (
 )
 from ..curriculum import PERIODS
 from ..services.analytics import compute_faculty_analytics
+from ..services.revision import due_revision_cards
 from ..services.scoring import validate_and_score_simulation
 
 User = get_user_model()
@@ -169,6 +170,8 @@ def student_dashboard(request):
         )[:10]
     )
 
+    due_cards = due_revision_cards(request.user, limit=5)
+
     return render(
         request,
         "learning/dashboard_student.html",
@@ -183,6 +186,8 @@ def student_dashboard(request):
             "sim_attempts": sim_attempts,
             "recommendations": student_recommendations(request.user),
             "saved_models": saved_models,
+            "due_revision_cards": due_cards,
+            "competency_bookmark_count": request.user.competency_bookmarks.count(),
             "latest_application": request.user.faculty_applications.first(),
         },
     )

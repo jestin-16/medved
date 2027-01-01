@@ -1,19 +1,65 @@
 {% extends 'learning/base.html' %}
 {% load static %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/kerala.css' %}">{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'learning/kerala.css' %}">
+{% if has_hotspot %}<link rel="stylesheet" href="{% static 'learning/widgets.css' %}">{% endif %}
+{% endblock %}
 {% block title %}Practice quiz{% endblock %}
 {% block content %}
 <section class="paper">
 <a href="{% url 'lesson' lesson.pk %}">← {{ lesson.title }}</a>
 <h1>Practice quiz</h1>
-{% if form.fields %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="review" role="status"><strong>{{ message }}</strong></div>
+  {% endfor %}
+{% endif %}
+{% if question_items %}
 <p>{% if enrolled %}Your result will appear in My courses.{% else %}Practice mode. Your score won’t be saved.{% endif %}</p>
-<form method="post">{% csrf_token %}
-{% for field in form %}
-<fieldset><legend>{{ forloop.counter }}. {{ field.label }}</legend>{{ field.errors }}{{ field }}</fieldset>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="question_versions" value="{{ question_versions_json }}">
+<input type="hidden" name="submission_token" value="{{ submission_token }}">
+{% for item in question_items %}
+<fieldset>
+  <legend>{{ forloop.counter }}. {{ item.field.label }}</legend>
+  {% if item.question.image and item.type != 'hotspot' %}
+    <p><img src="{% url 'question_image' item.question.pk %}" alt="{{ item.question.image_alt }}" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #d4e2e2;"></p>
+  {% endif %}
+  {% if item.type == 'hotspot' %}
+    <div class="quiz-hotspot-widget"
+         data-image-url="{% url 'question_image' item.question.pk %}"
+         data-alt="{{ item.question.image_alt }}"
+         data-spots="{{ item.hotspot_json }}"
+         data-field-name="{{ item.field.html_name }}"></div>
+  {% endif %}
+  {{ item.field.errors }}
+  {{ item.field }}
+</fieldset>
 {% endfor %}
-<button>Check answers</button>
+<button type="submit">Check answers</button>
 </form>
+{% if has_hotspot %}
+<script type="module">
+  import { mountSpotter } from '{% static "learning/spotter.bundle.js" %}';
+  document.querySelectorAll('.quiz-hotspot-widget').forEach((el) => {
+    let parsed = { spots: [] };
+    try { parsed = JSON.parse(el.dataset.spots || '{}'); } catch {}
+    const fieldName = el.dataset.fieldName;
+    mountSpotter(el, {
+      imageUrl: el.dataset.imageUrl,
+      alt: el.dataset.alt,
+      mode: 'quiz',
+      serverGraded: true,
+      hotspots: parsed.spots || [],
+      onSelect(spotId) {
+        const radio = document.querySelector(`input[name="${CSS.escape(fieldName)}"][value="${CSS.escape(spotId)}"]`);
+        if (radio) radio.checked = true;
+      },
+    });
+  });
+</script>
+{% endif %}
 {% else %}<p>This lesson has no questions yet.</p>{% endif %}
 </section>
 {% endblock %}

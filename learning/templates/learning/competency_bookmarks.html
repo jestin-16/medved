@@ -1,0 +1,67 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Competency bookmarks{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Personal study queue</div>
+    <h1>Competency bookmarks</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button secondary" href="{% url 'practice_sets' %}">Practice sets</a>
+    <a class="button ghost" href="{% url 'student_dashboard' %}">← Student dashboard</a>
+  </div>
+</div>
+
+<p class="section-note">Bookmark competencies separately from saved 3D models. Progress states reflect digital activity only; supervised observation and certification require faculty sign-off.</p>
+
+<div class="card-actions" style="margin-bottom:16px">
+  <a class="button {% if not filter_missed %}secondary{% else %}ghost{% endif %}" href="{% url 'competency_bookmarks' %}">All saved</a>
+  <a class="button {% if filter_missed %}secondary{% else %}ghost{% endif %}" href="{% url 'competency_bookmarks' %}?filter=missed">Missed in assessments ({{ missed_count }})</a>
+</div>
+
+<section class="dash-card">
+  <h2>Saved competencies ({{ rows|length }})</h2>
+  {% for row in rows %}
+    <div class="lesson-row">
+      <div>
+        <strong>{{ row.competency.edition.slug }}:{{ row.competency.code }}</strong> — {{ row.competency.wording|truncatechars:110 }}
+        <div class="lesson-meta">
+          <span class="pill">{{ row.competency.subject.code }}</span>
+          {% if row.progress.viewed %}<span class="pill">Viewed</span>{% endif %}
+          {% if row.progress.lesson_completed %}<span class="pill pill-completed">Lesson done</span>{% endif %}
+          {% if row.progress.assessed %}<span class="pill">Assessed ({{ row.progress.assessed_attempts }})</span>{% endif %}
+          {% if row.progress.simulation_completed %}<span class="pill">Sim done</span>{% endif %}
+          <span class="pill">Observed: unavailable</span>
+          <span class="pill">Certified: unavailable</span>
+          {% if row.is_missed %}<span class="pill pill-revoked">Missed</span>{% endif %}
+        </div>
+      </div>
+      <form method="post" action="{% url 'competency_bookmark_toggle' row.competency.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="remove">
+        <button type="submit" class="button ghost">Remove</button>
+      </form>
+    </div>
+  {% empty %}
+    <p class="empty-note">{% if filter_missed %}No bookmarked competencies have missed assessment evidence yet.{% else %}No competency bookmarks saved yet.{% endif %}</p>
+  {% endfor %}
+</section>
+
+{% if available_competencies %}
+<section class="dash-card" style="margin-top:18px">
+  <h2>Add a competency bookmark</h2>
+  <div class="lesson-list">
+    {% for c in available_competencies %}
+      <div class="lesson-row">
+        <div><strong>{{ c.edition.slug }}:{{ c.code }}</strong> — {{ c.wording|truncatechars:100 }}</div>
+        <form method="post" action="{% url 'competency_bookmark_toggle' c.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="save">
+          <button type="submit" class="button secondary">Save</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

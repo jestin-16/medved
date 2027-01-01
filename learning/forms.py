@@ -7,10 +7,13 @@ from django.db.models import Q
 
 from .curriculum import PERIOD_CHOICES
 from .models import (
+    Competency,
     Course,
     CourseResource,
+    CurriculumEdition,
     FacultyApplication,
     Lesson,
+    ProfessionalPhase,
     Question,
     RoleAuditEntry,
     Simulation,
@@ -19,6 +22,7 @@ from .models import (
     UserProfile,
 )
 from .roles import FACULTY_GROUP_NAME, ensure_profile
+from .services.assessments import validate_hotspot_config, validate_question_image
 from .services.resources import (
     permitted_courses_for_resources,
     permitted_lessons_for_resources,
@@ -175,6 +179,18 @@ class ProfileForm(forms.Form):
         choices=[("", "No study preference"), *PERIOD_CHOICES],
         required=False,
     )
+    curriculum_edition = forms.ModelChoiceField(
+        label="Curriculum edition (optional)",
+        queryset=CurriculumEdition.objects.none(),
+        required=False,
+        empty_label="No edition selected",
+    )
+    current_phase = forms.ModelChoiceField(
+        label="Current professional phase (optional)",
+        queryset=ProfessionalPhase.objects.none(),
+        required=False,
+        empty_label="No phase selected",
+    )
     full_name = forms.CharField(max_length=150, label="Full name")
     email = forms.EmailField(label="Email address")
     institution = forms.CharField(max_length=160, required=False, label="Institution")
@@ -183,6 +199,28 @@ class ProfileForm(forms.Form):
     def __init__(self, *args, user=None, **kwargs):
         self.user = user
         super().__init__(*args, **kwargs)
+        self.fields["curriculum_edition"].queryset = CurriculumEdition.objects.select_related(
+            "programme"
+        ).order_by("programme__name", "-year", "slug")
+        self.fields["current_phase"].queryset = ProfessionalPhase.objects.select_related(
+            "edition"
+        ).order_by("edition__slug", "ordinal", "pk")
+
+    def clean(self):
+        cleaned = super().clean()
+        edition = cleaned.get("curriculum_edition")
+        phase = cleaned.get("current_phase")
+        if phase and not edition:
+            self.add_error(
+                "current_phase",
+                "Select a curriculum edition when choosing a professional phase.",
+            )
+        elif phase and edition and phase.edition_id != edition.pk:
+            self.add_error(
+                "current_phase",
+                "Selected phase must belong to the selected curriculum edition.",
+            )
+        return cleaned
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
@@ -222,6 +260,20 @@ class QuestionForm(forms.ModelForm):
     question_type = forms.ChoiceField(
         choices=Question.TYPE_CHOICES, required=False, initial=Question.TYPE_MCQ
     )
+    hotspot_json_text = forms.CharField(
+        required=False,
+        label="Hotspot JSON (for hotspot questions)",
+        widget=forms.Textarea(
+            attrs={
+                "rows": 4,
+                "placeholder": '{"target_id": "a", "spots": [{"id": "a", "x": 30, "y": 40, "clue": "upper-left"}, {"id": "b", "x": 70, "y": 60, "clue": "lower-right"}]}',
+            }
+        ),
+        help_text="Define 2–20 normalized spots (0..100%) and target_id (never exposed before submission).",
+    )
+    clear_image = forms.BooleanField(
+        required=False, label="Remove attached image"
+    )
 
     class Meta:
         model = Question
@@ -232,9 +284,14 @@ class QuestionForm(forms.ModelForm):
             "option_a",
             "option_b",
             "option_c",
+            "option_d",
+            "option_e",
             "correct",
             "expected_keywords",
             "model_answer",
+            "image",
+            "image_alt",
+            "competencies",
             "explanation",
         )
         widgets = {
@@ -242,17 +299,78 @@ class QuestionForm(forms.ModelForm):
             "expected_keywords": forms.Textarea(attrs={"rows": 2}),
             "model_answer": forms.Textarea(attrs={"rows": 3}),
             "explanation": forms.Textarea(attrs={"rows": 3}),
+            "competencies": forms.SelectMultiple(attrs={"size": 4}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["competencies"].queryset = (
+            Competency.objects.select_related("edition", "subject")
+            .filter(is_active=True)
+            .order_by("edition__slug", "code")
+        )
+        self.fields["competencies"].required = False
+        self.fields["image"].required = False
+        self.fields["image_alt"].required = False
+        if self.instance.pk and self.instance.hotspot_json:
+            import json
+            self.fields["hotspot_json_text"].initial = json.dumps(
+                self.instance.hotspot_json, indent=2
+            )
+
+    def clean_image(self):
+        uploaded = self.cleaned_data.get("image")
+        if uploaded and isinstance(uploaded, UploadedFile):
+            validate_question_image(uploaded)
+        return uploaded
+
+    def clean_competencies(self):
+        selected = self.cleaned_data.get("competencies")
+        if selected is None:
+            return selected
+        inactive = [c.code for c in selected if not c.is_active]
+        if inactive:
+            raise forms.ValidationError(
+                f"Cannot tag inactive competencies: {', '.join(inactive)}."
+            )
+        return selected
 
     def clean(self):
         cleaned = super().clean()
         qtype = cleaned.get("question_type") or Question.TYPE_MCQ
         cleaned["question_type"] = qtype
+        has_image = bool(
+            (cleaned.get("image") and not cleaned.get("clear_image"))
+            or (self.instance.pk and self.instance.image and not cleaned.get("clear_image"))
+        )
+        if has_image and not (cleaned.get("image_alt") or "").strip():
+            self.add_error(
+                "image_alt",
+                "Provide an accessible description for the attached image (without revealing the answer).",
+            )
+
         if qtype == Question.TYPE_MCQ:
-            for field in ("option_a", "option_b", "option_c", "correct"):
-                if not cleaned.get(field):
+            for field in ("option_a", "option_b", "option_c"):
+                if not (cleaned.get(field) or "").strip():
                     self.add_error(field, "Required for multiple-choice questions.")
-        else:
+            d = (cleaned.get("option_d") or "").strip()
+            e = (cleaned.get("option_e") or "").strip()
+            if e and not d:
+                self.add_error("option_d", "Fill option D before adding option E.")
+            valid_letters = {"A", "B", "C"}
+            if d:
+                valid_letters.add("D")
+            if d and e:
+                valid_letters.add("E")
+            correct = cleaned.get("correct")
+            if not correct:
+                self.add_error("correct", "Select the correct option.")
+            elif correct not in valid_letters:
+                self.add_error(
+                    "correct",
+                    f"Correct option must be one of: {', '.join(sorted(valid_letters))}.",
+                )
+        elif qtype == Question.TYPE_STRUCTURED:
             if not (cleaned.get("expected_keywords") or "").strip():
                 self.add_error(
                     "expected_keywords",
@@ -263,7 +381,64 @@ class QuestionForm(forms.ModelForm):
                     "model_answer",
                     "Provide a reference model answer for learner feedback.",
                 )
+        elif qtype == Question.TYPE_HOTSPOT:
+            if not has_image:
+                self.add_error(
+                    "image", "Attach a PNG, JPEG, or WebP illustration for hotspot questions."
+                )
+            raw_json = (cleaned.get("hotspot_json_text") or "").strip()
+            if not raw_json:
+                self.add_error(
+                    "hotspot_json_text",
+                    "Provide hotspot JSON with at least 2 spots and target_id.",
+                )
+            else:
+                import json
+                try:
+                    parsed = json.loads(raw_json)
+                    validated = validate_hotspot_config(parsed)
+                    cleaned["_validated_hotspot"] = validated
+                    self.instance.hotspot_json = validated
+                except ValueError:
+                    self.add_error("hotspot_json_text", "Enter valid JSON.")
+                except forms.ValidationError as exc:
+                    self.add_error("hotspot_json_text", exc)
         return cleaned
+
+    def save(self, commit=True):
+        q = super().save(commit=False)
+        if self.cleaned_data.get("clear_image"):
+            q.image = ""
+        if q.question_type == Question.TYPE_HOTSPOT and "_validated_hotspot" in self.cleaned_data:
+            q.hotspot_json = self.cleaned_data["_validated_hotspot"]
+        elif q.question_type != Question.TYPE_HOTSPOT and not self.cleaned_data.get("hotspot_json_text"):
+            q.hotspot_json = {}
+        if commit:
+            q.save()
+            self.save_m2m()
+        return q
+
+    def _post_clean(self):
+        # Avoid ValueError when instance.full_clean() reports an error on non-form field hotspot_json
+        opts = self._meta
+        exclude = self._get_validation_exclusions()
+        exclude.add("hotspot_json")
+        if self._errors.get("image"):
+            exclude.add("image")
+        try:
+            self.instance = forms.models.construct_instance(
+                self, self.instance, opts.fields, opts.exclude
+            )
+        except forms.ValidationError as e:
+            self._update_errors(e)
+        if self.cleaned_data.get("clear_image"):
+            self.instance.image = ""
+        if "_validated_hotspot" in self.cleaned_data:
+            self.instance.hotspot_json = self.cleaned_data["_validated_hotspot"]
+        try:
+            self.instance.full_clean(exclude=exclude, validate_unique=False)
+        except forms.ValidationError as e:
+            self._update_errors(e)
 
 
 class AdminCourseCreateForm(forms.ModelForm):

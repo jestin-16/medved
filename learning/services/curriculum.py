@@ -14,8 +14,17 @@ from .access import (
 
 def related_links():
     return CurriculumLink.objects.select_related(
-        "lesson__course", "resource__course", "resource__lesson", "simulation__course"
+        "competency__edition",
+        "competency__subject",
+        "lesson__course",
+        "resource__course",
+        "resource__lesson",
+        "simulation__course",
     ).order_by("pk")
+
+
+def unit_key_for_competency(competency):
+    return f"{competency.edition.slug}:{competency.code}"
 
 
 def visible_links(user, units):
@@ -26,8 +35,33 @@ def visible_links(user, units):
             & (Q(resource__lesson__isnull=True) | Q(resource__lesson__published=True))
         )
         | Q(simulation__in=accessible_simulations_qs(user)),
+        Q(competency__isnull=True) | Q(competency__is_active=True),
         unit__in=units,
         status__in=[CurriculumLink.Status.REVIEWED, CurriculumLink.Status.SAMPLE],
+    )
+
+
+def visible_competency_links(user, competencies, *, include_samples=False):
+    """Return access-controlled curriculum links for the given competencies.
+
+    By default, draft, retired, and sample links stay hidden until explicitly
+    promoted to reviewed status (or include_samples=True is passed by caller).
+    Inactive competencies are always excluded. Access is always enforced through
+    accessible_*_qs().
+    """
+    statuses = [CurriculumLink.Status.REVIEWED]
+    if include_samples:
+        statuses.append(CurriculumLink.Status.SAMPLE)
+    return related_links().filter(
+        Q(lesson__in=accessible_lessons_qs(user))
+        | (
+            Q(resource__in=accessible_resources_qs(user))
+            & (Q(resource__lesson__isnull=True) | Q(resource__lesson__published=True))
+        )
+        | Q(simulation__in=accessible_simulations_qs(user)),
+        competency__in=competencies,
+        competency__is_active=True,
+        status__in=statuses,
     )
 
 
