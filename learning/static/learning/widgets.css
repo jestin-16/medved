@@ -236,3 +236,19 @@
     color: #e9f3f3;
   }
 }
+
+.chart-panels, .chart-panel { display: grid; gap: 12px; min-width: 0; }
+.chart-panel { align-content: start; }
+.chart-panels[data-mode="ecg"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.chart-panels .chart-svg { max-width: 640px; margin-inline: auto; }
+.chart-panels[data-mode="ecg"] .chart-svg { max-width: 420px; }
+.chart-table-wrap { max-height: 20rem; overflow: auto; }
+.chart-table-wrap summary { min-height: 44px; display: list-item; align-content: center; }
+.chart-data-table { table-layout: fixed; overflow-wrap: anywhere; }
+.chart-data-table caption { padding-block: 8px; font-weight: bold; }
+.chart-slider-row output { font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .chart-slider-row output { grid-area: 1 / 2; }
+}

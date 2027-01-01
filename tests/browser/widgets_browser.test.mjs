@@ -81,6 +81,37 @@ try {
     }
   }
 
+  for (const width of [390,768,1440]) {
+    await browser.setViewport(width,900);
+    const checks = await browser.evalJs(`(() => {
+      const root = document.querySelector('#charts-root');
+      const results = [];
+      for (const b of root.querySelectorAll('button[data-mode]')) {
+        b.focus();
+        b.click();
+        const first = root.querySelector('input');
+        const before = Array.from(root.querySelectorAll('.chart-svg path:last-of-type'),p=>p.getAttribute('d')).join(' ');
+        first.value = first.max;
+        first.dispatchEvent(new Event('input', {bubbles:true}));
+        const after = Array.from(root.querySelectorAll('.chart-svg path:last-of-type'),p=>p.getAttribute('d')).join(' ');
+        const details = root.querySelector('details');
+        details.open = true;
+        root.querySelector('.widget-btn').click();
+        results.push([b.dataset.mode,root.querySelectorAll('.chart-svg').length,
+          before!==after && !/NaN|Infinity/.test(after),
+          !!details.querySelector('tbody tr') && details.querySelectorAll('th').length===2,
+          root.scrollWidth <= root.clientWidth+1 && document.activeElement===b]);
+        root.querySelectorAll('.widget-btn')[1].click();
+      }
+      return results;
+    })()`);
+    assert.equal(checks.length,7);
+    for (const [key,count,changed,table,fits] of checks) {
+      assert.equal(count,({ecg:12,wiggers:4})[key] || 1);
+      assert.ok(changed && table && fits, JSON.stringify({width,key,changed,table,fits}));
+    }
+  }
+
   // 3. Desktop interactions & feedback states
   await browser.setViewport(1440, 900);
 
@@ -111,6 +142,8 @@ try {
     slider.value = '0.7';
     slider.dispatchEvent(new Event('input'));
     const d2 = document.querySelector('#charts-root .chart-svg path:last-of-type').getAttribute('d');
+    if (!document.querySelector('#charts-root .widget-question').hidden) throw Error('Wrong question for mode');
+    document.querySelector('#charts-root [data-mode="sigmoid"]').click();
     document.querySelector('#charts-root .widget-question button').click();
     const qfb = document.querySelector('#charts-root .widget-question .widget-feedback').textContent;
     return { changed: d1 !== d2, hasNaN: /NaN/.test(d2), qfb };

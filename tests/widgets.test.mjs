@@ -13,6 +13,7 @@ import {
 } from "../frontend/spotter.js";
 import {
   buildAccessibleDataTableRows,
+  cardiacCycle, actionPotential, syntheticLeads,
   computeSigmoidCurve,
   computeSpirometryCurve,
   computeSyntheticWaveform,
@@ -155,4 +156,35 @@ test("MBBS-037 microscopy: progressive high-res zoom threshold", () => {
   assert.equal(shouldLoadHighRes(1.5), true);
   assert.equal(shouldLoadHighRes(2.5), true);
   assert.equal(shouldLoadHighRes(NaN), false);
+});
+
+test("MBBS-036 cardiac projections share a closed cycle and constant-volume phases", () => {
+  for (const filling of [80,120,150,NaN]) {
+    const cycle = cardiacCycle({filling,pressure:150});
+    const first = cycle[0];
+    assert.deepEqual(cycle.at(-1),{...first,time:100});
+    assert.ok(cycle.every(p=>p.volume>=50 && p.volume<=150 && p.ventricular<=160));
+    assert.equal(cycle[45].volume,Number.isFinite(filling) ? filling : 120);
+    assert.equal(cycle[55].volume,cycle[45].volume);
+    assert.equal(cycle[90].volume,first.volume);
+    assert.ok(cycle[73].ventricular>140);
+  }
+});
+
+test("MBBS-036 action potential has signed values, preserves the undershoot and maps below zero", () => {
+  const points = actionPotential({duration:Infinity,peak:35});
+  assert.equal(Math.min(...points.map(p=>p.y)),-80);
+  assert.equal(Math.max(...points.map(p=>p.y)),35);
+  assert.equal(points[0].y,points.at(-1).y);
+  assert.equal(pointsToSvgPath([{x:0,y:-80},{x:1,y:0}],{minY:-80,maxY:80}),"M44.0,216.0 L47.5,130.0");
+});
+
+test("MBBS-036 twelve schematic traces have identical timing and consistent limb projections",()=>{
+  const leads = syntheticLeads({gain:1.5,widthFactor:1.8});
+  assert.equal(Object.keys(leads).length,12);
+  for (const trace of Object.values(leads)) {
+    assert.equal(trace.length,201);
+    assert.ok(trace.every(({x,y},i)=>x===i/200 && Math.abs(y)<=1.5));
+  }
+  leads.II.forEach(({y},i)=>assert.ok(Math.abs(y-leads.I[i].y-leads.III[i].y)<0.002));
 });
