@@ -4,9 +4,16 @@
   <meta name="description" content="Explore the human body in 3D with MEDVED’s interactive anatomy atlas and guided lessons.">
   <link rel="preload" href="{% static 'learning/inter.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'learning/space-grotesk.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'learning/landing.css' %}?v=8">
+  <link rel="stylesheet" href="{% static 'learning/landing.css' %}?v=9">
 {% endblock %}
-{% block primary_links %}{% endblock %}
+{% block primary_links %}
+  <div class="hv-nav">
+    <a href="#top">Overview</a>
+    <a href="#models">3D models</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#faq">FAQ</a>
+  </div>
+{% endblock %}
 {% block nav_signup %}<a class="join" href="{% url 'signup' %}"><span class="wide">Get started</span><span class="compact">Sign up</span><svg class="hv-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endblock %}
 
 {% block content %}
@@ -66,7 +73,7 @@
     </div>
   </section>
 
-  <section class="hv-models hv-wrap" aria-labelledby="models-title">
+  <section class="hv-models hv-wrap" id="models" aria-labelledby="models-title">
     <h2 class="hv-heading" id="models-title">Choose a model<span>.</span></h2>
     <p class="hv-intro">Try a quick challenge in the 3D atlas.{% if not user.is_authenticated %} No sign-in needed.{% endif %}</p>
     <div class="hv-gallery">
@@ -87,7 +94,7 @@
     </div>
   </section>
 
-  <section class="hv-guide hv-wrap" aria-labelledby="guide-title">
+  <section class="hv-guide hv-wrap" id="how-it-works" aria-labelledby="guide-title">
     <div>
       <h2 class="hv-heading" id="guide-title">How to study with MEDVED<span>.</span></h2>
       <ol class="hv-steps">
@@ -126,7 +133,29 @@
       </div>
     </div>
   </section>
-<script type="module" src="{% static 'learning/landing.js' %}?v=5"></script>
+
+  <section class="hv-faq hv-wrap" id="faq" aria-labelledby="faq-title">
+    <h2 class="hv-heading" id="faq-title">Frequently asked questions<span>.</span></h2>
+    <div>
+      <details>
+        <summary>What can I try without an account?</summary>
+        <p>You can explore the 3D atlas and open sample lessons in the study library. Sign in when you want to join a course or keep track of your progress.</p>
+      </details>
+      <details>
+        <summary>Can I use the atlas on my phone?</summary>
+        <p>Yes. Drag with one finger to rotate a model and pinch to zoom. If your browser can’t display the model in 3D, the study views offer still images.</p>
+      </details>
+      <details>
+        <summary>How do I pick up where I left off?</summary>
+        <p>Sign in and enrol in a course to save your progress. Your student dashboard shows your next lesson and the models you’ve bookmarked.</p>
+      </details>
+      <details>
+        <summary>Can I use MEDVED with my class?</summary>
+        <p>Choose “For faculty” below to apply for teaching access. Once approved, you can create lessons, assign quizzes and review your students’ progress.</p>
+      </details>
+    </div>
+  </section>
+<script type="module" src="{% static 'learning/landing.js' %}?v=6"></script>
 {% endblock %}
 
 {% block footer %}

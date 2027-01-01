@@ -139,10 +139,12 @@ open(r"${PNG_PATH}", "wb").write(png)
   browser = await launchChromium({ width: 1440, height: 900 });
 
   async function checkHome(signedIn) {
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [320, 390, 768, 881, 1040, 1440]) {
       await browser.setViewport(width, 900);
       const layout = await browser.evalJs(`(() => {
-        const controls = document.querySelectorAll(".site-header a, .site-header button, main a, main input, footer a");
+        const controls = document.querySelectorAll(".site-header a, .site-header button, main a, main input, summary, footer a");
+        const header = document.querySelector(".site-header").getBoundingClientRect();
+        const links = [...document.querySelectorAll(".hv-nav a")];
         const toggle = document.querySelector(".hv-hand input");
         const labels = document.querySelectorAll(".hv-diagram span");
         const visibleLabels = () => Array.from(labels).filter(label => getComputedStyle(label).visibility === "visible").length;
@@ -152,6 +154,8 @@ open(r"${PNG_PATH}", "wb").write(png)
         toggle.click();
         labelCounts.push(visibleLabels());
         return {
+          sections: links.map(link => link.hash),
+          inHeader: links.every(link => link.getBoundingClientRect().bottom <= header.bottom + 1),
           labelCounts,
           hand: document.querySelector(".hv-hand a").search,
           fits: Array.from(controls).every(control => {
@@ -165,10 +169,29 @@ open(r"${PNG_PATH}", "wb").write(png)
       })()`);
       assert.ok(layout.fits, `Homepage controls clipped at ${width}px (signed in: ${signedIn})`);
       assert.equal(layout.hasMenu, false);
+      assert.deepEqual(layout.sections, ["#top", "#models", "#how-it-works", "#faq"]);
+      assert.ok(layout.inHeader, `Section navigation outside header at ${width}px`);
       assert.deepEqual(layout.labelCounts, [2, 0, 2]);
       assert.equal(layout.hand, "?model=hand");
       assert.equal(layout.secondary, signedIn ? "/dashboard/" : "/library/");
       assert.deepEqual(layout.models, ["?model=brain", "?model=heart", "?model=skull"]);
+      if (width === 320 || width === 1440) {
+        const active = await browser.evalJs(`(async () => {
+          const visited = [];
+          for (const link of document.querySelectorAll(".hv-nav a")) {
+            link.click();
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const heading = document.querySelector(link.hash + " h1, " + link.hash + " h2");
+            const top = heading.getBoundingClientRect().top;
+            if (top >= document.querySelector(".site-header").getBoundingClientRect().bottom && top < innerHeight) {
+              visited.push(document.querySelector(".hv-nav [aria-current=location]")?.hash);
+            }
+          }
+          document.querySelector(".hv-nav a").click();
+          return visited;
+        })()`);
+        assert.deepEqual(active, layout.sections);
+      }
     }
   }
 

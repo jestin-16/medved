@@ -36,6 +36,13 @@ class LandingTests(TestCase):
         for name in ("practice", "simulations", "assistant"):
             self.assertContains(page, reverse(name))
 
+    def test_home_navigation_targets_home_sections(self):
+        page = self.client.get(reverse("home"))
+        for anchor in ("top", "models", "how-it-works", "faq"):
+            self.assertContains(page, f'href="#{anchor}"', count=1)
+            self.assertContains(page, f'id="{anchor}"', count=1)
+        self.assertContains(page, "<summary>", count=4)
+
     def test_signed_in_visitor_can_resume_learning(self):
         user = get_user_model().objects.create_user(username="new-learner")
         self.client.force_login(user)

@@ -5,6 +5,34 @@ document.body.classList.add("js-ready");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(pointer: fine)");
 
+const sectionLinks = [...document.querySelectorAll(".hv-nav a")];
+const sections = sectionLinks.map((link) => document.querySelector(link.hash));
+const header = document.querySelector(".site-header");
+let currentSection;
+
+function updateSection() {
+  const headerBottom = header.getBoundingClientRect().bottom;
+  const threshold = headerBottom + (window.innerHeight - headerBottom) * 0.25;
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+  let next = sectionLinks[0];
+  for (const [index, section] of sections.entries()) {
+    const top = section.getBoundingClientRect().top;
+    if (!atBottom && top > threshold) break;
+    next = sectionLinks[index];
+    // On tall screens the last two anchors can share the same scroll position.
+    if (atBottom && top >= headerBottom - 1 && next.hash === location.hash) break;
+  }
+  if (currentSection === next) return;
+  currentSection?.removeAttribute("aria-current");
+  next.setAttribute("aria-current", "location");
+  currentSection = next;
+}
+
+window.addEventListener("scroll", updateSection, { passive: true });
+window.addEventListener("resize", updateSection);
+window.addEventListener("hashchange", updateSection);
+updateSection();
+
 if (finePointer.matches && !reducedMotion.matches) {
   document.querySelectorAll("[data-magnetic]").forEach((btn) => {
     btn.addEventListener("pointermove", (e) => {
