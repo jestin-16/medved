@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import RegexValidator
+from django.core.validators import RegexValidator, URLValidator
 from django.db import models, router, transaction
 
 from .atlas import TOPICS
@@ -590,6 +590,7 @@ class Simulation(models.Model):
         max_length=32, blank=True, choices=[(k, t["title"]) for k, t in TOPICS.items()]
     )
     overview = models.TextField()
+    competencies = models.ManyToManyField("Competency", blank=True, related_name="simulations")
     patient_context = models.TextField(
         blank=True,
         help_text="Fictional educational context only; never enter real patient records.",
@@ -616,6 +617,18 @@ class Simulation(models.Model):
         return f"{self.course} · {self.title}"
 
 
+CHART_SECTIONS = ("history", "exam", "labs", "imaging")
+validate_simulation_media = URLValidator(schemes=["https"])
+
+
+def validate_chart_tabs(value):
+    if not isinstance(value, dict) or any(
+        key not in CHART_SECTIONS or not isinstance(text, str) or not text.strip()
+        or len(text) > 3000 for key, text in value.items()
+    ):
+        raise ValidationError("Use history, exam, labs or imaging with 1–3000 characters each.")
+
+
 class SimulationStep(models.Model):
     simulation = models.ForeignKey(
         Simulation, on_delete=models.CASCADE, related_name="steps"
@@ -625,6 +638,25 @@ class SimulationStep(models.Model):
     prompt = models.TextField()
     clinical_vitals = models.JSONField(default=dict, blank=True)
     is_terminal = models.BooleanField(default=False)
+    chart_tabs = models.JSONField(default=dict, blank=True, validators=[validate_chart_tabs])
+    media_url = models.URLField(max_length=500, blank=True, validators=[validate_simulation_media])
+
+    @property
+    def chart_panels(self):
+        try:
+            validate_chart_tabs(self.chart_tabs)
+        except ValidationError:
+            return []
+        return [(key, self.chart_tabs[key]) for key in CHART_SECTIONS if key in self.chart_tabs]
+
+    @property
+    def safe_media_url(self):
+        if self.media_url:
+            try:
+                validate_simulation_media(self.media_url)
+            except ValidationError:
+                return ""
+        return self.media_url
 
     class Meta:
         ordering = ("step_order", "pk")
@@ -2199,3 +2231,65 @@ class RevisionCardState(models.Model):
 
     def __str__(self):
         return f"u{self.student_id}/q{self.question_id} box={self.box}"
+
+
+class Rubric(models.Model):
+    """Published versions are retained so earlier responses keep their original task."""
+
+    class Kind(models.TextChoices):
+        PRESCRIPTION = "prescription", "Prescription audit"
+        REPORT = "report", "Forensic report"
+        REFLECTION = "reflection", "AETCOM reflection"
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="rubrics")
+    kind = models.CharField(max_length=16, choices=Kind.choices)
+    prompt = models.TextField(max_length=2000)
+    active = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["lesson"], condition=models.Q(active=True), name="one_active_lesson_rubric"
+            ),
+        ]
+
+
+class RubricCriterion(models.Model):
+    rubric = models.ForeignKey(Rubric, on_delete=models.CASCADE, related_name="criteria")
+    description = models.CharField(max_length=200)
+
+    class Meta:
+        ordering = ["pk"]
+
+
+class RubricSubmission(models.Model):
+    rubric = models.ForeignKey(Rubric, on_delete=models.PROTECT, related_name="submissions")
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="rubric_submissions"
+    )
+    response = models.TextField(max_length=6000)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    reviewer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="rubric_reviews",
+        null=True, blank=True,
+    )
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    marks = models.JSONField(default=list, blank=True)
+    feedback = models.TextField(max_length=3000, blank=True)
+
+    class Meta:
+        ordering = ["-submitted_at", "-pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["rubric", "student"], name="one_response_per_rubric"),
+            models.CheckConstraint(
+                condition=~models.Q(student=models.F("reviewer")), name="no_rubric_self_review"
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(reviewer__isnull=True, reviewed_at__isnull=True, feedback="", marks=[])
+                    | (models.Q(reviewer__isnull=False, reviewed_at__isnull=False)
+                       & ~models.Q(feedback="") & ~models.Q(marks=[]))
+                ),
+                name="consistent_rubric_review",
+            ),
+        ]

@@ -5,6 +5,7 @@ from django.urls import path, reverse_lazy
 from learning import study, views
 from learning.kerala import kerala_map
 from learning.views.curriculum import coverage, organ_study
+from learning.views import rubrics
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -85,6 +86,9 @@ urlpatterns = [
         name="competency_bookmark_toggle",
     ),
     path("dashboard/student/revision/", views.revision_queue, name="revision_queue"),
+    path("lessons/<int:pk>/assignment/", rubrics.lesson_rubric, name="lesson_rubric"),
+    path("dashboard/faculty/lessons/<int:pk>/assignment/", rubrics.faculty_rubric, name="faculty_lesson_rubric"),
+    path("dashboard/faculty/lessons/<int:pk>/assignment/<int:submission_id>/", rubrics.review_rubric, name="faculty_lesson_review"),
     path("questions/<int:pk>/image/", views.question_image, name="question_image"),
     path("courses/<int:pk>/enrol/", views.enrol, name="enrol"),
     path("courses/", views.courses, name="courses"),

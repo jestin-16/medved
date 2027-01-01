@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST
 
 from .anatomy import BY_SAMPLE
-from .atlas import TOPICS, atlas_counts, model_keys, preview_data
+from .atlas import TOPICS, atlas_counts, model_keys
 from .models import (
     DISCIPLINE_CHOICES,
     CurriculumLink,
@@ -40,45 +40,34 @@ def home(request):
         or courses.filter(open_enrolment=True).first()
     )
     sample = Lesson.objects.filter(public_sample=True, published=True).only("title").first()
-    featured_keys = ["heart", "brain", "skull"]
-    featured_models = [
-        {"key": key, **TOPICS[key]}
-        for key in featured_keys
-        if key in TOPICS
-    ]
 
     counts = atlas_counts()
     sys_totals = counts["by_system"]
     body_systems = [
         {
+            "key": "brain",
+            "atlas_model": "brain",
+            "name": "Nervous",
+            "description": "Find the cerebellum and brainstem beneath the folds of the cerebral cortex.",
+            "parts": sys_totals.get("nervous", 0),
+            "image": "learning/thumbs/brain.webp",
+            "sub_links": [("brain", "Brain")],
+        },
+        {
             "key": "heart",
             "atlas_model": "heart",
             "name": "Cardiovascular",
-            "tag": "Circulation & chambers",
             "description": "Inspect the four cardiac chambers, aortic arch, pulmonary trunk, and major systemic vessels.",
             "parts": sys_totals.get("cardiac", 0)
             + sys_totals.get("arterial", 0)
             + sys_totals.get("venous", 0),
             "image": "learning/thumbs/heart.webp",
             "sub_links": [("heart", "Heart"), ("aorta", "Aorta")],
-            "tint": "rose",
-        },
-        {
-            "key": "brain",
-            "atlas_model": "brain",
-            "name": "Nervous",
-            "tag": "Central pathways",
-            "description": "Explore cortical gyri, parietal lobules, cerebellum, and brainstem spatial relationships.",
-            "parts": sys_totals.get("nervous", 0),
-            "image": "learning/thumbs/brain.webp",
-            "sub_links": [("brain", "Brain")],
-            "tint": "plum",
         },
         {
             "key": "skeletal",
             "atlas_model": "skull",
             "name": "Skeletal",
-            "tag": "Structural framework",
             "description": "Study cranial bones, thoracic cage, vertebral column, pelvis, and limb articulations.",
             "parts": sys_totals.get("skeletal", 0),
             "image": "learning/thumbs/skull.webp",
@@ -90,24 +79,20 @@ def home(request):
                 ("hand", "Hand"),
                 ("femur", "Femur"),
             ],
-            "tint": "sand",
         },
         {
             "key": "lungs",
             "atlas_model": "lungs",
             "name": "Respiratory",
-            "tag": "Airway branching",
             "description": "Trace the trachea into main and segmental bronchi alongside pulmonary vasculature.",
             "parts": sys_totals.get("respiratory", 0),
             "image": "learning/thumbs/lungs.webp",
             "sub_links": [("lungs", "Pulmonary tree")],
-            "tint": "cyan",
         },
         {
             "key": "stomach",
             "atlas_model": "stomach",
             "name": "Digestive",
-            "tag": "Visceral organs",
             "description": "Examine the stomach curvatures, pancreatic head and tail, and internal hepatic segments.",
             "parts": sys_totals.get("digestive", 0),
             "image": "learning/thumbs/stomach.webp",
@@ -116,18 +101,15 @@ def home(request):
                 ("liver", "Liver"),
                 ("pancreas", "Pancreas"),
             ],
-            "tint": "amber",
         },
         {
             "key": "muscular",
             "atlas_model": "muscular",
             "name": "Muscular",
-            "tag": "Full-body musculature",
             "description": "Review superficial and deep skeletal muscle groups mapped across the trunk and limbs.",
             "parts": sys_totals.get("muscular", 0),
             "image": "learning/thumbs/muscular.webp",
-            "sub_links": [("muscular", "Full muscular layer")],
-            "tint": "coral",
+            "sub_links": [("muscular", "Muscles")],
         },
     ]
 
@@ -147,7 +129,7 @@ def home(request):
         simulations.filter(public_sample=True).only("title").order_by("pk").first()
     )
 
-    # Public-sample MCQs for Section G interactive preview (never leak private-course questions)
+    # Public-sample MCQs for the interactive preview (never leak private-course questions)
     sample_mcq_qs = list(
         Question.objects.filter(
             lesson__published=True,
@@ -235,9 +217,7 @@ def home(request):
         request,
         "learning/home.html",
         {
-            "featured_models": featured_models,
             "counts": counts,
-            "preview": preview_data(featured_keys),
             "foundations": foundations,
             "sample": sample,
             "topic_count": len(TOPICS),

@@ -24,13 +24,13 @@
 .organ-view {
   position: relative;
   overflow: hidden;
-  border: 1px solid #cde3e1;
+  border: 1px solid var(--accent-border);
   border-radius: 20px;
   background: radial-gradient(
     ellipse at 50% 44%,
     #fff 6%,
-    #ecf6f4 70%,
-    #e0efec
+    #fff4e9 70%,
+    #ffe5cb
   );
   height: clamp(476px, 46vw, 590px);
 }
@@ -45,7 +45,7 @@
   cursor: grabbing;
 }
 .organ-view canvas:focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--accent-strong);
   outline-offset: -4px;
 }
 .organ-badge {
@@ -87,13 +87,13 @@
   min-width: 44px;
   background: white;
   color: var(--ink);
-  border: 1px solid #ccdfdd;
-  box-shadow: 0 3px 10px #1435350c;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 3px 10px #42280f0c;
 }
 .organ-controls button:hover,
 .organ-controls [aria-pressed="true"] {
-  background: #00685f;
-  color: white;
+  background: var(--accent);
+  color: var(--ink);
 }
 .organ-controls button:disabled {
   opacity: 0.55;
@@ -125,19 +125,19 @@
 }
 .organ-parts button span:first-child {
   font-size: 13px;
-  color: var(--green);
+  color: var(--accent-ink);
 }
 .organ-parts button:hover {
-  border-color: var(--green);
+  border-color: var(--accent-strong);
 }
 .organ-parts button[aria-pressed="true"] {
-  background: #e7f8f4;
-  border-color: var(--green);
-  box-shadow: inset 0 0 0 0.5px var(--green);
+  background: var(--accent-selected);
+  border-color: var(--accent-strong);
+  box-shadow: inset 0 0 0 0.5px var(--accent-ink);
 }
 .organ-parts small {
   display: block;
-  color: #466573;
+  color: var(--muted);
   font-weight: 500;
   font-size: 12px;
 }
@@ -145,7 +145,7 @@
 .organ-credit p,
 #controls-hint {
   font-size: 14px;
-  color: #445e69;
+  color: var(--body);
 }
 .organ-side h3 {
   margin: 10px 0 0;

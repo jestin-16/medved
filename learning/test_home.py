@@ -7,18 +7,17 @@ from .models import Course, Lesson, Simulation
 
 
 class LandingTests(TestCase):
-    def test_public_preview_has_only_featured_geometry_and_fallback_links(self):
+    def test_public_home_links_to_atlas_without_loading_a_model(self):
         page = self.client.get(reverse("home"))
-        manifest = page.context["preview"]
-        self.assertEqual(list(manifest["studies"]), ["heart", "brain", "skull"])
-        self.assertEqual(
-            set(manifest["parts"]),
-            {i for ids in manifest["studies"].values() for i in ids},
-        )
+        self.assertContains(page, "Human anatomy")
+        self.assertContains(page, "Explore 3D atlas")
+        self.assertContains(page, reverse("library"))
+        self.assertNotContains(page, "<canvas")
+        self.assertNotContains(page, "preview-manifest")
+        self.assertNotContains(page, "posters/")
         self.assertEqual(page.context["topic_count"], len(TOPICS))
-        for key in manifest["studies"]:
+        for key in ("heart", "brain", "skull"):
             self.assertContains(page, f"{reverse('atlas')}?model={key}")
-            self.assertContains(page, f"posters/{key}.webp")
         self.assertContains(page, reverse("signup"))
         self.assertContains(page, reverse("signup_faculty"))
         self.assertContains(page, reverse("practice"))

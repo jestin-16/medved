@@ -17,8 +17,8 @@ def pwa_manifest(request):
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#fbfdfc",
-        "theme_color": "#007e75",
+        "background_color": "#fffcf8",
+        "theme_color": "#ffad65",
         "icons": [
             {
                 "src": "/static/learning/mark.svg",
@@ -91,7 +91,8 @@ self.addEventListener('fetch', (event) => {
 
   if (url.pathname.startsWith('/static/')) {
     const isCodeAsset = url.pathname.endsWith('.css') || url.pathname.endsWith('.js');
-    if (isCodeAsset && !url.pathname.startsWith('/static/learning/viewer.shared-')) {
+    const isBrandIcon = url.pathname === '/static/learning/mark.svg';
+    if (isBrandIcon || (isCodeAsset && !url.pathname.startsWith('/static/learning/viewer.shared-'))) {
       event.respondWith(
         // Revalidate stable entry URLs before using the offline copy.
         fetch(req, { cache: 'no-cache' })

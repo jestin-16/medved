@@ -104,7 +104,11 @@ reading_lessons = [
     Lesson.objects.create(course=course, title=f"Reading {i}", body="Synthetic note.", published=True).pk
     for i in range(1, 56)
 ]
-print("SEED_JSON=" + json.dumps({"lesson_id": lesson.pk, "course_id": course.pk, "reading_ids": reading_lessons}))
+sim = course.simulations.create(title="Practice chart", overview="Fictional", published=True)
+step = sim.steps.create(title="Start", prompt="Choose", chart_tabs={"history":"First note","labs":"Second note"})
+end = sim.steps.create(title="End", step_order=2, prompt="Done", is_terminal=True)
+step.choices.create(label="Continue", feedback="Finished", next_step=end, points=1)
+print("SEED_JSON=" + json.dumps({"sim_id":sim.pk, "lesson_id": lesson.pk, "course_id": course.pk, "reading_ids": reading_lessons}))
 `,
   );
   const seedLine = seedOut.split("\n").find((l) => l.startsWith("SEED_JSON="));
@@ -139,7 +143,7 @@ open(r"${PNG_PATH}", "wb").write(png)
     browser.requests.length = 0;
     await browser.goto(`${BASE_URL}${route}`, 400);
     const bad = browser.requests.filter((u) =>
-      /(spotter|charts|pathway|microscopy)\.bundle\.js/.test(u),
+      /(spotter|charts|pathway|microscopy|calculators)\.bundle\.js/.test(u),
     );
     assert.deepEqual(bad, [], `Unrelated route ${route} unexpectedly loaded widget bundle(s): ${bad}`);
   }
@@ -321,9 +325,50 @@ print("QIDS_JSON=" + json.dumps({"q1": q1.pk, "q2": q2.pk}))
   await browser.goto(`${BASE_URL}/dashboard/faculty/lessons/${SEED.lesson_id}/questions/`, 400);
   await browser.screenshot(path.join(SHOTS_DIR, "e2e-faculty-questions.png"));
 
+  // Publish a short written exercise through the faculty form.
+  const authorUrl = `${BASE_URL}/dashboard/faculty/lessons/${SEED.lesson_id}/assignment/`;
+  const assignmentUrl = `${BASE_URL}/lessons/${SEED.lesson_id}/assignment/`;
+  assert.ok(await browser.evalJs(`!!document.querySelector('a[href="' + new URL('${authorUrl}').pathname + '"]')`));
+  await browser.goto(authorUrl);
+  await browser.evalJs(`(() => {
+    document.querySelector('#id_kind').value = 'reflection';
+    document.querySelector('#id_prompt').value = 'Reflect on this simulated case';
+    document.querySelector('#id_criteria').value = 'Reasoning\\nClarity';
+    document.querySelector('#id_prompt').form.requestSubmit();
+  })()`);
+  await new Promise(r=>setTimeout(r,500));
+  assert.match(await browser.evalJs('document.body.innerText'), /Current version/);
+
   // Learner 1 logs in, takes quiz (Q1 right = D, Q2 wrong = A), views result, bookmarks AN1.1
   await logout();
   await login("e2e_learner1", "synth-pass-not-real");
+  await browser.setViewport(390,844);
+  await browser.goto(`${BASE_URL}/simulations/${SEED.sim_id}/play/`);
+  const tabCheck = await browser.evalJs(`(() => {
+    const chart = document.querySelector('.case-chart');
+    const first = chart.querySelector('[role="tab"]');
+    first.focus();
+    first.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}));
+    const selected = document.activeElement.getAttribute('aria-controls');
+    const active = chart.querySelector('[role="tabpanel"]:not([hidden])').innerText;
+    document.activeElement.dispatchEvent(new KeyboardEvent("keydown",{key:"Home",bubbles:true}));
+    return {selected,active,home:document.activeElement === first, fits:document.documentElement.scrollWidth <= innerWidth+1};
+  })()`);
+  assert.equal(tabCheck.selected, "chart-labs");
+  assert.match(tabCheck.active, /Second note/);
+  assert.ok(tabCheck.home && tabCheck.fits);
+  await browser.screenshotSelector('.case-chart',path.join(SHOTS_DIR,"e2e-chart-mobile.png"));
+  await browser.goto(assignmentUrl);
+  assert.ok(await browser.evalJs("document.documentElement.scrollWidth <= window.innerWidth + 1"));
+  await browser.screenshot(path.join(SHOTS_DIR, "e2e-assignment-mobile.png"));
+  await browser.evalJs(`(() => {
+    const response = document.querySelector('#id_response');
+    response.value = 'Synthetic reflection for review';
+    response.form.requestSubmit();
+  })()`);
+  await new Promise(r=>setTimeout(r,500));
+  assert.match(await browser.evalJs('document.body.innerText'), /Awaiting faculty review/);
+  await browser.setViewport(1440,900);
   await browser.goto(`${BASE_URL}/lessons/${SEED.lesson_id}/quiz/`, 500);
   await browser.screenshot(path.join(SHOTS_DIR, "e2e-quiz-desktop.png"));
   await browser.evalJs(`(() => {
@@ -377,9 +422,25 @@ q.explanation = "Edited explanation!"
 q.save()
 `);
 
+  await browser.goto(authorUrl);
+  const reviewUrl = await browser.evalJs("document.querySelector('.question-item a').href");
+  await browser.goto(reviewUrl);
+  assert.match(await browser.evalJs('document.body.innerText'), /Synthetic reflection for review/);
+  await browser.screenshot(path.join(SHOTS_DIR, "e2e-assignment-review.png"));
+  await browser.evalJs(`(() => {
+    document.querySelectorAll('input[name^="mark_"]').forEach(input=>input.value=3);
+    const feedback = document.querySelector('#id_feedback');
+    feedback.value = 'Synthetic instructor comments';
+    feedback.form.requestSubmit();
+  })()`);
+  await new Promise(r=>setTimeout(r,500));
+  assert.match(await browser.evalJs('document.body.innerText'), /Synthetic instructor comments/);
+
   // Learner 1 reloads historical result -> STILL shows original prompt, D, rationale, score 1 of 2!
   await logout();
   await login("e2e_learner1", "synth-pass-not-real");
+  await browser.goto(assignmentUrl);
+  assert.match(await browser.evalJs('document.body.innerText'), /Synthetic instructor comments/);
   await browser.goto(resultUrl, 400);
   const afterEditText = await browser.evalJs(`document.body.innerText`);
   assert.match(afterEditText, /1 of 2 correct/);
@@ -397,6 +458,9 @@ q.save()
     const rFac = await fetch('/dashboard/faculty/questions/${qIds.q1}/edit/');
     return { rLesson: rLesson.status, rImg: rImg.status, rRes: rRes.status, rFac: rFac.status };
   })()`);
+  for (const url of [reviewUrl,assignmentUrl]) {
+    assert.equal(await browser.evalJs(`fetch('${url}').then(r=>r.status)`),404);
+  }
   assert.equal(denied.rLesson, 404);
   assert.equal(denied.rImg, 404);
   assert.equal(denied.rRes, 404);
@@ -406,7 +470,7 @@ q.save()
   await browser.goto(`${BASE_URL}/dashboard/student/revision/`, 300);
   assert.match(await browser.evalJs(`document.body.innerText`), /Nothing due for revision/);
 
-  console.log("PASS: e2e_browser.test.mjs (SW, 401, 50/5 split, dup skip, account switch purge, profile form, widget isolation, instructor->learner immutable result, unauthorized denied)");
+  console.log("PASS: e2e_browser.test.mjs (SW, 401, 50/5 split, dup skip, account switch purge, profile form, widget isolation, instructor->learner immutable result, manual review, unauthorized denied)");
 } finally {
   if (browser) await browser.close();
   if (serverProc) serverProc.kill("SIGTERM");

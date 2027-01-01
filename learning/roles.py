@@ -135,6 +135,8 @@ def user_can_access_next(user, next_url):
         "faculty_course_lesson_create",
         "faculty_lesson_edit",
         "faculty_lesson_questions",
+        "faculty_lesson_rubric",
+        "faculty_lesson_review",
         "faculty_question_edit",
         "faculty_question_delete",
         "faculty_resources",
@@ -155,7 +157,7 @@ def user_can_access_next(user, next_url):
             return False
         if "pk" in match.kwargs and not is_admin_user(user):
             pk = match.kwargs["pk"]
-            if name in {"faculty_lesson_edit", "faculty_lesson_questions"}:
+            if name in {"faculty_lesson_edit", "faculty_lesson_questions", "faculty_lesson_rubric", "faculty_lesson_review"}:
                 return Lesson.objects.filter(pk=pk, course__instructor=user).exists()
             if name in {"faculty_question_edit", "faculty_question_delete"}:
                 return Question.objects.filter(

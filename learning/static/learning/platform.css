@@ -5,11 +5,6 @@
   font-display: swap;
 }
 :root {
-  --ink: #162c3b;
-  --muted: #5f7081;
-  --green: #007e75;
-  --mint: #e1f5f1;
-  --line: #e0e7eb;
   --shell: 70px;
 }
 body,
@@ -18,9 +13,6 @@ input,
 select,
 .button {
   font-family: Inter, sans-serif;
-}
-body {
-  background: #fff;
 }
 button,
 .button {
@@ -90,7 +82,7 @@ nav {
 .login {
   gap: 9px;
   font-size: 14px;
-  color: var(--muted);
+  color: var(--body);
   font-weight: 550;
 }
 .links a {
@@ -113,8 +105,8 @@ nav {
 .page-student_dashboard .courseNav,
 .page-faculty_dashboard .courseNav,
 .page-admin_dashboard .courseNav {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--accent-ink);
+  border-color: var(--accent-strong);
 }
 .login {
   color: var(--ink);
@@ -184,11 +176,11 @@ aside {
 .ic[aria-pressed="true"],
 .part:hover,
 .credits:hover {
-  color: var(--green);
-  background: var(--mint);
+  color: var(--accent-ink);
+  background: var(--accent-selected);
 }
 .ic[aria-pressed="true"] i {
-  background: var(--green);
+  background: var(--accent-ink);
   mask-image: url(icons/bookmark.svg);
 }
 #spin[aria-pressed="true"] i {
@@ -200,15 +192,15 @@ aside {
 }
 .search {
   border-radius: 9px;
-  border: 1px solid #dce3e8;
-  color: #84919f;
+  border: 1px solid var(--line);
+  color: #78695d;
   padding: 0 11px;
   gap: 9px;
   margin: 17px 0 15px;
-  background: #fbfcfd;
+  background: var(--page);
 }
 .search:focus-within {
-  outline: 2px solid #009e90;
+  outline: 2px solid var(--accent-strong);
 }
 .search input {
   width: 100%;
@@ -231,7 +223,7 @@ kbd {
   background: white;
 }
 .switch {
-  background: #eff3f6;
+  background: var(--subtle);
   padding: 4px;
   border-radius: 9px;
 }
@@ -245,13 +237,13 @@ kbd {
 .switch [aria-pressed="true"] {
   background: white;
   color: var(--ink);
-  box-shadow: 0 1px 4px #162e401c;
+  box-shadow: 0 1px 4px #42280f1c;
 }
 #models,
 .details {
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #dbe3e8 transparent;
+  scrollbar-color: var(--line) transparent;
 }
 #models {
   flex: 1;
@@ -274,12 +266,12 @@ kbd {
 }
 .model:hover,
 .choice:hover {
-  background: #f3f7f8;
+  background: var(--subtle);
   color: var(--ink);
 }
 .model[aria-current="true"] {
-  color: #006d63;
-  background: var(--mint);
+  color: var(--accent-ink);
+  background: var(--accent-selected);
 }
 .model img {
   width: 48px;
@@ -289,10 +281,10 @@ kbd {
 .model i:last-child {
   margin-left: auto;
   width: 15px;
-  color: #97a7b3;
+  color: #968476;
 }
 .model[aria-current="true"] i {
-  color: var(--green);
+  color: var(--accent-ink);
 }
 .model small {
   display: block;
@@ -317,9 +309,9 @@ kbd {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle, #fbfdfe90, #e7eff6a6),
-    radial-gradient(circle, #c3d4df 0.8px, transparent 1px) 0 0/21px 21px,
-    #f1f6fa;
+    radial-gradient(circle, #fffefa90, #ffead6a6),
+    radial-gradient(circle, #d9b797 0.8px, transparent 1px) 0 0/21px 21px,
+    #fff7ef;
   isolation: isolate;
 }
 .stage.expanded {
@@ -362,10 +354,10 @@ kbd {
 #status,
 .annotation span {
   box-shadow:
-    0 2px 5px #233e5010,
-    0 0 0 1px #294b6214;
+    0 2px 5px #42280f10,
+    0 0 0 1px #42280f14;
   background: white;
-  color: #31485a;
+  color: var(--body);
 }
 .view {
   padding: 0 13px;
@@ -397,9 +389,9 @@ label.view i:last-child {
 }
 button.view:hover,
 .view[aria-pressed="true"] {
-  background: #f2fffc;
-  color: #007e72;
-  box-shadow: 0 0 0 1px #8ccfc6;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 1px var(--accent-border);
 }
 .tools,
 .hint,
@@ -413,8 +405,8 @@ button.view:hover,
   border-radius: 14px;
   padding: 6px 9px;
   box-shadow:
-    0 3px 16px #354c6217,
-    0 0 0 1px #294b6214;
+    0 3px 16px #42280f17,
+    0 0 0 1px #42280f14;
 }
 .tools .ic {
   width: 39px;
@@ -428,13 +420,13 @@ button.view:hover,
 .tools b {
   height: 19px;
   width: 1px;
-  background: #dbe3e7;
+  background: var(--line);
   margin: 0 5px;
 }
 .hint {
   bottom: 17px;
   font-size: 12px;
-  color: #5f7385;
+  color: var(--muted);
   white-space: nowrap;
 }
 .hint span {
@@ -465,14 +457,15 @@ button.view:hover,
   overflow-wrap: anywhere;
 }
 .annotation:hover span {
-  background: var(--green);
-  color: white;
+  background: var(--accent);
+  color: var(--ink);
 }
 .annotation b {
   position: absolute;
   height: 1px;
   top: 50%;
-  background: #526f80;
+  background: var(--muted);
+  box-shadow: 0 0 0 0.5px #ffffffa6;
   transform-origin: left;
   pointer-events: none;
 }
@@ -481,12 +474,12 @@ button.view:hover,
   position: absolute;
   right: -5px;
   top: -4px;
-  background: #008b80;
+  background: var(--accent-hover);
   width: 7px;
   height: 7px;
   border-radius: 50%;
   border: 2px solid #fff;
-  box-shadow: 0 0 0 1px #1d445d59;
+  box-shadow: 0 0 0 1px #42280f59;
 }
 .details {
   padding: 25px clamp(20px, 2vw, 34px);
@@ -497,7 +490,7 @@ button.view:hover,
 .kicker {
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 11px;
 }
@@ -536,13 +529,13 @@ button.view:hover,
   padding: 10px 0;
 }
 .tabs button[aria-pressed="true"] {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--accent-ink);
+  border-color: var(--accent-strong);
 }
 .details p {
   font-size: 14px;
   line-height: 1.75;
-  color: #4d6071;
+  color: var(--body);
 }
 .loc {
   padding: 17px 0;
@@ -557,22 +550,22 @@ button.view:hover,
 }
 .loc i {
   width: 16px;
-  color: #607684;
+  color: var(--muted);
 }
 .tip {
   border-radius: 12px;
-  background: #eff8f7;
+  background: var(--accent-soft);
   padding: 16px;
   margin: 12px 0 20px;
 }
 .tip b {
   gap: 8px;
   font-size: 14px;
-  color: #08736b;
+  color: var(--accent-ink);
 }
 .tip p {
   font-size: 13px;
-  color: #365961;
+  color: var(--body);
   line-height: 1.65;
   margin: 9px 0 0;
 }
@@ -605,7 +598,7 @@ button.view:hover,
 }
 #picked {
   border-radius: 10px;
-  background: #eff7fa;
+  background: var(--accent-soft);
   padding: 14px;
   margin: 15px 0;
 }
@@ -633,19 +626,19 @@ dialog .ic {
   margin: 8px 0;
 }
 .layerList input {
-  accent-color: var(--green);
+  accent-color: var(--accent-ink);
   margin-right: 10px;
 }
 dialog {
   width: min(510px, 90%);
   border: 0;
-  box-shadow: 0 10px 60px #20354833;
+  box-shadow: 0 10px 60px #35251533;
   border-radius: 18px;
   padding: 30px;
   color: var(--ink);
 }
 dialog::backdrop {
-  background: #15344055;
+  background: #35251555;
 }
 .mobile-tabs,
 .fallback .tools,
@@ -678,7 +671,7 @@ dialog::backdrop {
 }
 .course-banner,
 .practice {
-  background: #f0f7f8;
+  background: var(--accent-soft);
   border-radius: 18px;
   overflow: hidden;
 }
@@ -707,7 +700,7 @@ dialog::backdrop {
 }
 .guides a:hover,
 .model:hover {
-  border-color: var(--green);
+  border-color: var(--accent-strong);
 }
 .guides img {
   height: 116px;
@@ -736,7 +729,7 @@ dialog::backdrop {
 }
 .choice {
   background: #fff;
-  border: 1px solid #cddcdd;
+  border: 1px solid var(--line-strong);
   color: var(--ink);
   margin: 14px 0;
   gap: 18px;
@@ -746,8 +739,8 @@ dialog::backdrop {
 .choice span {
   padding: 4px 11px;
   border-radius: 6px;
-  background: #e2f4f0;
-  color: var(--green);
+  background: var(--accent-selected);
+  color: var(--accent-ink);
 }
 .page-practice .paper form {
   margin-top: 20px;
@@ -807,8 +800,8 @@ dialog::backdrop {
     padding: 14px 4px;
   }
   .mobile-tabs [aria-pressed="true"] {
-    background: #e6f7f5;
-    color: var(--green);
+    background: var(--accent-selected);
+    color: var(--accent-ink);
     border-radius: 0;
   }
   .links a {
@@ -950,7 +943,7 @@ dialog::backdrop {
   cursor: pointer;
 }
 .layerList label:has(input:checked) {
-  color: var(--green);
+  color: var(--accent-ink);
   font-weight: 600;
 }
 #models .empty {
@@ -962,7 +955,7 @@ dialog::backdrop {
 
 /* Focus & Accessibility */
 :focus-visible {
-  outline: 2.5px solid #007e75;
+  outline: 2.5px solid var(--accent-strong);
   outline-offset: 2px;
 }
 .skip-link {
@@ -1000,8 +993,8 @@ dialog::backdrop {
   border: 1px solid var(--line);
 }
 .nav-toggle:hover {
-  background: var(--mint);
-  color: var(--green);
+  background: var(--accent-selected);
+  color: var(--accent-ink);
 }
 
 @media (max-width: 760px) {
@@ -1037,7 +1030,7 @@ dialog::backdrop {
     border-bottom: 1px solid var(--line);
     padding: 8px 16px 14px;
     gap: 2px;
-    box-shadow: 0 12px 24px rgba(16, 47, 65, 0.08);
+    box-shadow: 0 12px 24px rgba(53, 37, 21, 0.08);
     z-index: 40;
   }
   .site-header nav.nav-open .links {
@@ -1063,15 +1056,15 @@ dialog::backdrop {
   .page-student_dashboard .courseNav,
   .page-faculty_dashboard .courseNav,
   .page-admin_dashboard .courseNav {
-    background: var(--mint);
-    color: #00615a;
+    background: var(--accent-selected);
+    color: var(--accent-ink);
   }
 }
 
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--line);
-  background: #f6fafb;
+  background: var(--subtle);
   padding: 40px 0 44px;
   margin-top: 48px;
   font-size: 14px;
@@ -1116,7 +1109,7 @@ dialog::backdrop {
   font-weight: 500;
 }
 .footer-cols a:hover {
-  color: var(--green);
+  color: var(--accent-ink);
   text-decoration: underline;
 }
 .footer-credits {
@@ -1141,13 +1134,13 @@ dialog::backdrop {
 
 /* Buttons */
 .button.secondary {
-  background: #e7f4f2;
-  color: #005b54;
-  border: 1px solid #b5dcd7;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
   gap: 10px;
 }
 .button.secondary:hover {
-  background: #d6ece9;
+  background: var(--accent-selected);
 }
 .button.ghost {
   background: #fff;
@@ -1156,8 +1149,8 @@ dialog::backdrop {
   gap: 10px;
 }
 .button.ghost:hover {
-  background: #f3f7f8;
-  border-color: #b8c8d0;
+  background: var(--subtle);
+  border-color: var(--line-strong);
 }
 
 .card-kicker {
@@ -1165,7 +1158,7 @@ dialog::backdrop {
   text-transform: uppercase;
   letter-spacing: 1.4px;
   font-weight: 700;
-  color: var(--green);
+  color: var(--accent-ink);
 }
 .muted-text {
   color: var(--muted);
@@ -1203,8 +1196,8 @@ dialog::backdrop {
   white-space: nowrap;
 }
 .account-pill:hover {
-  background: #eff9f5;
-  border-color: #b4dbd5;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 .account-pill i {
   width: 15px;
@@ -1218,9 +1211,9 @@ dialog::backdrop {
 .flash {
   padding: 12px 16px;
   border-radius: 10px;
-  border: 1px solid #b5dcd7;
-  background: #eef9f7;
-  color: #0e4a47;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--body);
   font-size: 14px;
   font-weight: 500;
 }
@@ -1273,7 +1266,7 @@ dialog::backdrop {
 .loginform textarea,
 .loginform select,
 .form-control {
-  border: 1px solid #a4c5c1;
+  border: 1px solid var(--field-border);
   padding: 10px;
   font: inherit;
   border-radius: 8px;
@@ -1300,7 +1293,7 @@ dialog::backdrop {
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 20px;
-  background: #f9fcfc;
+  background: var(--page);
 }
 .status-banner {
   margin: 18px 0 24px;
@@ -1317,8 +1310,8 @@ dialog::backdrop {
   border-color: #ecd8a6;
 }
 .status-approved {
-  background: #eef9f6;
-  border-color: #b4dbd4;
+  background: var(--success-bg);
+  border-color: var(--success-border);
 }
 .status-declined,
 .status-revoked {
@@ -1348,7 +1341,7 @@ dialog::backdrop {
   vertical-align: top;
 }
 .data-table th {
-  background: #f5f9fa;
+  background: var(--subtle);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -1363,7 +1356,7 @@ dialog::backdrop {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  background: #eef3f5;
+  background: var(--subtle);
   color: var(--ink);
 }
 .pill-pending {
@@ -1373,8 +1366,8 @@ dialog::backdrop {
 .pill-approved,
 .pill-completed,
 .pill-published {
-  background: #e1f5f1;
-  color: #00665d;
+  background: var(--success-bg);
+  color: var(--success);
 }
 .pill-declined,
 .pill-revoked {
@@ -1439,12 +1432,12 @@ dialog::backdrop {
   height: 17px;
 }
 .dash-links a:hover {
-  background: #f3f7f8;
+  background: var(--subtle);
   color: var(--ink);
 }
 .dash-links a.active {
-  background: var(--mint);
-  color: #00615a;
+  background: var(--accent-selected);
+  color: var(--accent-ink);
 }
 .dash-sep {
   border: 0;
@@ -1504,8 +1497,8 @@ dialog::backdrop {
   font-size: 18px;
 }
 .hero-dash-card {
-  background: linear-gradient(135deg, #f4fbf9 0%, #ffffff 70%);
-  border-color: #bfe0dc;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #ffffff 70%);
+  border-color: var(--accent-border);
 }
 .dash-grid-2 {
   display: grid;
@@ -1522,7 +1515,7 @@ dialog::backdrop {
   border: 1px solid var(--line);
   border-radius: 13px;
   padding: 14px 16px;
-  background: #fafcfd;
+  background: var(--page);
 }
 .stat-box span {
   display: block;
@@ -1553,14 +1546,14 @@ dialog::backdrop {
 }
 .progress-bar {
   height: 8px;
-  background: #e9f0f2;
+  background: var(--line);
   border-radius: 999px;
   overflow: hidden;
 }
 .progress-bar span {
   display: block;
   height: 100%;
-  background: var(--green);
+  background: var(--accent-strong);
   border-radius: 999px;
 }
 .lesson-list {
@@ -1666,10 +1659,10 @@ dialog::backdrop {
   width: 38px;
   height: 38px;
   border-radius: 8px;
-  background: #f2f7f8;
+  background: var(--subtle);
   display: grid;
   place-items: center;
-  color: var(--green);
+  color: var(--accent-ink);
   flex: none;
 }
 .saved-link small {
@@ -1683,6 +1676,7 @@ dialog::backdrop {
   color: var(--muted);
 }
 .button.danger {
+  color: white;
   background: #b93622;
 }
 .button.danger:hover {
@@ -1714,7 +1708,7 @@ dialog::backdrop {
   flex-wrap: wrap;
 }
 .inline-search input {
-  border: 1px solid #a4c5c1;
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   padding: 8px 12px;
   font: inherit;
@@ -1729,7 +1723,7 @@ dialog::backdrop {
 .form-card input[type="url"],
 .form-card select,
 .form-card textarea {
-  border: 1px solid #a4c5c1;
+  border: 1px solid var(--field-border);
   padding: 10px;
   font: inherit;
   border-radius: 8px;
@@ -1746,7 +1740,7 @@ dialog::backdrop {
   border-top: 1px solid var(--line);
 }
 .course-settings-form select {
-  border: 1px solid #a4c5c1;
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   padding: 7px 10px;
   font: inherit;
@@ -1763,7 +1757,7 @@ dialog::backdrop {
 }
 .checkbox-inline input {
   width: auto !important;
-  accent-color: var(--green);
+  accent-color: var(--accent-ink);
 }
 .mini-lessons-admin {
   margin-top: 14px;
@@ -1809,7 +1803,7 @@ dialog::backdrop {
   font-size: 14px;
 }
 .option-preview li.is-correct {
-  color: #00665d;
+  color: var(--success);
   font-weight: 600;
 }
 .report-paper {
@@ -1825,7 +1819,7 @@ dialog::backdrop {
 }
 .library-filter select,
 .library-filter input[type="search"] {
-  border: 1px solid #a4c5c1;
+  border: 1px solid var(--field-border);
   border-radius: 9px;
   padding: 9px 12px;
   font: inherit;
@@ -1873,8 +1867,8 @@ dialog::backdrop {
   margin: 14px 0;
 }
 .vital-chip {
-  border: 1px solid #bfd8d5;
-  background: #f2faf8;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
   border-radius: 10px;
   padding: 8px 14px;
 }
@@ -1911,11 +1905,11 @@ dialog::backdrop {
   padding: 14px 16px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: #fafcfd;
+  background: var(--page);
 }
 .chat-user {
-  background: #eff9f6;
-  border-color: #bfe0dc;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 .chat-body p:last-child {
   margin-bottom: 0;
@@ -2028,7 +2022,7 @@ dialog::backdrop {
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
-  color: #364b59;
+  color: var(--body);
 }
 .sim-vitals-strip {
   display: flex;
@@ -2041,13 +2035,13 @@ dialog::backdrop {
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #f2f7f8;
-  border: 1px solid #dce6e9;
+  background: var(--subtle);
+  border: 1px solid var(--line);
   font-size: 12.5px;
   color: var(--ink);
 }
 .sim-vital-chip span {
-  color: var(--green);
+  color: var(--accent-ink);
   font-weight: 650;
 }
 .sim-choice-list {
@@ -2064,17 +2058,17 @@ dialog::backdrop {
   gap: 16px;
   padding: 14px 16px;
   border-radius: 11px;
-  background: #fafcfd;
+  background: var(--page);
   border: 1px solid var(--line);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .sim-choice-row:hover {
-  border-color: #c5d6d9;
+  border-color: var(--line-strong);
 }
 .sim-choice-row.is-optimal {
-  background: #f4fbf9;
-  border-color: #bfe2dc;
-  border-left: 3px solid var(--green);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  border-left: 3px solid var(--success);
 }
 .sim-choice-body {
   min-width: 0;
@@ -2107,19 +2101,19 @@ dialog::backdrop {
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  background: #edf2f5;
-  color: #425664;
+  background: var(--subtle);
+  color: var(--body);
   white-space: nowrap;
 }
 .sim-meta-pill.is-optimal {
-  background: #daf2ec;
-  color: #00665d;
+  background: var(--success-bg);
+  color: var(--success);
 }
 .sim-choice-feedback {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.5;
-  color: #556978;
+  color: var(--muted);
 }
 .sim-choice-actions {
   display: flex;
@@ -2142,31 +2136,31 @@ dialog::backdrop {
   gap: 7px;
   padding: 6px 12px;
   border-radius: 8px;
-  border: 1px dashed #9dc4be;
-  color: var(--green);
+  border: 1px dashed var(--field-border);
+  color: var(--accent-ink);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   list-style: none;
-  background: #f8fcfb;
+  background: var(--accent-soft);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 .sim-add-choice > summary::-webkit-details-marker {
   display: none;
 }
 .sim-add-choice > summary:hover {
-  background: #eaf7f4;
-  border-color: var(--green);
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
 }
 .sim-add-choice[open] > summary {
   margin-bottom: 12px;
   border-style: solid;
-  background: #eaf7f4;
+  background: var(--accent-soft);
 }
 .flash-success {
-  background: #eef9f6;
-  border-color: #b4dbd4;
-  color: #005b53;
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
 }
 .button[disabled],
 button[disabled] {
@@ -2177,14 +2171,14 @@ button[disabled] {
   width: 100%;
   box-sizing: border-box;
   padding: 10px 12px;
-  border: 1px solid #d4dde3;
+  border: 1px solid var(--field-border);
   border-radius: 9px;
   font-size: 14px;
   color: var(--ink);
   background: #fff;
 }
 .form-card input[type="number"]:focus {
-  outline: 2px solid #009e90;
+  outline: 2px solid var(--accent-strong);
   border-color: transparent;
 }
 @media (max-width: 680px) {
@@ -2203,13 +2197,13 @@ button[disabled] {
   display: block;
   margin: 12px 0;
   padding: 12px 14px;
-  border: 1px solid #bcded9;
+  border: 1px solid var(--accent-border);
   border-radius: 12px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.45;
   text-decoration: none;
-  color: #006961;
+  color: var(--accent-ink);
 }
 .study-jump small {
   display: block;
@@ -2219,8 +2213,14 @@ button[disabled] {
   color: var(--muted);
   margin-bottom: 4px;
 }
-.study-jump:hover, .study-jump:focus-visible { background: var(--mint); }
+.study-jump:hover, .study-jump:focus-visible { background: var(--accent-selected); }
 .page-kerala_map .libNav, .page-kerala_stage .libNav, .page-organ_study .libNav {
-  color: var(--green);
-  box-shadow: inset 0 -3px var(--green);
+  color: var(--accent-ink);
+  box-shadow: inset 0 -3px var(--accent-strong);
 }
+
+.case-chart { margin-block: 18px; overflow-wrap: anywhere; }
+.case-chart summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+.case-chart [role="tablist"] { flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+.case-chart [role="tab"] { min-height: 44px; }
+.case-chart [role="tabpanel"] { padding: 4px 8px; }

@@ -21,6 +21,9 @@
 <div class="dash-grid-2">
   <section class="dash-card">
     <h2>Build a practice set</h2>
+    {% if query or competencies.has_other_pages %}
+      {% include "learning/competency_search.html" with page=competencies %}
+    {% endif %}
     <form method="post">
       {% csrf_token %}
       <div class="field-row">

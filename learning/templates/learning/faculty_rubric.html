@@ -1,0 +1,44 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Written assignment · {{ lesson.title }}{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">{{ lesson.title }} · Faculty review</div>
+    <h1>Written assignment</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_lesson_questions' lesson.pk %}">Back to questions</a>
+</div>
+<section class="dash-card">
+  <h2>Student responses</h2>
+  {% for item in page %}
+    <div class="question-item">
+      <strong>{{ item.student.get_username }}</strong> · {{ item.rubric.get_kind_display }} · Version {{ item.rubric_id }}
+      <p>{{ item.submitted_at }}</p>
+      <a class="button secondary" href="{% url 'faculty_lesson_review' lesson.pk item.pk %}">
+        {% if item.reviewed_at %}View feedback{% else %}Review response{% endif %}
+      </a>
+    </div>
+  {% empty %}
+    <p>Responses will appear here after students submit their work.</p>
+  {% endfor %}
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+</section>
+<section class="dash-card form-card">
+  <h2>{% if current %}Current version {{ current.pk }}{% else %}Create an assignment{% endif %}</h2>
+  <p>Use fictional cases only. Each version allows one response per learner. Saving a new version keeps earlier responses and feedback.</p>
+  {% if not lesson.published %}<p>Students can access this assignment once the lesson is published.</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Save {% if current %}new version{% else %}assignment{% endif %}</button>
+  </form>
+  {% if current %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="version" value="{{ current.pk }}">
+      <button class="button ghost" name="action" value="close">Close submissions</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

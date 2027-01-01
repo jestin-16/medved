@@ -19,7 +19,7 @@ uv pip install -r requirements.txt
 
 The bundled JS, fonts, icons and model files are ready to serve. The viewer needs a modern browser with WebGL 2 and gzip stream support. The 16 study views include static previews for browsers without WebGL. The local server must stay running.
 
-- Open [MEDVED Home](http://127.0.0.1:8000/) for the public overview, featured 3D previews (heart, brain, skull), featured course, sample lesson and account entry points. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
+- Open [MEDVED Home](http://127.0.0.1:8000/) for the public overview, body system links to the 3D atlas, featured course, sample lesson and account entry points. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
 - Open the [Kerala curriculum map](http://127.0.0.1:8000/library/kerala/) to browse selected KUHS programmes. B.Sc. Nursing Semester 1 includes ten ANAT 105 practice lessons with guided 3D exploration and 30 questions. Sign in and enrol to save progress. These independent samples await faculty review. See the [sources, study periods and upgrade notes](docs/KERALA_CURRICULUM.md).
 - Open [3D Atlas](http://127.0.0.1:8000/atlas/). Press `/` to search names, FMA concepts or FJ mesh IDs. Drag to orbit, right-drag to pan, and scroll or pinch to zoom. Use the camera menu for standard directions. Select a mesh or label to inspect it, or choose a row in Parts to isolate it.
 - Open [Full body](http://127.0.0.1:8000/atlas/?model=body) in Systems to combine layers. The initial combination shows the skeleton, heart, arteries and veins. Tick other layers to add them. Each group downloads on demand. A bookmark preserves the model or system, excluding temporary camera and layer changes.
@@ -144,9 +144,21 @@ docker compose exec -T web tar -xzf - -C /app < medved_media_backup.tar.gz
 
 Start new application branches from the latest `origin/main`. The [public planning branch](https://github.com/jestin-16/medved/tree/mbbs-implementation-planning-public/docs/mbbs-implementation) contains the roadmap and task tracker. A standard checkout can run the app and its tests without the local curriculum sources.
 
-When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0015 add the catalogue, competency links, profile preferences and practice records. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
+When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0017 add the catalogue, competency links, profile preferences, practice records, written assignments and simulation charts. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
 
-Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
+Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Timed sets use a session countdown that survives refreshes and allows late formative feedback. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
+
+### Faculty-reviewed written assignments
+
+From **Manage questions → Written assignment**, the assigned instructor can publish a prescription audit, forensic report or AETCOM reflection using fictional material. Enter one to ten criteria, one per line. Enrolled learners can submit once per version from the published lesson. Closing an assignment preserves previous responses. Saving another version keeps the original instructions and criteria for each earlier review.
+
+Reviewers award 0–4 whole points per criterion and submit final written feedback. The assignment is separate from quizzes, lesson completion and supervised certification. Students can read their own feedback while enrolled. Written responses stay out of offline copies.
+
+### Simulation authoring
+
+Use the [fictional case template](docs/simulation-template.json) as a worksheet for the faculty simulation builder. Keep drafts unpublished until reviewed. Select active competencies by edition and code. These tags describe the exercise and do not create reviewed curriculum links or sign-offs.
+
+Create the steps first, then connect the choices using the indicated destination step numbers. For non-terminal steps, fill any of History, Exam, Labs or Imaging with fictional text (up to 3,000 characters per panel). Use only approved HTTPS teaching links. Learners see the current step’s chart in a collapsible panel. Use the arrow keys, Home or End to switch tabs. With scripting disabled all populated sections remain readable. Preview the full graph before publishing.
 
 ## Development and verification
 
@@ -162,7 +174,7 @@ npm run build
 
 Tests run automatically with an isolated temporary `MEDIA_ROOT` via `config/test_runner.py`, so uploaded test fixtures never touch `media/`. GitHub Actions (`.github/workflows/ci.yml`) runs Django checks, migrations, and tests on both SQLite and PostgreSQL 15 plus the frontend build.
 
-For a standalone synthetic widget preview run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. To run browser checks on Linux, use Node 22.12+ and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`. Leave localhost ports 8769 and 8771 available.
+For a standalone [synthetic widget preview](docs/WIDGETS.md) run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. To run browser checks on Linux, use Node 22.12+ and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`. Leave localhost ports 8769 and 8771 available.
 
 ```bash
 node tests/browser/widgets_browser.test.mjs

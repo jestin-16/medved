@@ -10,7 +10,7 @@
 .km small,
 .km-note {
   font-size: 14px;
-  color: #506572;
+  color: var(--muted);
 }
 .km h1 {
   font-size: clamp(30px, 4vw, 44px);
@@ -34,7 +34,7 @@
   font-weight: 600;
 }
 .km-tabs [aria-current] {
-  color: #00685f;
+  color: var(--accent-ink);
   border-bottom: 3px solid;
 }
 .km-layout {
@@ -71,11 +71,11 @@
 .km-models a:hover,
 .km-material a:hover,
 .km summary:hover {
-  background: #f2f9f8;
+  background: var(--accent-soft);
 }
 .km ol [aria-current] {
-  background: var(--mint);
-  color: #006259;
+  background: var(--accent-selected);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 .km-source {
@@ -88,7 +88,7 @@
   color: var(--ink);
 }
 .km-intro {
-  background: #edf8f6;
+  background: var(--accent-soft);
   border-radius: 16px;
   padding: clamp(18px, 3vw, 28px);
 }
@@ -105,7 +105,7 @@
   padding-left: 18px;
 }
 .km-intro li::marker {
-  color: var(--green);
+  color: var(--accent-ink);
 }
 .km h3 {
   font-size: 21px;
@@ -120,7 +120,7 @@
 }
 .km p {
   margin: 6px 0 16px;
-  color: #465e6d;
+  color: var(--body);
 }
 .km-material a,
 .km summary {
@@ -146,12 +146,12 @@
 }
 .km summary span {
   font-variant-numeric: tabular-nums;
-  color: var(--green);
+  color: var(--accent-ink);
 }
 .km summary::after {
   content: "+";
   font-size: 20px;
-  color: var(--green);
+  color: var(--accent-ink);
 }
 .km details[open] summary::after {
   content: "−";
@@ -169,8 +169,8 @@
   align-items: center;
   border-radius: 9px;
   padding: 5px 12px;
-  color: #00675e;
-  border: 1px solid #c4dfdb;
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -213,7 +213,7 @@
   }
   .km ol a {
     padding: 9px 8px;
-    background: #f4f7f7;
+    background: var(--subtle);
     font-size: 13px;
   }
   .km-source {
@@ -248,7 +248,7 @@
 .unit-material {
   padding: 15px 20px;
   margin: 10px 0;
-  background: #f5faf9;
+  background: var(--subtle);
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
@@ -281,7 +281,7 @@
   min-width: 0;
   max-width: 100%;
   margin-top: 6px;
-  border: 1px solid #bccfd1;
+  border: 1px solid var(--field-border);
   border-radius: 9px;
   padding: 12px;
   background: #fff;
@@ -310,8 +310,8 @@
 .km-hero,
 .km-library,
 .study-figure {
-  background: radial-gradient(ellipse at 78% 45%, #fff, #e6f7f3 50%, #d8f0ed);
-  border: 1px solid #c8e6e2;
+  background: radial-gradient(ellipse at 78% 45%, #fff, #ffeedc 50%, #ffdfbe);
+  border: 1px solid var(--accent-border);
   border-radius: 18px;
 }
 .km-hero,
@@ -353,7 +353,7 @@
   margin: 0;
 }
 .km-unit-heading progress {
-  accent-color: var(--green);
+  accent-color: var(--accent-ink);
   vertical-align: middle;
   margin-right: 10px;
   height: 12px;
@@ -367,9 +367,9 @@
   scroll-margin-top: 90px;
 }
 .km details[open] {
-  border: 1px solid #bbded9;
+  border: 1px solid var(--accent-border);
   border-radius: 14px;
-  background: #f7fbfb;
+  background: var(--page);
   margin-bottom: 8px;
 }
 .km details[open] summary {
@@ -396,8 +396,8 @@
   margin-right: 4px;
 }
 .km .km-hero a:hover {
-  background: #005e55;
-  color: white;
+  background: var(--accent-hover);
+  color: var(--ink);
 }
 .km-library {
   padding: 14px 26px;
@@ -410,7 +410,7 @@
 }
 .km-library small {
   font-weight: 650;
-  color: var(--green);
+  color: var(--accent-ink);
 }
 .km-library b {
   display: block;
@@ -419,7 +419,7 @@
   color: var(--ink);
 }
 .km-library:hover {
-  border-color: var(--green);
+  border-color: var(--accent-strong);
 }
 .page-lesson:has(.study-page) main {
   padding-top: 32px;
@@ -437,7 +437,7 @@
   margin: 12px 0 18px;
 }
 .study-grid p {
-  color: #405665;
+  color: var(--body);
   line-height: 1.7;
   margin: 12px 0;
   max-width: 65ch;
@@ -452,7 +452,7 @@
   justify-content: center;
   padding: 16px;
   text-decoration: none;
-  background: radial-gradient(ellipse at 50% 40%, #fff 5%, #e7f6f3 80%);
+  background: radial-gradient(ellipse at 50% 40%, #fff 5%, var(--accent-soft) 80%);
 }
 .study-figure img {
   width: 100%;
@@ -460,7 +460,7 @@
   transition: transform 0.2s;
 }
 .study-figure:hover {
-  border-color: var(--green);
+  border-color: var(--accent-strong);
 }
 @media (prefers-reduced-motion: no-preference) {
   .study-figure:hover img {
@@ -473,7 +473,7 @@
   font-size: 14px;
   padding: 11px 16px;
   font-weight: 650;
-  box-shadow: 0 2px 8px #1335340b;
+  box-shadow: 0 2px 8px #42280f0b;
 }
 .study-guide {
   border-block: 1px solid var(--line);
@@ -500,12 +500,12 @@
   align-items: baseline;
   gap: 10px;
   font-size: 15px;
-  color: #405665;
+  color: var(--body);
 }
 .study-guide li::before {
   content: counter(step);
-  background: #ddf4ee;
-  color: #00695e;
+  background: var(--accent-selected);
+  color: var(--accent-ink);
   flex: none;
   text-align: center;
   width: 26px;
@@ -530,8 +530,8 @@
   cursor: pointer;
 }
 .page-quiz .paper label:has(:checked) {
-  background: #e7f7f3;
-  border-color: var(--green);
+  background: var(--accent-selected);
+  border-color: var(--accent-strong);
 }
 .page-quiz .paper input {
   flex: none;
@@ -547,8 +547,8 @@
   padding: 4px 10px;
 }
 .coverage-row .pill[data-state="Reviewed"] {
-  background: #ddf4ee;
-  color: #006258;
+  background: var(--success-bg);
+  color: var(--success);
 }
 .coverage-row .pill[data-state="Draft"] {
   background: #fff2cd;
@@ -556,7 +556,7 @@
 }
 .coverage-row form {
   padding: 12px;
-  background: #f6faf9;
+  background: var(--subtle);
   border-radius: 12px;
 }
 .coverage-row .card-actions {

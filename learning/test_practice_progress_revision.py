@@ -91,6 +91,30 @@ class PracticeProgressRevisionTests(TestCase):
         )
         cls.q_multi.competencies.add(cls.c1, cls.c2)
 
+    def test_simulation_competency_tags_are_active_and_separate_from_reviewed_links(self):
+        from .roles import ensure_faculty_group
+
+        self.faculty.groups.add(ensure_faculty_group())
+        self.client.force_login(self.faculty)
+        url = reverse("faculty_simulation_create")
+        data = {"title": "Tag exercise", "course": self.course.pk, "discipline": "medicine",
+                "mode": "case_study", "overview": "Synthetic", "competencies": [self.c2.pk]}
+        self.assertEqual(self.client.post(url, data).status_code, 302)
+        sim = Simulation.objects.get(title=data["title"])
+        self.assertEqual(list(sim.competencies.all()), [self.c2])
+        self.assertFalse(CurriculumLink.objects.filter(simulation=sim).exists())
+        detail = reverse("simulation_detail", args=[sim.pk])
+        self.assertContains(self.client.get(detail+"?preview=1"), "cbme-2018 · AN1.2")
+        self.c2.is_active = False
+        self.c2.save(update_fields=["is_active"])
+        self.assertNotContains(self.client.get(detail+"?preview=1"), "AN1.2")
+        self.assertIn("competencies", self.client.post(url, data).context["form"].errors)
+        edit = reverse("faculty_simulation_edit", args=[sim.pk])
+        self.assertEqual(self.client.post(edit, {**data, "form_kind": "sim", "competencies": [self.c1.pk]}).status_code, 302)
+        self.assertEqual(list(sim.competencies.all()), [self.c1])
+        self.client.force_login(self.s1)
+        self.assertEqual(self.client.get(detail).status_code, 404)
+
     def test_competency_bookmarks_isolation_and_idempotency(self):
         # Legacy model Bookmark remains completely separate
         Bookmark.objects.create(student=self.s1, key="heart")
@@ -112,6 +136,33 @@ class PracticeProgressRevisionTests(TestCase):
         self.assertEqual(len(page2.context["rows"]), 0)
         self.client.post(url, {"action": "remove"})
         self.assertEqual(CompetencyBookmark.objects.filter(student=self.s1).count(), 1)
+
+    def test_catalogue_search_and_paging_beyond_old_cutoffs(self):
+        self.client.force_login(self.s1)
+        Competency.objects.bulk_create([
+            Competency(
+                edition=self.ed, subject=self.an, topic=self.t_an,
+                code=f"AN2.{i:03}", wording=f"Synthetic exercise {i}", source_wording="Fixture",
+            ) for i in range(1, 212)
+        ])
+        target = Competency.objects.get(code="AN2.211")
+        url = reverse("competency_bookmarks")
+        self.assertNotContains(self.client.get(url), target.code)
+        self.assertContains(self.client.get(url, {"page": 11}), target.code)
+        self.assertContains(self.client.get(url, {"q": "exercise 211"}), target.code)
+        self.assertContains(self.client.get(reverse("practice_sets"), {"page": 3}), target.code)
+        self.assertContains(self.client.get(reverse("practice_sets"), {"q": "an2.211"}), target.code)
+        toggle = reverse("competency_bookmark_toggle", args=[target.pk])
+        self.assertRedirects(self.client.post(toggle + "?q=an2.211", {"action": "save"}), url + "?q=an2.211")
+        Attempt.objects.create(
+            student=self.s1, lesson=self.lesson, score=0,
+            answers=[{"competency_keys": [target.stable_key], "passed": False}],
+        )
+        page = self.client.get(url, {"filter": "missed"})
+        self.assertEqual(page.context["missed_count"], 1)
+        self.assertEqual(page.context["rows"][0]["competency"], target)
+        self.client.force_login(self.s2)
+        self.assertEqual(self.client.get(url).context["missed_count"], 0)
 
     def test_practice_sets_dedup_access_and_no_official_grade_mutation(self):
         self.client.force_login(self.s1)
@@ -158,6 +209,37 @@ class PracticeProgressRevisionTests(TestCase):
         self.assertContains(denied, "No accessible published questions")
         # s2 cannot open s1's practice set
         self.assertEqual(self.client.get(take_url).status_code, 404)
+
+    def test_timed_set_keeps_clock_and_allows_late_formative_feedback(self):
+        self.client.force_login(self.s1)
+        created = self.client.post(reverse("practice_sets"), {"timed_minutes": 2})
+        url = created["Location"]
+        page = self.client.get(url)
+        self.assertContains(page, 'data-seconds="120"')
+        token = page.context["timer_token"]
+        data = {
+            "timer_token": token, "question_versions": page.context["question_versions_json"],
+            str(self.q_multi.pk): "B",
+        }
+        session = self.client.session
+        timer = next(iter(session["practice_timers"].values()))
+        timer["started"] -= 125
+        session.save()
+        refreshed = self.client.get(url)
+        self.assertEqual(refreshed.context["timer_token"], token)
+        self.assertContains(refreshed, 'data-seconds="0"')
+        self.assertEqual(self.client.post(url, {**data, "timer_token": "stale"}).status_code, 302)
+        self.assertFalse(PracticeSetAttempt.objects.exists())
+        result = self.client.post(url, data)
+        self.assertContains(result, "Finished after the 2-minute target")
+        self.assertContains(result, "1 of 1 correct")
+        self.client.post(url, data)
+        self.assertEqual(PracticeSetAttempt.objects.count(), 1)
+        self.assertFalse(Attempt.objects.exists())
+        new_page = self.client.get(url)
+        self.assertNotEqual(new_page.context["timer_token"], token)
+        data["timer_token"] = new_page.context["timer_token"]
+        self.assertContains(self.client.post(url, data), "Finished within")
 
     def test_practice_set_rejects_stale_or_malformed_filters(self):
         self.client.force_login(self.s1)
