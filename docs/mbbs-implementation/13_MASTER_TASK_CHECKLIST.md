@@ -38,7 +38,7 @@
 ## Stage 6 — Student Dashboard Integration (P1)
 - [x] MBBS-024 — Extend `UserProfile` with optional curriculum edition/phase preference (keep existing `study_period` intact)
 - [ ] MBBS-025 — Add MBBS Subject Progress & Competency Coverage cards to `/dashboard/student/`
-- [ ] MBBS-026 — Add competency-level bookmarks & personal study-queue / weak-area filter *Bookmarks and missed-objective filtering work. Full catalogue navigation is pending.*
+- [x] MBBS-026 — Add competency-level bookmarks & personal study-queue / weak-area filter *4476d08 adds search and pagination for active competencies and saved items. Verified beyond the old 100 and 200 item limits with a 213-record fixture and per-user missed filtering.*
 - [ ] MBBS-027 — Add global search entry across 2,947 competencies, lessons, sims, and 3D atlas concepts
 
 ## Stage 7 — First Complete Subject Pilot (`AN`) (P1)
@@ -52,16 +52,16 @@
 - [ ] MBBS-033 — Add Three.js `clippingPlanes` slicer (sagittal, coronal, transverse, `T8`, `T10`, `L1`) to `frontend/viewer.js` + 2D SVG fallback
 - [ ] MBBS-034 — Add interactive 3D surface-marking & part-level raycast hotspot quiz mode (mobile touch targets ≥44 px)
 - [ ] MBBS-035 — Build reusable 2D Annotated Image Viewer & OSPE Hotspot Spotter (`frontend/spotter.js`) *Synthetic spotter verified. Teaching assets await review.*
-- [ ] MBBS-036 — Build reusable Physiology Curve/Waveform Widget (`frontend/charts.js`: ECG, spirometry, PV loop, Wiggers, O2-Hb) *Chart controls and synthetic curves verified. Remaining chart modes and faculty review are pending.*
+- [ ] MBBS-036 — Build reusable Physiology Curve/Waveform Widget (`frontend/charts.js`: ECG, spirometry, PV loop, Wiggers, O2-Hb) *374b1b6 adds pressure–volume, Wiggers, action potential and 12-lead modes and completes the flow–volume loop. Seven synthetic modes passed browser checks at three widths. Faculty validation remains open.*
 - [ ] MBBS-037 — Build Virtual Microscopy Viewer for histology/pathology/microbiology slides (`frontend/microscopy.js`) *Synthetic microscopy comparison verified. Real slide review is pending.*
 - [ ] MBBS-038 — Build Interactive Metabolic Pathway SVG Explorer (`frontend/pathway.js`) *Synthetic pathway verified. Teaching content awaits review.*
-- [ ] MBBS-039 — Build WHO/IAP Growth Chart, Partograph, Audiogram & 2×2 Epi Calculator widgets (`frontend/calculators.js`)
+- [ ] MBBS-039 — Build WHO/IAP Growth Chart, Partograph, Audiogram & 2×2 Epi Calculator widgets (`frontend/calculators.js`) *d94cfd7 adds five editable calculation and plotting exercises, with browser and formula tests. WHO/IAP reference data, permission and faculty verification are pending.*
 - [ ] MBBS-040 — Evaluate & integrate verified HuBMAP female pelvic organs (ovary/placenta) alongside uterus GLB
 
 ## Stage 9 — Assessment Integration (P1/P2)
 - [x] MBBS-041 — Extend `Question` model for 4/5-option MCQs, image attachments, hotspot JSON & M2M `Competency` tags
-- [ ] MBBS-042 — Add `PracticeSet` / Quiz builder to drill by Subject, Topic, Competency, or `Core=Y` *Practice sets and feedback options work. The timer currently displays a suggested duration.*
-- [ ] MBBS-043 — Add `RubricCriterion` & `RubricSubmission` for prescription audits (`PH3.1–3.5`), `FM14.1` reports & AETCOM reflections
+- [x] MBBS-042 — Add `PracticeSet` / Quiz builder to drill by Subject, Topic, Competency, or `Core=Y` *3016385 adds a session countdown, stale submission handling and late formative feedback. 4476d08 removes the 200-item practice filter limit. No official grade changes.*
+- [x] MBBS-043 — Add `RubricCriterion` & `RubricSubmission` for prescription audits (`PH3.1–3.5`), `FM14.1` reports & AETCOM reflections *cb6ed7a adds versioned written assignments, criteria and final manual reviews in migration 0016. Verified authoring, feedback, privacy, stale forms, no self-review and no automatic grades or certification.*
 - [ ] MBBS-044 — Add OSCE/OSPE station practice mode (multi-part checklist + timing + debrief)
 - [x] MBBS-045 — Ensure `Attempt` JSON snapshots remain immutable when questions/rubrics are edited
 
@@ -84,7 +84,7 @@
 - [ ] MBBS-057 — Launch compact/later packs: `FM`, `PS`, `EN`, `AS`, `PM`, `RD`, `RT`, `DE`
 
 ## Stage 13 — Clinical Simulations (P2/P3)
-- [ ] MBBS-058 — Extend `SimulationStep` with optional tabbed patient chart (`History`/`Exam`/`Labs`/`Imaging`) & Competency M2M
+- [x] MBBS-058 — Extend `SimulationStep` with optional tabbed patient chart (`History`/`Exam`/`Labs`/`Imaging`) & Competency M2M *2054e80 adds optional chart tabs, HTTPS media and simulation competency tags in migration 0017. Mobile keyboard checks passed. The three seeded graphs retained their scores. The template is synthetic and unpublished.*
 - [ ] MBBS-059 — Author 20 flagship virtual patient cases across `IM`, `PE`, `SU`, `OG`, `CT` & `PH` (zero real PHI)
 - [ ] MBBS-060 — Author 15 AETCOM / ethics / counselling branching scenarios covering the 84 AETCOM-linked rows
 

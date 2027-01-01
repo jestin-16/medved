@@ -2078,7 +2078,7 @@
       }
     }
   },
-  "updated_at": "2027-01-01T09:24:38.681647+00:00",
+  "updated_at": "2027-01-01T14:11:05.903997+00:00",
   "branch_matches_pinned": true,
   "tasks": {
     "MBBS-001": {
@@ -2182,8 +2182,8 @@
       "evidence": ""
     },
     "MBBS-026": {
-      "status": "partial",
-      "evidence": "Bookmarks and missed-objective filtering work. Full catalogue navigation is pending."
+      "status": "complete",
+      "evidence": "4476d08 adds search and pagination for active competencies and saved items. Verified beyond the old 100 and 200 item limits with a 213-record fixture and per-user missed filtering."
     },
     "MBBS-027": {
       "status": "pending",
@@ -2223,7 +2223,7 @@
     },
     "MBBS-036": {
       "status": "partial",
-      "evidence": "Chart controls and synthetic curves verified. Remaining chart modes and faculty review are pending."
+      "evidence": "374b1b6 adds pressure–volume, Wiggers, action potential and 12-lead modes and completes the flow–volume loop. Seven synthetic modes passed browser checks at three widths. Faculty validation remains open."
     },
     "MBBS-037": {
       "status": "partial",
@@ -2234,8 +2234,8 @@
       "evidence": "Synthetic pathway verified. Teaching content awaits review."
     },
     "MBBS-039": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "d94cfd7 adds five editable calculation and plotting exercises, with browser and formula tests. WHO/IAP reference data, permission and faculty verification are pending."
     },
     "MBBS-040": {
       "status": "pending",
@@ -2246,12 +2246,12 @@
       "evidence": "Extended assessment model, options, image handling and tags in 0015. Verified with synthetic exercises."
     },
     "MBBS-042": {
-      "status": "partial",
-      "evidence": "Practice sets and feedback options work. The timer currently displays a suggested duration."
+      "status": "complete",
+      "evidence": "3016385 adds a session countdown, stale submission handling and late formative feedback. 4476d08 removes the 200-item practice filter limit. No official grade changes."
     },
     "MBBS-043": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "cb6ed7a adds versioned written assignments, criteria and final manual reviews in migration 0016. Verified authoring, feedback, privacy, stale forms, no self-review and no automatic grades or certification."
     },
     "MBBS-044": {
       "status": "pending",
@@ -2310,8 +2310,8 @@
       "evidence": ""
     },
     "MBBS-058": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "2054e80 adds optional chart tabs, HTTPS media and simulation competency tags in migration 0017. Mobile keyboard checks passed. The three seeded graphs retained their scores. The template is synthetic and unpublished."
     },
     "MBBS-059": {
       "status": "pending",
