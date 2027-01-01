@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
   "plan_generation_status": "complete",
-  "next_action": "When implementation is requested, use prompts/00_baseline.md for MBBS-004 only.",
+  "next_action": "See HANDOFF.md for parallel engineering and faculty review tasks. MBBS-015 remains blocked on MBBS-006.",
   "batches": {
     "B01": {
       "source_stem": "pages-001-020",
@@ -2078,24 +2078,24 @@
       }
     }
   },
-  "updated_at": "2027-01-01T04:31:04.649330+00:00",
+  "updated_at": "2027-01-01T09:24:38.681647+00:00",
   "branch_matches_pinned": true,
   "tasks": {
     "MBBS-001": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "GitHub Actions run 53118862547 passed all three jobs. Staging host verification remains open."
     },
     "MBBS-002": {
       "status": "pending",
       "evidence": ""
     },
     "MBBS-003": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Offline unit tests wired into CI and account switching verified locally in Chromium."
     },
     "MBBS-004": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Baseline recorded at e7c4434 before catalogue changes."
     },
     "MBBS-005": {
       "status": "pending",
@@ -2118,28 +2118,28 @@
       "evidence": ""
     },
     "MBBS-010": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Foundation models and reversible migration 0009."
     },
     "MBBS-011": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Competencies, integration and audit data in migration 0010. Source wording is protected on normal saves."
     },
     "MBBS-012": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Nullable competency links and preserved Nursing links in migration 0011."
     },
     "MBBS-013": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Asset attribution and admin verification in migration 0012."
     },
     "MBBS-014": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Catalogue indexes in migration 0013. Measure explorer queries when the explorer is available."
     },
     "MBBS-015": {
-      "status": "pending",
-      "evidence": ""
+      "status": "blocked",
+      "evidence": "Requires faculty disposition of errata under MBBS-006."
     },
     "MBBS-016": {
       "status": "pending",
@@ -2174,16 +2174,16 @@
       "evidence": ""
     },
     "MBBS-024": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Optional edition and phase preferences in migration 0014."
     },
     "MBBS-025": {
       "status": "pending",
       "evidence": ""
     },
     "MBBS-026": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "Bookmarks and missed-objective filtering work. Full catalogue navigation is pending."
     },
     "MBBS-027": {
       "status": "pending",
@@ -2218,20 +2218,20 @@
       "evidence": ""
     },
     "MBBS-035": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "Synthetic spotter verified. Teaching assets await review."
     },
     "MBBS-036": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "Chart controls and synthetic curves verified. Remaining chart modes and faculty review are pending."
     },
     "MBBS-037": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "Synthetic microscopy comparison verified. Real slide review is pending."
     },
     "MBBS-038": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "Synthetic pathway verified. Teaching content awaits review."
     },
     "MBBS-039": {
       "status": "pending",
@@ -2242,12 +2242,12 @@
       "evidence": ""
     },
     "MBBS-041": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Extended assessment model, options, image handling and tags in 0015. Verified with synthetic exercises."
     },
     "MBBS-042": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "Practice sets and feedback options work. The timer currently displays a suggested duration."
     },
     "MBBS-043": {
       "status": "pending",
@@ -2258,16 +2258,16 @@
       "evidence": ""
     },
     "MBBS-045": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Historical assessment snapshots verified after question changes."
     },
     "MBBS-046": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Six-state summary tests pass with supervised states unavailable."
     },
     "MBBS-047": {
-      "status": "pending",
-      "evidence": ""
+      "status": "complete",
+      "evidence": "Revision cards and due dashboard work with assessed evidence."
     },
     "MBBS-048": {
       "status": "pending",

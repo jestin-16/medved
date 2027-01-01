@@ -1,9 +1,9 @@
 # MEDVED — MBBS Curriculum Integration Master Plan (`docs/mbbs-implementation/`)
 
 > **Public-safe planning branch**: Extracted third-party curriculum text, tables, and wording are excluded pending copyright permission (`L-63913/2016`). See **[`PUBLICATION_NOTICE.md`](PUBLICATION_NOTICE.md)** for the full exclusion list (323 files) and local dependency requirements.  
-> **Status**: Complete planning, audit, architecture & roadmap blueprint — **zero application code or database changes made**.  
+> [Current delivery and team handoff](HANDOFF.md) covers the application on main, verification results and open tasks.
 > **Source**: 2018 MCI/BoG *Competency Based Undergraduate Curriculum for the Indian Medical Graduate* (Vols I–III, 690 PDF pages via `origin/curriculum-analysis` commit `ba81f3b`).  
-> **Target Codebase**: MEDVED `main` (`e7c4434`, Django 5.2.20 + Three.js 0.180.0 + esbuild + SQLite/PostgreSQL 15).
+> **Original planning baseline**: MEDVED `main` (`e7c4434`, Django 5.2.20 + Three.js 0.180.0 + esbuild + SQLite/PostgreSQL 15).
 
 ## Start here
 
@@ -12,7 +12,7 @@
 3. **[`DELIVERY_PLAN.md`](DELIVERY_PLAN.md)** — End-to-end architecture & `AN1.1` walkthrough.
 4. **[`batches/README.md`](batches/README.md)** · **[`batches/VALIDATION.md`](batches/VALIDATION.md)** — 35 source batches (293 parts) and audit log.
 
-The first future task is **[MBBS-004](prompts/00_baseline.md)**. No development task has been executed.
+Start new code branches from `origin/main`. See [the handoff](HANDOFF.md) before choosing an item from this planning snapshot.
 
 ## Quick Navigation
 

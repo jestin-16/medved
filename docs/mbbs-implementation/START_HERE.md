@@ -2,7 +2,7 @@
 
 Welcome! This is the single entry point for developers and AI coding agents working on the **MEDVED MBBS CBME 2018 curriculum integration**.
 
-> **Important**: Planning is complete and verified. **Zero application code has been modified yet.** Work one task or one batch part at a time, and stop after recording evidence.
+> Read the [current team handoff](HANDOFF.md) first. The roadmap below describes the original sequence. See [publication limits](PUBLICATION_NOTICE.md) for files omitted from the public branch.
 
 ---
 
@@ -35,7 +35,7 @@ MEDVED is integrating the **2018 MCI/BoG CBME Undergraduate Curriculum** (Volume
 
 ## 3. Recommended Development Sequence
 
-1. **Baseline**: `MBBS-004` using [`prompts/00_baseline.md`](prompts/00_baseline.md) *(first task — start here!)*.
+1. **Completed baseline**: `MBBS-004` using [`prompts/00_baseline.md`](prompts/00_baseline.md) .
 2. **Stabilisation & Academic Review** *(parallel)*: `MBBS-001`–`003` and `MBBS-005`–`009` ([`prompts/00b_academic_review.md`](prompts/00b_academic_review.md)).
 3. **Database Schema & Importer**: `MBBS-010`–`018` ([`prompts/01_stage_01_03_04_foundation_and_import.md`](prompts/01_stage_01_03_04_foundation_and_import.md)). Note: `MBBS-015` requires both `MBBS-006` and `MBBS-011`.
 4. **Explorer & Student Dashboard**: `MBBS-019`–`027` ([`prompts/02_stage_05_06_navigation_and_dashboard.md`](prompts/02_stage_05_06_navigation_and_dashboard.md)).
@@ -60,7 +60,7 @@ MEDVED is integrating the **2018 MCI/BoG CBME Undergraduate Curriculum** (Volume
 4. Verify prerequisites against the live codebase (not just `STATE.json`), complete that one part, and stop.
 
 ### Verifying Completed Work
-- For **planning changes**, run from the repository root:
+- For **planning changes** with the full authorised local data package, run from the repository root:
   ```bash
   python3 docs/mbbs-implementation/batches/scripts/review_plan.py
   python3 docs/mbbs-implementation/batches/scripts/validate_batches.py --run-fixture-tests
@@ -81,6 +81,6 @@ MEDVED is integrating the **2018 MCI/BoG CBME Undergraduate Curriculum** (Volume
 - If a prerequisite task, external document, source errata decision, or asset licence is missing: **do not guess or invent data**.
 - Leave the blocked item unchecked, record `"status": "blocked"` (or hold notes) with the exact missing prerequisite and owner from [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) or [`batches/SHARED.md`](batches/SHARED.md), and switch only to another eligible task with zero unmet dependencies.
 
-### Finding the Next Eligible Task
-- Currently, the **recommended first task** is **`MBBS-004`** ([`prompts/00_baseline.md`](prompts/00_baseline.md)).
-- Root tasks with zero dependencies are: `MBBS-001`, `MBBS-002`, `MBBS-004`, `MBBS-005`, `MBBS-009`, `MBBS-035`, `MBBS-036`, `MBBS-038`, `MBBS-039`. Follow the sequence in Section 3 unless explicitly instructed otherwise.
+### Finding the next task
+
+Use [the team handoff](HANDOFF.md#pick-an-independent-task) and check the current dependency status before starting.

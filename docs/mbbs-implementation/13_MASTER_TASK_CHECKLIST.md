@@ -3,10 +3,10 @@
 > Full structured metadata (dependencies, parallel flags, effort estimates, target files, acceptance criteria) lives in [IMPLEMENTATION_TASKS.csv](IMPLEMENTATION_TASKS.csv).
 
 ## Stage 1 — Existing System Stabilisation (P0)
-- [ ] MBBS-001 — Verify CI matrix (SQLite + Postgres 15) and Docker media volume persistence on staging host
+- [ ] MBBS-001 — Verify CI matrix (SQLite + Postgres 15) and Docker media volume persistence on staging host *GitHub Actions run 53118862547 passed all three jobs. Staging host verification remains open.*
 - [ ] MBBS-002 — Audit & clean/archive 9 legacy test fixture files in `media/course_resources/2026/12/` after owner sign-off
-- [ ] MBBS-003 — Add automated offline reconnection & multi-account purge smoke test in CI
-- [ ] MBBS-004 — Document baseline MEDVED regression snapshot (current tests, routes, DB schema) as rollback anchor
+- [x] MBBS-003 — Add automated offline reconnection & multi-account purge smoke test in CI
+- [x] MBBS-004 — Document baseline MEDVED regression snapshot (current tests, routes, DB schema) as rollback anchor
 
 ## Stage 2 — Curriculum Data Validation (P0)
 - [ ] MBBS-005 — Obtain original 2018 GMR / Table 11 / AETCOM booklets or record formal institutional waiver
@@ -16,14 +16,14 @@
 - [ ] MBBS-009 — Tag statutory & national-programme competencies needing 2024–2027 updates (`FM` BNS/BNSS, `CT` NTEP, `CM` NIS/NACO)
 
 ## Stage 3 — Database Architecture (P0)
-- [ ] MBBS-010 — Design & add `Programme`, `CurriculumEdition`, `ProfessionalPhase`, `Subject`, `Topic` models (next additive migration)
-- [ ] MBBS-011 — Add `Competency` and `CompetencyIntegration` (M2M through) models with stable slugs, source provenance & defect flags
-- [ ] MBBS-012 — Extend `CurriculumLink` to optionally target `Competency` (backward-compatible with existing `unit` keys)
-- [ ] MBBS-013 — Add `AssetAttribution` model for licensing/consent tracking across 3D/microscopy/radiology/derm assets
-- [ ] MBBS-014 — Add database indexes for edition/subject/topic/core/level/domain filters and competency search
+- [x] MBBS-010 — Design & add `Programme`, `CurriculumEdition`, `ProfessionalPhase`, `Subject`, `Topic` models (next additive migration)
+- [x] MBBS-011 — Add `Competency` and `CompetencyIntegration` (M2M through) models with stable slugs, source provenance & defect flags
+- [x] MBBS-012 — Extend `CurriculumLink` to optionally target `Competency` (backward-compatible with existing `unit` keys)
+- [x] MBBS-013 — Add `AssetAttribution` model for licensing/consent tracking across 3D/microscopy/radiology/derm assets
+- [x] MBBS-014 — Add database indexes for edition/subject/topic/core/level/domain filters and competency search
 
 ## Stage 4 — Curriculum Import System (P0)
-- [ ] MBBS-015 — Build idempotent `import_mbbs_curriculum` command reading validated 10-col JSON with `--dry-run` and SHA-256 checksum
+- [ ] MBBS-015 — Build idempotent `import_mbbs_curriculum` command reading validated 10-col JSON with `--dry-run` and SHA-256 checksum *Requires faculty disposition of errata under MBBS-006.*
 - [ ] MBBS-016 — Support importing all 2,001 integration rows with duplicate-host guard (flag `IM6.13` without crashing)
 - [ ] MBBS-017 — Seed KUHS 2023 / Nursing 2021 / BPT 2024 / MLT 2024 metadata alongside CBME 2018 edition cleanly
 - [ ] MBBS-018 — Write unit tests for importer (idempotency, dry-run, malformed code normalization, rollback on bad row)
@@ -36,9 +36,9 @@
 - [ ] MBBS-023 — Keep existing `/library/kerala/mbbs/1/` linked cleanly to new CBME 2018 explorer with explicit edition distinction
 
 ## Stage 6 — Student Dashboard Integration (P1)
-- [ ] MBBS-024 — Extend `UserProfile` with optional curriculum edition/phase preference (keep existing `study_period` intact)
+- [x] MBBS-024 — Extend `UserProfile` with optional curriculum edition/phase preference (keep existing `study_period` intact)
 - [ ] MBBS-025 — Add MBBS Subject Progress & Competency Coverage cards to `/dashboard/student/`
-- [ ] MBBS-026 — Add competency-level bookmarks & personal study-queue / weak-area filter
+- [ ] MBBS-026 — Add competency-level bookmarks & personal study-queue / weak-area filter *Bookmarks and missed-objective filtering work. Full catalogue navigation is pending.*
 - [ ] MBBS-027 — Add global search entry across 2,947 competencies, lessons, sims, and 3D atlas concepts
 
 ## Stage 7 — First Complete Subject Pilot (`AN`) (P1)
@@ -51,23 +51,23 @@
 ## Stage 8 — Interactive Learning Components (P1/P2)
 - [ ] MBBS-033 — Add Three.js `clippingPlanes` slicer (sagittal, coronal, transverse, `T8`, `T10`, `L1`) to `frontend/viewer.js` + 2D SVG fallback
 - [ ] MBBS-034 — Add interactive 3D surface-marking & part-level raycast hotspot quiz mode (mobile touch targets ≥44 px)
-- [ ] MBBS-035 — Build reusable 2D Annotated Image Viewer & OSPE Hotspot Spotter (`frontend/spotter.js`)
-- [ ] MBBS-036 — Build reusable Physiology Curve/Waveform Widget (`frontend/charts.js`: ECG, spirometry, PV loop, Wiggers, O2-Hb)
-- [ ] MBBS-037 — Build Virtual Microscopy Viewer for histology/pathology/microbiology slides (`frontend/microscopy.js`)
-- [ ] MBBS-038 — Build Interactive Metabolic Pathway SVG Explorer (`frontend/pathway.js`)
+- [ ] MBBS-035 — Build reusable 2D Annotated Image Viewer & OSPE Hotspot Spotter (`frontend/spotter.js`) *Synthetic spotter verified. Teaching assets await review.*
+- [ ] MBBS-036 — Build reusable Physiology Curve/Waveform Widget (`frontend/charts.js`: ECG, spirometry, PV loop, Wiggers, O2-Hb) *Chart controls and synthetic curves verified. Remaining chart modes and faculty review are pending.*
+- [ ] MBBS-037 — Build Virtual Microscopy Viewer for histology/pathology/microbiology slides (`frontend/microscopy.js`) *Synthetic microscopy comparison verified. Real slide review is pending.*
+- [ ] MBBS-038 — Build Interactive Metabolic Pathway SVG Explorer (`frontend/pathway.js`) *Synthetic pathway verified. Teaching content awaits review.*
 - [ ] MBBS-039 — Build WHO/IAP Growth Chart, Partograph, Audiogram & 2×2 Epi Calculator widgets (`frontend/calculators.js`)
 - [ ] MBBS-040 — Evaluate & integrate verified HuBMAP female pelvic organs (ovary/placenta) alongside uterus GLB
 
 ## Stage 9 — Assessment Integration (P1/P2)
-- [ ] MBBS-041 — Extend `Question` model for 4/5-option MCQs, image attachments, hotspot JSON & M2M `Competency` tags
-- [ ] MBBS-042 — Add `PracticeSet` / Quiz builder to drill by Subject, Topic, Competency, or `Core=Y`
+- [x] MBBS-041 — Extend `Question` model for 4/5-option MCQs, image attachments, hotspot JSON & M2M `Competency` tags
+- [ ] MBBS-042 — Add `PracticeSet` / Quiz builder to drill by Subject, Topic, Competency, or `Core=Y` *Practice sets and feedback options work. The timer currently displays a suggested duration.*
 - [ ] MBBS-043 — Add `RubricCriterion` & `RubricSubmission` for prescription audits (`PH3.1–3.5`), `FM14.1` reports & AETCOM reflections
 - [ ] MBBS-044 — Add OSCE/OSPE station practice mode (multi-part checklist + timing + debrief)
-- [ ] MBBS-045 — Ensure `Attempt` JSON snapshots remain immutable when questions/rubrics are edited
+- [x] MBBS-045 — Ensure `Attempt` JSON snapshots remain immutable when questions/rubrics are edited
 
 ## Stage 10 — Student Progress Tracking (P1/P2)
-- [ ] MBBS-046 — Build `CompetencyProgress` summary service separating 6 states (Viewed/Done/Assessed/Sim/Observed/Certified)
-- [ ] MBBS-047 — Add lightweight spaced-repetition revision queue (Leitner boxes) from missed `Attempt` objectives
+- [x] MBBS-046 — Build `CompetencyProgress` summary service separating 6 states (Viewed/Done/Assessed/Sim/Observed/Certified)
+- [x] MBBS-047 — Add lightweight spaced-repetition revision queue (Leitner boxes) from missed `Attempt` objectives
 - [ ] MBBS-048 — Add personal study-plan builder (target phase/subject, weekly hours, Core-first prioritization)
 
 ## Stage 11 — Faculty Curriculum Management (P1/P2)

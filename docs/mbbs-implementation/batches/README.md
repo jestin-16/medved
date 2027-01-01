@@ -1,7 +1,7 @@
 # MEDVED MBBS 35-Batch Execution Package (`batches/`)
 
 > **Source revision pinned**: `ba81f3b47e5b18d52f650210091ea06283251d2e` (`origin/curriculum-analysis`).  
-> **Status**: Plan generation **complete** (35 batches, **293 parts**). Application implementation **not started** (see [`STATE.json`](STATE.json)).
+> **Status**: Plan generation **complete** (35 batches, **293 parts**). Application foundation delivered to main (see [`STATE.json`](STATE.json)).
 
 ## Key Entry Points
 - [`SHARED.md`](SHARED.md) — Platform prerequisites (`S1-BASELINE`–`S16-READY`) separating page order from implementation order
@@ -12,9 +12,9 @@
 - [`VALIDATION.md`](VALIDATION.md) — Full identity/multiplicity audit, unresolved anomalies & negative-fixture test report
 - [`scripts/`](scripts/) — Reproducible generator (`generate_batches.py`) & read-only validator (`validate_batches.py`)
 
-## First future session
+## Current work
 
-Start with [the delivery plan](../DELIVERY_PLAN.md) and [MBBS-004](../prompts/00_baseline.md). For review only, read [the audit](VALIDATION.md). An empty progress record cannot satisfy a prerequisite. Use the exact task or part under review. The first learner activity after the catalogue, explorer and syllabus gates is [B03-01](pages-041-060/PROMPT.md).
+See the [team handoff](../HANDOFF.md) before selecting a task. The batch JSON inputs are intentionally excluded from this public copy. Run the following checks only with the full authorised local planning package.
 
 ## Read-only checks from the repository root
 
