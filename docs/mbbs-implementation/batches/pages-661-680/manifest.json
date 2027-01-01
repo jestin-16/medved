@@ -1,0 +1,377 @@
+{
+  "batch_id": "B34",
+  "source_stem": "pages-661-680",
+  "source_path": "notes/pages-661-680.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    661,
+    680
+  ],
+  "page_count": 20,
+  "subjects": [
+    "AS",
+    "RD",
+    "RT"
+  ],
+  "counts": {
+    "owning_rows": 75,
+    "cross_listings": 50,
+    "topic_starts": 16,
+    "parts": 9
+  },
+  "part_ids": [
+    "B34-01",
+    "B34-02",
+    "B34-03",
+    "B34-04",
+    "B34-05",
+    "B34-06",
+    "B34-07",
+    "B34-08",
+    "B34-09"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B33",
+    "prev_manifest": "../pages-641-660/manifest.json",
+    "next_batch": "B35",
+    "next_manifest": "../pages-681-690/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B08",
+    "B12",
+    "B17",
+    "B18",
+    "B19",
+    "B22",
+    "B23",
+    "B28",
+    "B29",
+    "B31",
+    "B33"
+  ],
+  "unresolved_reference_count": 1,
+  "pages": [
+    {
+      "pdf_page": 661,
+      "printed_page": "145",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-01"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 6,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 662,
+      "printed_page": "146",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-01"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 663,
+      "printed_page": "147",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-01",
+        "B34-02"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 664,
+      "printed_page": "148",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-02"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 665,
+      "printed_page": "149",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-02"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 666,
+      "printed_page": "150",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-03"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 667,
+      "printed_page": "151",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-06"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 0,
+      "integration_count": 6,
+      "flags": []
+    },
+    {
+      "pdf_page": 668,
+      "printed_page": "152",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-06"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 669,
+      "printed_page": "153",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-06"
+      ],
+      "subjects": [
+        "AS"
+      ],
+      "owning_count": 0,
+      "integration_count": 3,
+      "flags": []
+    },
+    {
+      "pdf_page": 670,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Radiodiagnosis (RD) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 671,
+      "printed_page": "154",
+      "volume": "Vol III",
+      "section": "Radiodiagnosis (RD)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-04"
+      ],
+      "subjects": [
+        "RD"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 672,
+      "printed_page": "155",
+      "volume": "Vol III",
+      "section": "Radiodiagnosis (RD)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B34-04",
+        "B34-07"
+      ],
+      "subjects": [
+        "RD"
+      ],
+      "owning_count": 6,
+      "integration_count": 1,
+      "flags": []
+    },
+    {
+      "pdf_page": 673,
+      "printed_page": "156",
+      "volume": "Vol III",
+      "section": "Radiodiagnosis (RD)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-07"
+      ],
+      "subjects": [
+        "RD"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": [
+        "UNRESOLVED_CROSS_LIST"
+      ]
+    },
+    {
+      "pdf_page": 674,
+      "printed_page": "157",
+      "volume": "Vol III",
+      "section": "Radiodiagnosis (RD)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-07"
+      ],
+      "subjects": [
+        "RD"
+      ],
+      "owning_count": 0,
+      "integration_count": 5,
+      "flags": []
+    },
+    {
+      "pdf_page": 675,
+      "printed_page": "158",
+      "volume": "Vol III",
+      "section": "Radiodiagnosis (RD)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-07"
+      ],
+      "subjects": [
+        "RD"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 676,
+      "printed_page": "159",
+      "volume": "Vol III",
+      "section": "Radiodiagnosis (RD)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-07",
+        "B34-08"
+      ],
+      "subjects": [
+        "RD"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 677,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Radiotherapy (RT) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 678,
+      "printed_page": "160",
+      "volume": "Vol III",
+      "section": "Radiotherapy (RT)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-05"
+      ],
+      "subjects": [
+        "RT"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 679,
+      "printed_page": "161",
+      "volume": "Vol III",
+      "section": "Radiotherapy (RT)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B34-05"
+      ],
+      "subjects": [
+        "RT"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 680,
+      "printed_page": "162",
+      "volume": "Vol III",
+      "section": "Radiotherapy (RT)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B34-09"
+      ],
+      "subjects": [
+        "RT"
+      ],
+      "owning_count": 0,
+      "integration_count": 1,
+      "flags": []
+    }
+  ]
+}

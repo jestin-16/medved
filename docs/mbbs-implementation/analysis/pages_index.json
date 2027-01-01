@@ -1,0 +1,6212 @@
+[
+  {
+    "page": 1,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Cover (Volume-I 2018)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 2,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Title page",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 3,
+    "printed_page": "2",
+    "volume": "Vol I",
+    "section": "Blank page",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 4,
+    "printed_page": "3",
+    "volume": "Vol I",
+    "section": "Foreword (1 of 2)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 5,
+    "printed_page": "4",
+    "volume": "Vol I",
+    "section": "Foreword (2 of 2)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 6,
+    "printed_page": "5",
+    "volume": "Vol I",
+    "section": "Contributors (1\u20135)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 7,
+    "printed_page": "6",
+    "volume": "Vol I",
+    "section": "Contributors (6\u201310)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 8,
+    "printed_page": "7",
+    "volume": "Vol I",
+    "section": "Grant of Copyright",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 9,
+    "printed_page": "8",
+    "volume": "Vol I",
+    "section": "Contents \u2014 Vol. I",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 10,
+    "printed_page": "9",
+    "volume": "Vol I",
+    "section": "Contents \u2014 Vol. II",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 11,
+    "printed_page": "10",
+    "volume": "Vol I",
+    "section": "Contents \u2014 Vol. III",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 12,
+    "printed_page": "11",
+    "volume": "Vol I",
+    "section": "Preamble (1 of 3)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 13,
+    "printed_page": "12",
+    "volume": "Vol I",
+    "section": "Preamble (2 of 3)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 14,
+    "printed_page": "13",
+    "volume": "Vol I",
+    "section": "Preamble (3 of 3)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 15,
+    "printed_page": "14",
+    "volume": "Vol I",
+    "section": "How to use the Manual / Section 1 (GMR 2018, Clause 2)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 16,
+    "printed_page": "15",
+    "volume": "Vol I",
+    "section": "Section 1 (GMR 2018, Clauses 2.1\u20132.2d)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 17,
+    "printed_page": "16",
+    "volume": "Vol I",
+    "section": "Section 1 (GMR 2018, Clause 2.2e\u2013k)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 18,
+    "printed_page": "17",
+    "volume": "Vol I",
+    "section": "Section 1 (Table 11 ref, Clauses 2.3, 3, 3.1.1\u20133.1.3)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 19,
+    "printed_page": "18",
+    "volume": "Vol I",
+    "section": "Section 1 (Clauses 3.1.4\u20133.1.12)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 20,
+    "printed_page": "19",
+    "volume": "Vol I",
+    "section": "Section 1 (Clauses 3.1.13\u20133.1.15, 3.2, 3.3.1\u20133.3.3)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-001-020.md"
+  },
+  {
+    "page": 21,
+    "printed_page": "20",
+    "volume": "Vol I",
+    "section": "Section 1 (GMR 2018, Clauses 3.3.4, 3.4, 3.5)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 22,
+    "printed_page": "21",
+    "volume": "Vol I",
+    "section": "Section 2 \u2014 Subject-wise outcomes (Intro)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 23,
+    "printed_page": "22",
+    "volume": "Vol I",
+    "section": "Section 2 \u2014 Topics & outcomes in Pre-clinical & Para-clinical subjects",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 24,
+    "printed_page": "23",
+    "volume": "Vol I",
+    "section": "Section 2 \u2014 Topics & outcomes in Medicine and Allied subjects",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 25,
+    "printed_page": "24",
+    "volume": "Vol I",
+    "section": "Section 2 \u2014 Topics & outcomes in Surgery and Allied subjects",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 26,
+    "printed_page": "25",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Sample topics used for alignment & integration (Intro)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 27,
+    "printed_page": "26",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Divider: Understanding the competencies table",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 28,
+    "printed_page": "27",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Annotated Diagram: Understanding the competencies table",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 29,
+    "printed_page": "28",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Divider: Deriving learning objectives from competencies",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 30,
+    "printed_page": "29",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Annotated Diagram: Deriving learning objectives from competencies",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 31,
+    "printed_page": "30",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Divider: Deriving learning methods from competencies",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 32,
+    "printed_page": "31",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Annotated Diagram: Deriving learning methods from competencies",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 33,
+    "printed_page": "32",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Divider: Deriving assessment methods from competencies",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 34,
+    "printed_page": "33",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Annotated Diagram: Deriving assessment methods from competencies-1",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 35,
+    "printed_page": "34",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Annotated Diagram: Deriving assessment methods from competencies-2",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 36,
+    "printed_page": "35",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 The concept of integration",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 37,
+    "printed_page": "36",
+    "volume": "Vol I",
+    "section": "Section 3 \u2014 Figure 1: Integration concepts framed in the GMR (Harden)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 38,
+    "printed_page": "37",
+    "volume": "Vol I",
+    "section": "Definitions used in the Manual \u2014 Definitions & Action Verbs",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 39,
+    "printed_page": "38",
+    "volume": "Vol I",
+    "section": "Definitions used in the Manual \u2014 Note & Explanation of terms",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 40,
+    "printed_page": "39",
+    "volume": "Vol I",
+    "section": "Definitions used in the Manual \u2014 Domains of learning & Levels of competency",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-021-040.md"
+  },
+  {
+    "page": 41,
+    "printed_page": "40",
+    "volume": "Vol I",
+    "section": "Volume I Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 42,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN) \u2014 Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 43,
+    "printed_page": "41",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 44,
+    "printed_page": "42",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 45,
+    "printed_page": "43",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 46,
+    "printed_page": "44",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 47,
+    "printed_page": "45",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 48,
+    "printed_page": "46",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 49,
+    "printed_page": "47",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 50,
+    "printed_page": "48",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 51,
+    "printed_page": "49",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 52,
+    "printed_page": "50",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 53,
+    "printed_page": "51",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 54,
+    "printed_page": "52",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 55,
+    "printed_page": "53",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 56,
+    "printed_page": "54",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 57,
+    "printed_page": "55",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 58,
+    "printed_page": "56",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 59,
+    "printed_page": "57",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 60,
+    "printed_page": "58",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-041-060.md"
+  },
+  {
+    "page": 61,
+    "printed_page": "59",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 62,
+    "printed_page": "60",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 63,
+    "printed_page": "61",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 64,
+    "printed_page": "62",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 65,
+    "printed_page": "63",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 66,
+    "printed_page": "64",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 67,
+    "printed_page": "65",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 68,
+    "printed_page": "66",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 69,
+    "printed_page": "67",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 70,
+    "printed_page": "68",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 71,
+    "printed_page": "69",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 72,
+    "printed_page": "70",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 73,
+    "printed_page": "71",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 74,
+    "printed_page": "72",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 75,
+    "printed_page": "73",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 76,
+    "printed_page": "74",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 77,
+    "printed_page": "75",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 78,
+    "printed_page": "76",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 79,
+    "printed_page": "77",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 80,
+    "printed_page": "78",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-061-080.md"
+  },
+  {
+    "page": 81,
+    "printed_page": "79",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 82,
+    "printed_page": "80",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 83,
+    "printed_page": "81",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 84,
+    "printed_page": "82",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 85,
+    "printed_page": "83",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 86,
+    "printed_page": "84",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 87,
+    "printed_page": "85",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 88,
+    "printed_page": "86",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 89,
+    "printed_page": "87",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 90,
+    "printed_page": "88",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 91,
+    "printed_page": "89",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 92,
+    "printed_page": "90",
+    "volume": "Vol I",
+    "section": "Human Anatomy (AN)",
+    "host_code": "AN",
+    "mode": "integ",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 93,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Physiology (PY) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 94,
+    "printed_page": "92",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 95,
+    "printed_page": "93",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 96,
+    "printed_page": "94",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 97,
+    "printed_page": "95",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 98,
+    "printed_page": "96",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 99,
+    "printed_page": "97",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 100,
+    "printed_page": "98",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-081-100.md"
+  },
+  {
+    "page": 101,
+    "printed_page": "99",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 102,
+    "printed_page": "100",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 103,
+    "printed_page": "101",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 104,
+    "printed_page": "102",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 105,
+    "printed_page": "103",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 106,
+    "printed_page": "104",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "core",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 107,
+    "printed_page": "105",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 108,
+    "printed_page": "106",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 109,
+    "printed_page": "107",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 110,
+    "printed_page": "108",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 111,
+    "printed_page": "109",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 112,
+    "printed_page": "110",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 113,
+    "printed_page": "111",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 114,
+    "printed_page": "112",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 115,
+    "printed_page": "113",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 116,
+    "printed_page": "114",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 117,
+    "printed_page": "115",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 118,
+    "printed_page": "116",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 119,
+    "printed_page": "117",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 120,
+    "printed_page": "118",
+    "volume": "Vol I",
+    "section": "Physiology (PY)",
+    "host_code": "PY",
+    "mode": "integ",
+    "notes_file": "pages-101-120.md"
+  },
+  {
+    "page": 121,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI) \u2014 Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 122,
+    "printed_page": "119",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 123,
+    "printed_page": "120",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 124,
+    "printed_page": "121",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 125,
+    "printed_page": "122",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 126,
+    "printed_page": "123",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 127,
+    "printed_page": "124",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 128,
+    "printed_page": "125",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 129,
+    "printed_page": "126",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 130,
+    "printed_page": "127",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 131,
+    "printed_page": "128",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 132,
+    "printed_page": "129",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "integ",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 133,
+    "printed_page": "130",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "integ",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 134,
+    "printed_page": "131",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "integ",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 135,
+    "printed_page": "132",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "integ",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 136,
+    "printed_page": "133",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "integ",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 137,
+    "printed_page": "134",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "integ",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 138,
+    "printed_page": "135",
+    "volume": "Vol I",
+    "section": "Biochemistry (BI)",
+    "host_code": "BI",
+    "mode": "integ",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 139,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 140,
+    "printed_page": "136",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-121-140.md"
+  },
+  {
+    "page": 141,
+    "printed_page": "137",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 142,
+    "printed_page": "138",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 143,
+    "printed_page": "139",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 144,
+    "printed_page": "140",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 145,
+    "printed_page": "141",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 146,
+    "printed_page": "142",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 147,
+    "printed_page": "143",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 148,
+    "printed_page": "144",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "core",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 149,
+    "printed_page": "145",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 150,
+    "printed_page": "146",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 151,
+    "printed_page": "147",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 152,
+    "printed_page": "148",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 153,
+    "printed_page": "149",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 154,
+    "printed_page": "150",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 155,
+    "printed_page": "151",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 156,
+    "printed_page": "152",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 157,
+    "printed_page": "153",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 158,
+    "printed_page": "154",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 159,
+    "printed_page": "155",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 160,
+    "printed_page": "156",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-141-160.md"
+  },
+  {
+    "page": 161,
+    "printed_page": "157",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 162,
+    "printed_page": "158",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 163,
+    "printed_page": "159",
+    "volume": "Vol I",
+    "section": "Pharmacology (PH)",
+    "host_code": "PH",
+    "mode": "integ",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 164,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Pathology (PA) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 165,
+    "printed_page": "160",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 166,
+    "printed_page": "161",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 167,
+    "printed_page": "162",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 168,
+    "printed_page": "163",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 169,
+    "printed_page": "164",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 170,
+    "printed_page": "165",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 171,
+    "printed_page": "166",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 172,
+    "printed_page": "167",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 173,
+    "printed_page": "168",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 174,
+    "printed_page": "169",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 175,
+    "printed_page": "170",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 176,
+    "printed_page": "171",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 177,
+    "printed_page": "172",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 178,
+    "printed_page": "173",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 179,
+    "printed_page": "174",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 180,
+    "printed_page": "175",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-161-180.md"
+  },
+  {
+    "page": 181,
+    "printed_page": "176",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 182,
+    "printed_page": "177",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 183,
+    "printed_page": "178",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 184,
+    "printed_page": "179",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "core",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 185,
+    "printed_page": "180",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 186,
+    "printed_page": "181",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 187,
+    "printed_page": "182",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 188,
+    "printed_page": "183",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 189,
+    "printed_page": "184",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 190,
+    "printed_page": "185",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 191,
+    "printed_page": "186",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 192,
+    "printed_page": "187",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 193,
+    "printed_page": "188",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 194,
+    "printed_page": "189",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 195,
+    "printed_page": "190",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 196,
+    "printed_page": "191",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 197,
+    "printed_page": "192",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 198,
+    "printed_page": "193",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 199,
+    "printed_page": "194",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 200,
+    "printed_page": "195",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-181-200.md"
+  },
+  {
+    "page": 201,
+    "printed_page": "196",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 202,
+    "printed_page": "197",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 203,
+    "printed_page": "198",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 204,
+    "printed_page": "199",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 205,
+    "printed_page": "200",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 206,
+    "printed_page": "201",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 207,
+    "printed_page": "202",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 208,
+    "printed_page": "203",
+    "volume": "Vol I",
+    "section": "Pathology (PA)",
+    "host_code": "PA",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 209,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Microbiology (MI) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 210,
+    "printed_page": "205",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "core",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 211,
+    "printed_page": "206",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "core",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 212,
+    "printed_page": "207",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "core",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 213,
+    "printed_page": "208",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "core",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 214,
+    "printed_page": "209",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "core",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 215,
+    "printed_page": "210",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "core",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 216,
+    "printed_page": "211",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "core",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 217,
+    "printed_page": "212",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 218,
+    "printed_page": "213",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 219,
+    "printed_page": "214",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 220,
+    "printed_page": "215",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-201-220.md"
+  },
+  {
+    "page": 221,
+    "printed_page": "216",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 222,
+    "printed_page": "217",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 223,
+    "printed_page": "218",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 224,
+    "printed_page": "219",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 225,
+    "printed_page": "220",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 226,
+    "printed_page": "221",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 227,
+    "printed_page": "222",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 228,
+    "printed_page": "223",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 229,
+    "printed_page": "224",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 230,
+    "printed_page": "225",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 231,
+    "printed_page": "226",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 232,
+    "printed_page": "227",
+    "volume": "Vol I",
+    "section": "Microbiology (MI)",
+    "host_code": "MI",
+    "mode": "integ",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 233,
+    "printed_page": "-",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 234,
+    "printed_page": "228",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 235,
+    "printed_page": "229",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 236,
+    "printed_page": "230",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 237,
+    "printed_page": "231",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 238,
+    "printed_page": "232",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 239,
+    "printed_page": "233",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 240,
+    "printed_page": "234",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-221-240.md"
+  },
+  {
+    "page": 241,
+    "printed_page": "235",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 242,
+    "printed_page": "236",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 243,
+    "printed_page": "237",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 244,
+    "printed_page": "238",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 245,
+    "printed_page": "239",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 246,
+    "printed_page": "240",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 247,
+    "printed_page": "241",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 248,
+    "printed_page": "242",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 249,
+    "printed_page": "243",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 250,
+    "printed_page": "244",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 251,
+    "printed_page": "245",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 252,
+    "printed_page": "246",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 253,
+    "printed_page": "247",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 254,
+    "printed_page": "248",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "core",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 255,
+    "printed_page": "249",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "integ",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 256,
+    "printed_page": "250",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "integ",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 257,
+    "printed_page": "251",
+    "volume": "Vol I",
+    "section": "Forensic Medicine & Toxicology (FM)",
+    "host_code": "FM",
+    "mode": "integ",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 258,
+    "printed_page": "252",
+    "volume": "Vol I",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 259,
+    "printed_page": "253",
+    "volume": "Vol I",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 260,
+    "printed_page": "254",
+    "volume": "Vol I",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-241-260.md"
+  },
+  {
+    "page": 261,
+    "printed_page": "255",
+    "volume": "Vol I",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 262,
+    "printed_page": "256",
+    "volume": "Vol I",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 263,
+    "printed_page": "257",
+    "volume": "Vol I",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 264,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Volume-II Cover",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 265,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 2)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 266,
+    "printed_page": "2",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 3)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 267,
+    "printed_page": "3",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 4)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 268,
+    "printed_page": "4",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 5)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 269,
+    "printed_page": "5",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 6)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 270,
+    "printed_page": "6",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 7)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 271,
+    "printed_page": "7",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 8)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 272,
+    "printed_page": "8",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 9)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 273,
+    "printed_page": "9",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 10)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 274,
+    "printed_page": "10",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 11)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 275,
+    "printed_page": "11",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 12)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 276,
+    "printed_page": "12",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 13)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 277,
+    "printed_page": "13",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 14)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 278,
+    "printed_page": "14",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 15)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 279,
+    "printed_page": "15",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 16)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 280,
+    "printed_page": "16",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 17)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-261-280.md"
+  },
+  {
+    "page": 281,
+    "printed_page": "17",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 18)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 282,
+    "printed_page": "18",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 19)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 283,
+    "printed_page": "19",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 20)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 284,
+    "printed_page": "20",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 21)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 285,
+    "printed_page": "21",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 22)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 286,
+    "printed_page": "22",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 23)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 287,
+    "printed_page": "23",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 24)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 288,
+    "printed_page": "24",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 25)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 289,
+    "printed_page": "25",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 26)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 290,
+    "printed_page": "26",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 27)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 291,
+    "printed_page": "27",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 28)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 292,
+    "printed_page": "28",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 29)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 293,
+    "printed_page": "29",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 30)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 294,
+    "printed_page": "30",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 31)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 295,
+    "printed_page": "31",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 32)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 296,
+    "printed_page": "32",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 33)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 297,
+    "printed_page": "33",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 34)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 298,
+    "printed_page": "34",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 35)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 299,
+    "printed_page": "35",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 36)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 300,
+    "printed_page": "36",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 37)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-281-300.md"
+  },
+  {
+    "page": 301,
+    "printed_page": "37",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 38)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 302,
+    "printed_page": "38",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 39)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 303,
+    "printed_page": "39",
+    "volume": "Vol II",
+    "section": "Vol II Front Matter (SHA-256 identical text to Vol I PDF p. 40)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 304,
+    "printed_page": "40",
+    "volume": "Vol II",
+    "section": "Volume II Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 305,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM) \u2014 Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 306,
+    "printed_page": "41",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 307,
+    "printed_page": "42",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 308,
+    "printed_page": "43",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 309,
+    "printed_page": "44",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 310,
+    "printed_page": "45",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 311,
+    "printed_page": "46",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 312,
+    "printed_page": "47",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 313,
+    "printed_page": "48",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 314,
+    "printed_page": "49",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 315,
+    "printed_page": "50",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 316,
+    "printed_page": "51",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "core",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 317,
+    "printed_page": "52",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 318,
+    "printed_page": "53",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 319,
+    "printed_page": "54",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 320,
+    "printed_page": "55",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-301-320.md"
+  },
+  {
+    "page": 321,
+    "printed_page": "56",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 322,
+    "printed_page": "57",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 323,
+    "printed_page": "58",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 324,
+    "printed_page": "59",
+    "volume": "Vol II",
+    "section": "Community Medicine (CM)",
+    "host_code": "CM",
+    "mode": "integ",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 325,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "General Medicine (IM) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 326,
+    "printed_page": "60",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 327,
+    "printed_page": "61",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 328,
+    "printed_page": "62",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 329,
+    "printed_page": "63",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 330,
+    "printed_page": "64",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 331,
+    "printed_page": "65",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 332,
+    "printed_page": "66",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 333,
+    "printed_page": "67",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 334,
+    "printed_page": "68",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 335,
+    "printed_page": "69",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 336,
+    "printed_page": "70",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 337,
+    "printed_page": "71",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 338,
+    "printed_page": "72",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 339,
+    "printed_page": "73",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 340,
+    "printed_page": "74",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-321-340.md"
+  },
+  {
+    "page": 341,
+    "printed_page": "75",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 342,
+    "printed_page": "76",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 343,
+    "printed_page": "77",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 344,
+    "printed_page": "78",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 345,
+    "printed_page": "79",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 346,
+    "printed_page": "80",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 347,
+    "printed_page": "81",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 348,
+    "printed_page": "82",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 349,
+    "printed_page": "83",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 350,
+    "printed_page": "84",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 351,
+    "printed_page": "85",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 352,
+    "printed_page": "86",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 353,
+    "printed_page": "87",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 354,
+    "printed_page": "88",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 355,
+    "printed_page": "89",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 356,
+    "printed_page": "90",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 357,
+    "printed_page": "91",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 358,
+    "printed_page": "92",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 359,
+    "printed_page": "93",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 360,
+    "printed_page": "94",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-341-360.md"
+  },
+  {
+    "page": 361,
+    "printed_page": "95",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 362,
+    "printed_page": "96",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 363,
+    "printed_page": "97",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 364,
+    "printed_page": "98",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 365,
+    "printed_page": "99",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 366,
+    "printed_page": "100",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 367,
+    "printed_page": "101",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 368,
+    "printed_page": "102",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 369,
+    "printed_page": "103",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 370,
+    "printed_page": "104",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 371,
+    "printed_page": "105",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 372,
+    "printed_page": "106",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "core",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 373,
+    "printed_page": "107",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 374,
+    "printed_page": "108",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 375,
+    "printed_page": "109",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 376,
+    "printed_page": "110",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 377,
+    "printed_page": "111",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 378,
+    "printed_page": "112",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 379,
+    "printed_page": "113",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 380,
+    "printed_page": "114",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-361-380.md"
+  },
+  {
+    "page": 381,
+    "printed_page": "115",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 382,
+    "printed_page": "116",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 383,
+    "printed_page": "117",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 384,
+    "printed_page": "118",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 385,
+    "printed_page": "119",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 386,
+    "printed_page": "120",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 387,
+    "printed_page": "121",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 388,
+    "printed_page": "122",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 389,
+    "printed_page": "123",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 390,
+    "printed_page": "124",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 391,
+    "printed_page": "125",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 392,
+    "printed_page": "126",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 393,
+    "printed_page": "127",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 394,
+    "printed_page": "128",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 395,
+    "printed_page": "129",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 396,
+    "printed_page": "130",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 397,
+    "printed_page": "131",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 398,
+    "printed_page": "132",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 399,
+    "printed_page": "133",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 400,
+    "printed_page": "134",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-381-400.md"
+  },
+  {
+    "page": 401,
+    "printed_page": "135",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 402,
+    "printed_page": "136",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 403,
+    "printed_page": "137",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 404,
+    "printed_page": "138",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 405,
+    "printed_page": "139",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 406,
+    "printed_page": "140",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 407,
+    "printed_page": "141",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 408,
+    "printed_page": "142",
+    "volume": "Vol II",
+    "section": "General Medicine (IM)",
+    "host_code": "IM",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 409,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 410,
+    "printed_page": "143",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT)",
+    "host_code": "CT",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 411,
+    "printed_page": "144",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT)",
+    "host_code": "CT",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 412,
+    "printed_page": "145",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT)",
+    "host_code": "CT",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 413,
+    "printed_page": "146",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT)",
+    "host_code": "CT",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 414,
+    "printed_page": "147",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT)",
+    "host_code": "CT",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 415,
+    "printed_page": "148",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT)",
+    "host_code": "CT",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 416,
+    "printed_page": "149",
+    "volume": "Vol II",
+    "section": "Respiratory Medicine (CT)",
+    "host_code": "CT",
+    "mode": "integ",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 417,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 418,
+    "printed_page": "150",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 419,
+    "printed_page": "151",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 420,
+    "printed_page": "152",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-401-420.md"
+  },
+  {
+    "page": 421,
+    "printed_page": "153",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 422,
+    "printed_page": "154",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 423,
+    "printed_page": "155",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 424,
+    "printed_page": "156",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 425,
+    "printed_page": "157",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 426,
+    "printed_page": "158",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 427,
+    "printed_page": "159",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 428,
+    "printed_page": "160",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 429,
+    "printed_page": "161",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 430,
+    "printed_page": "162",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 431,
+    "printed_page": "163",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 432,
+    "printed_page": "164",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 433,
+    "printed_page": "165",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 434,
+    "printed_page": "166",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 435,
+    "printed_page": "167",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 436,
+    "printed_page": "168",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 437,
+    "printed_page": "169",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 438,
+    "printed_page": "170",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 439,
+    "printed_page": "171",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 440,
+    "printed_page": "172",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-421-440.md"
+  },
+  {
+    "page": 441,
+    "printed_page": "173",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 442,
+    "printed_page": "174",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 443,
+    "printed_page": "175",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 444,
+    "printed_page": "176",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 445,
+    "printed_page": "177",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 446,
+    "printed_page": "178",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 447,
+    "printed_page": "179",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 448,
+    "printed_page": "180",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 449,
+    "printed_page": "181",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 450,
+    "printed_page": "182",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 451,
+    "printed_page": "183",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 452,
+    "printed_page": "184",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 453,
+    "printed_page": "185",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 454,
+    "printed_page": "186",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 455,
+    "printed_page": "187",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 456,
+    "printed_page": "188",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 457,
+    "printed_page": "189",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "core",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 458,
+    "printed_page": "190",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 459,
+    "printed_page": "191",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 460,
+    "printed_page": "192",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-441-460.md"
+  },
+  {
+    "page": 461,
+    "printed_page": "193",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 462,
+    "printed_page": "194",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 463,
+    "printed_page": "195",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 464,
+    "printed_page": "196",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 465,
+    "printed_page": "197",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 466,
+    "printed_page": "198",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 467,
+    "printed_page": "199",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 468,
+    "printed_page": "200",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 469,
+    "printed_page": "201",
+    "volume": "Vol II",
+    "section": "Pediatrics (PE)",
+    "host_code": "PE",
+    "mode": "integ",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 470,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 471,
+    "printed_page": "203",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 472,
+    "printed_page": "204",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 473,
+    "printed_page": "205",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 474,
+    "printed_page": "206",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 475,
+    "printed_page": "207",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 476,
+    "printed_page": "208",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 477,
+    "printed_page": "209",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 478,
+    "printed_page": "210",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 479,
+    "printed_page": "211",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 480,
+    "printed_page": "212",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-461-480.md"
+  },
+  {
+    "page": 481,
+    "printed_page": "213",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 482,
+    "printed_page": "214",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "integ",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 483,
+    "printed_page": "215",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "integ",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 484,
+    "printed_page": "216",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "integ",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 485,
+    "printed_page": "217",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "integ",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 486,
+    "printed_page": "218",
+    "volume": "Vol II",
+    "section": "Psychiatry (PS)",
+    "host_code": "PS",
+    "mode": "integ",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 487,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 488,
+    "printed_page": "219",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 489,
+    "printed_page": "220",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 490,
+    "printed_page": "221",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 491,
+    "printed_page": "222",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 492,
+    "printed_page": "223",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 493,
+    "printed_page": "224",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 494,
+    "printed_page": "225",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 495,
+    "printed_page": "226",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 496,
+    "printed_page": "227",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 497,
+    "printed_page": "228",
+    "volume": "Vol II",
+    "section": "Dermatology, Venereology & Leprosy (DR)",
+    "host_code": "DR",
+    "mode": "integ",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 498,
+    "printed_page": "-",
+    "volume": "Vol II",
+    "section": "Physical Medicine & Rehabilitation (PM) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 499,
+    "printed_page": "229",
+    "volume": "Vol II",
+    "section": "Physical Medicine & Rehabilitation (PM)",
+    "host_code": "PM",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 500,
+    "printed_page": "230",
+    "volume": "Vol II",
+    "section": "Physical Medicine & Rehabilitation (PM)",
+    "host_code": "PM",
+    "mode": "core",
+    "notes_file": "pages-481-500.md"
+  },
+  {
+    "page": 501,
+    "printed_page": "231",
+    "volume": "Vol II",
+    "section": "Physical Medicine & Rehabilitation (PM)",
+    "host_code": "PM",
+    "mode": "core",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 502,
+    "printed_page": "232",
+    "volume": "Vol II",
+    "section": "Physical Medicine & Rehabilitation (PM)",
+    "host_code": "PM",
+    "mode": "core",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 503,
+    "printed_page": "233",
+    "volume": "Vol II",
+    "section": "Physical Medicine & Rehabilitation (PM)",
+    "host_code": "PM",
+    "mode": "core",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 504,
+    "printed_page": "234",
+    "volume": "Vol II",
+    "section": "Physical Medicine & Rehabilitation (PM)",
+    "host_code": "PM",
+    "mode": "integ",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 505,
+    "printed_page": "235",
+    "volume": "Vol II",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 506,
+    "printed_page": "236",
+    "volume": "Vol II",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 507,
+    "printed_page": "237",
+    "volume": "Vol II",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 508,
+    "printed_page": "238",
+    "volume": "Vol II",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 509,
+    "printed_page": "239",
+    "volume": "Vol II",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 510,
+    "printed_page": "240",
+    "volume": "Vol II",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 511,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Volume-III Cover",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 512,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 2)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 513,
+    "printed_page": "2",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 3)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 514,
+    "printed_page": "3",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 4)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 515,
+    "printed_page": "4",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 5)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 516,
+    "printed_page": "5",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 6)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 517,
+    "printed_page": "6",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 7)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 518,
+    "printed_page": "7",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 8)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 519,
+    "printed_page": "8",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 9)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 520,
+    "printed_page": "9",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 10)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-501-520.md"
+  },
+  {
+    "page": 521,
+    "printed_page": "10",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 11)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 522,
+    "printed_page": "11",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 12)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 523,
+    "printed_page": "12",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 13)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 524,
+    "printed_page": "13",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 14)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 525,
+    "printed_page": "14",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 15)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 526,
+    "printed_page": "15",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 16)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 527,
+    "printed_page": "16",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 17)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 528,
+    "printed_page": "17",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 18)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 529,
+    "printed_page": "18",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 19)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 530,
+    "printed_page": "19",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 20)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 531,
+    "printed_page": "20",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 21)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 532,
+    "printed_page": "21",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 22)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 533,
+    "printed_page": "22",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 23)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 534,
+    "printed_page": "23",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 24)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 535,
+    "printed_page": "24",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 25)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 536,
+    "printed_page": "25",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 26)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 537,
+    "printed_page": "26",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 27)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 538,
+    "printed_page": "27",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 28)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 539,
+    "printed_page": "28",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 29)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 540,
+    "printed_page": "29",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 30)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-521-540.md"
+  },
+  {
+    "page": 541,
+    "printed_page": "30",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 31)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 542,
+    "printed_page": "31",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 32)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 543,
+    "printed_page": "32",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 33)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 544,
+    "printed_page": "33",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 34)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 545,
+    "printed_page": "34",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 35)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 546,
+    "printed_page": "35",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 36)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 547,
+    "printed_page": "36",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 37)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 548,
+    "printed_page": "37",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 38)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 549,
+    "printed_page": "38",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 39)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 550,
+    "printed_page": "39",
+    "volume": "Vol III",
+    "section": "Vol III Front Matter (SHA-256 identical text to Vol I PDF p. 40)",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 551,
+    "printed_page": "40",
+    "volume": "Vol III",
+    "section": "Volume III Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 552,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "General Surgery (SU) \u2014 Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 553,
+    "printed_page": "41",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 554,
+    "printed_page": "42",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 555,
+    "printed_page": "43",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 556,
+    "printed_page": "44",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 557,
+    "printed_page": "45",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 558,
+    "printed_page": "46",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 559,
+    "printed_page": "47",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 560,
+    "printed_page": "48",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-541-560.md"
+  },
+  {
+    "page": 561,
+    "printed_page": "49",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 562,
+    "printed_page": "50",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 563,
+    "printed_page": "51",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 564,
+    "printed_page": "52",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 565,
+    "printed_page": "53",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 566,
+    "printed_page": "54",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 567,
+    "printed_page": "55",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "core",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 568,
+    "printed_page": "56",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 569,
+    "printed_page": "57",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 570,
+    "printed_page": "58",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 571,
+    "printed_page": "59",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 572,
+    "printed_page": "60",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 573,
+    "printed_page": "61",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 574,
+    "printed_page": "62",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 575,
+    "printed_page": "63",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 576,
+    "printed_page": "64",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 577,
+    "printed_page": "65",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 578,
+    "printed_page": "66",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 579,
+    "printed_page": "67",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 580,
+    "printed_page": "68",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-561-580.md"
+  },
+  {
+    "page": 581,
+    "printed_page": "69",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 582,
+    "printed_page": "70",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 583,
+    "printed_page": "71",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 584,
+    "printed_page": "72",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 585,
+    "printed_page": "73",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 586,
+    "printed_page": "74",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 587,
+    "printed_page": "75",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 588,
+    "printed_page": "76",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 589,
+    "printed_page": "77",
+    "volume": "Vol III",
+    "section": "General Surgery (SU)",
+    "host_code": "SU",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 590,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 591,
+    "printed_page": "79",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 592,
+    "printed_page": "80",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 593,
+    "printed_page": "81",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 594,
+    "printed_page": "82",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 595,
+    "printed_page": "83",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 596,
+    "printed_page": "84",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 597,
+    "printed_page": "85",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 598,
+    "printed_page": "86",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "core",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 599,
+    "printed_page": "87",
+    "volume": "Vol III",
+    "section": "Ophthalmology (OP)",
+    "host_code": "OP",
+    "mode": "integ",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 600,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-581-600.md"
+  },
+  {
+    "page": 601,
+    "printed_page": "89",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 602,
+    "printed_page": "90",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 603,
+    "printed_page": "91",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 604,
+    "printed_page": "92",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 605,
+    "printed_page": "93",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 606,
+    "printed_page": "94",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 607,
+    "printed_page": "95",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 608,
+    "printed_page": "96",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 609,
+    "printed_page": "97",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 610,
+    "printed_page": "98",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "integ",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 611,
+    "printed_page": "99",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "integ",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 612,
+    "printed_page": "100",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "integ",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 613,
+    "printed_page": "101",
+    "volume": "Vol III",
+    "section": "Otorhinolaryngology (ENT) (EN)",
+    "host_code": "EN",
+    "mode": "integ",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 614,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 615,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "OG \u2014 Blank page (0 text, 0 images)",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 616,
+    "printed_page": "102",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 617,
+    "printed_page": "103",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 618,
+    "printed_page": "104",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 619,
+    "printed_page": "105",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 620,
+    "printed_page": "106",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-601-620.md"
+  },
+  {
+    "page": 621,
+    "printed_page": "107",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 622,
+    "printed_page": "108",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 623,
+    "printed_page": "109",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 624,
+    "printed_page": "110",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 625,
+    "printed_page": "111",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 626,
+    "printed_page": "112",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 627,
+    "printed_page": "113",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 628,
+    "printed_page": "114",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 629,
+    "printed_page": "115",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 630,
+    "printed_page": "116",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 631,
+    "printed_page": "117",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 632,
+    "printed_page": "118",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 633,
+    "printed_page": "119",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "core",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 634,
+    "printed_page": "120",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 635,
+    "printed_page": "121",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 636,
+    "printed_page": "122",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 637,
+    "printed_page": "123",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 638,
+    "printed_page": "124",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 639,
+    "printed_page": "125",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 640,
+    "printed_page": "126",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-621-640.md"
+  },
+  {
+    "page": 641,
+    "printed_page": "127",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 642,
+    "printed_page": "128",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 643,
+    "printed_page": "129",
+    "volume": "Vol III",
+    "section": "Obstetrics & Gynaecology (OG)",
+    "host_code": "OG",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 644,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 645,
+    "printed_page": "130",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 646,
+    "printed_page": "131",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 647,
+    "printed_page": "132",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 648,
+    "printed_page": "133",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 649,
+    "printed_page": "134",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 650,
+    "printed_page": "135",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 651,
+    "printed_page": "136",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 652,
+    "printed_page": "137",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "core",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 653,
+    "printed_page": "138",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 654,
+    "printed_page": "139",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 655,
+    "printed_page": "140",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 656,
+    "printed_page": "141",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 657,
+    "printed_page": "142",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 658,
+    "printed_page": "143",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 659,
+    "printed_page": "144",
+    "volume": "Vol III",
+    "section": "Orthopaedics (OR)",
+    "host_code": "OR",
+    "mode": "integ",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 660,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-641-660.md"
+  },
+  {
+    "page": 661,
+    "printed_page": "145",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 662,
+    "printed_page": "146",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 663,
+    "printed_page": "147",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 664,
+    "printed_page": "148",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 665,
+    "printed_page": "149",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 666,
+    "printed_page": "150",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 667,
+    "printed_page": "151",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 668,
+    "printed_page": "152",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "integ",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 669,
+    "printed_page": "153",
+    "volume": "Vol III",
+    "section": "Anaesthesiology (AS)",
+    "host_code": "AS",
+    "mode": "integ",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 670,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Radiodiagnosis (RD) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 671,
+    "printed_page": "154",
+    "volume": "Vol III",
+    "section": "Radiodiagnosis (RD)",
+    "host_code": "RD",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 672,
+    "printed_page": "155",
+    "volume": "Vol III",
+    "section": "Radiodiagnosis (RD)",
+    "host_code": "RD",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 673,
+    "printed_page": "156",
+    "volume": "Vol III",
+    "section": "Radiodiagnosis (RD)",
+    "host_code": "RD",
+    "mode": "integ",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 674,
+    "printed_page": "157",
+    "volume": "Vol III",
+    "section": "Radiodiagnosis (RD)",
+    "host_code": "RD",
+    "mode": "integ",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 675,
+    "printed_page": "158",
+    "volume": "Vol III",
+    "section": "Radiodiagnosis (RD)",
+    "host_code": "RD",
+    "mode": "integ",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 676,
+    "printed_page": "159",
+    "volume": "Vol III",
+    "section": "Radiodiagnosis (RD)",
+    "host_code": "RD",
+    "mode": "integ",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 677,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Radiotherapy (RT) \u2014 Divider",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 678,
+    "printed_page": "160",
+    "volume": "Vol III",
+    "section": "Radiotherapy (RT)",
+    "host_code": "RT",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 679,
+    "printed_page": "161",
+    "volume": "Vol III",
+    "section": "Radiotherapy (RT)",
+    "host_code": "RT",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 680,
+    "printed_page": "162",
+    "volume": "Vol III",
+    "section": "Radiotherapy (RT)",
+    "host_code": "RT",
+    "mode": "core",
+    "notes_file": "pages-661-680.md"
+  },
+  {
+    "page": 681,
+    "printed_page": "-",
+    "volume": "Vol III",
+    "section": "Dentistry (DE) \u2014 Divider",
+    "host_code": null,
+    "mode": "core",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 682,
+    "printed_page": "163",
+    "volume": "Vol III",
+    "section": "Dentistry (DE)",
+    "host_code": "DE",
+    "mode": "core",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 683,
+    "printed_page": "164",
+    "volume": "Vol III",
+    "section": "Dentistry (DE)",
+    "host_code": "DE",
+    "mode": "core",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 684,
+    "printed_page": "165",
+    "volume": "Vol III",
+    "section": "Dentistry (DE)",
+    "host_code": "DE",
+    "mode": "core",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 685,
+    "printed_page": "166",
+    "volume": "Vol III",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 686,
+    "printed_page": "167",
+    "volume": "Vol III",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 687,
+    "printed_page": "168",
+    "volume": "Vol III",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 688,
+    "printed_page": "169",
+    "volume": "Vol III",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 689,
+    "printed_page": "170",
+    "volume": "Vol III",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-681-690.md"
+  },
+  {
+    "page": 690,
+    "printed_page": "171",
+    "volume": "Vol III",
+    "section": "List of contributing subject Experts",
+    "host_code": null,
+    "mode": "other",
+    "notes_file": "pages-681-690.md"
+  }
+]

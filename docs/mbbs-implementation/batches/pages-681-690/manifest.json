@@ -1,0 +1,184 @@
+{
+  "batch_id": "B35",
+  "source_stem": "pages-681-690",
+  "source_path": "notes/pages-681-690.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    681,
+    690
+  ],
+  "page_count": 10,
+  "subjects": [
+    "DE"
+  ],
+  "counts": {
+    "owning_rows": 23,
+    "cross_listings": 1,
+    "topic_starts": 5,
+    "parts": 3
+  },
+  "part_ids": [
+    "B35-01",
+    "B35-02",
+    "B35-03"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B34",
+    "prev_manifest": "../pages-661-680/manifest.json",
+    "next_batch": null,
+    "next_manifest": null
+  },
+  "cross_listed_owner_batches": [
+    "B09"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 681,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Dentistry (DE) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 682,
+      "printed_page": "163",
+      "volume": "Vol III",
+      "section": "Dentistry (DE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B35-01"
+      ],
+      "subjects": [
+        "DE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 683,
+      "printed_page": "164",
+      "volume": "Vol III",
+      "section": "Dentistry (DE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B35-01",
+        "B35-02"
+      ],
+      "subjects": [
+        "DE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 684,
+      "printed_page": "165",
+      "volume": "Vol III",
+      "section": "Dentistry (DE)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B35-02",
+        "B35-03"
+      ],
+      "subjects": [
+        "DE"
+      ],
+      "owning_count": 3,
+      "integration_count": 1,
+      "flags": []
+    },
+    {
+      "pdf_page": 685,
+      "printed_page": "166",
+      "volume": "Vol III",
+      "section": "Vol III contributing subject Experts (1/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 686,
+      "printed_page": "167",
+      "volume": "Vol III",
+      "section": "Vol III contributing subject Experts (2/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 687,
+      "printed_page": "168",
+      "volume": "Vol III",
+      "section": "Vol III contributing subject Experts (3/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 688,
+      "printed_page": "169",
+      "volume": "Vol III",
+      "section": "Vol III contributing subject Experts (4/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 689,
+      "printed_page": "170",
+      "volume": "Vol III",
+      "section": "Vol III contributing subject Experts (5/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 690,
+      "printed_page": "171",
+      "volume": "Vol III",
+      "section": "Vol III contributing subject Experts (6/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "batch_id": "B17",
+  "source_stem": "pages-321-340",
+  "source_path": "notes/pages-321-340.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    321,
+    340
+  ],
+  "page_count": 20,
+  "subjects": [
+    "CM",
+    "IM"
+  ],
+  "counts": {
+    "owning_rows": 161,
+    "cross_listings": 43,
+    "topic_starts": 7,
+    "parts": 14
+  },
+  "part_ids": [
+    "B17-01",
+    "B17-02",
+    "B17-03",
+    "B17-04",
+    "B17-05",
+    "B17-06",
+    "B17-07",
+    "B17-08",
+    "B17-09",
+    "B17-10",
+    "B17-11",
+    "B17-12",
+    "B17-13",
+    "B17-14"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B16",
+    "prev_manifest": "../pages-301-320/manifest.json",
+    "next_batch": "B18",
+    "next_manifest": "../pages-341-360/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B21",
+    "B22",
+    "B23",
+    "B28"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 321,
+      "printed_page": "56",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B17-13"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 322,
+      "printed_page": "57",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B17-13"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 323,
+      "printed_page": "58",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B17-13",
+        "B17-14"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 324,
+      "printed_page": "59",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B17-14"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 325,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "General Medicine (IM) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 326,
+      "printed_page": "60",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-01"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 327,
+      "printed_page": "61",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-01"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 328,
+      "printed_page": "62",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-01",
+        "B17-02"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 329,
+      "printed_page": "63",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-02",
+        "B17-03"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 330,
+      "printed_page": "64",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-03",
+        "B17-04"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 331,
+      "printed_page": "65",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-04",
+        "B17-05"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 332,
+      "printed_page": "66",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-05"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 333,
+      "printed_page": "67",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-06"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 334,
+      "printed_page": "68",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-06"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 335,
+      "printed_page": "69",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-06",
+        "B17-07",
+        "B17-08"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 336,
+      "printed_page": "70",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-08"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 337,
+      "printed_page": "71",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-08",
+        "B17-09"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 338,
+      "printed_page": "72",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-09"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 339,
+      "printed_page": "73",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-09",
+        "B17-10",
+        "B17-11"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 340,
+      "printed_page": "74",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B17-11",
+        "B17-12"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

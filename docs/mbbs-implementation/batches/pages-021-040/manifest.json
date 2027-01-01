@@ -1,0 +1,314 @@
+{
+  "batch_id": "B02",
+  "source_stem": "pages-021-040",
+  "source_path": "notes/pages-021-040.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    21,
+    40
+  ],
+  "page_count": 20,
+  "subjects": [],
+  "counts": {
+    "owning_rows": 0,
+    "cross_listings": 0,
+    "topic_starts": 0,
+    "parts": 3
+  },
+  "part_ids": [
+    "B02-01",
+    "B02-02",
+    "B02-03"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B01",
+    "prev_manifest": "../pages-001-020/manifest.json",
+    "next_batch": "B03",
+    "next_manifest": "../pages-041-060/manifest.json"
+  },
+  "cross_listed_owner_batches": [],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 21,
+      "printed_page": "20",
+      "volume": "Vol I",
+      "section": "Section 1 (GMR 2018, Clauses 3.3.4, 3.4, 3.5)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 22,
+      "printed_page": "21",
+      "volume": "Vol I",
+      "section": "Section 2 — Subject-wise outcomes (Intro)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 23,
+      "printed_page": "22",
+      "volume": "Vol I",
+      "section": "Section 2 — Topics & outcomes in Pre-clinical & Para-clinical subjects",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 24,
+      "printed_page": "23",
+      "volume": "Vol I",
+      "section": "Section 2 — Topics & outcomes in Medicine and Allied subjects",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 25,
+      "printed_page": "24",
+      "volume": "Vol I",
+      "section": "Section 2 — Topics & outcomes in Surgery and Allied subjects",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 26,
+      "printed_page": "25",
+      "volume": "Vol I",
+      "section": "Section 3 — Sample topics used for alignment & integration (Intro)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 27,
+      "printed_page": "26",
+      "volume": "Vol I",
+      "section": "Section 3 — Divider: Understanding the competencies table",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 28,
+      "printed_page": "27",
+      "volume": "Vol I",
+      "section": "Section 3 — Annotated Diagram: Understanding the competencies table",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 29,
+      "printed_page": "28",
+      "volume": "Vol I",
+      "section": "Section 3 — Divider: Deriving learning objectives from competencies",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 30,
+      "printed_page": "29",
+      "volume": "Vol I",
+      "section": "Section 3 — Annotated Diagram: Deriving learning objectives from competencies",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 31,
+      "printed_page": "30",
+      "volume": "Vol I",
+      "section": "Section 3 — Divider: Deriving learning methods from competencies",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 32,
+      "printed_page": "31",
+      "volume": "Vol I",
+      "section": "Section 3 — Annotated Diagram: Deriving learning methods from competencies",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 33,
+      "printed_page": "32",
+      "volume": "Vol I",
+      "section": "Section 3 — Divider: Deriving assessment methods from competencies",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 34,
+      "printed_page": "33",
+      "volume": "Vol I",
+      "section": "Section 3 — Annotated Diagram: Deriving assessment methods from competencies-1",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 35,
+      "printed_page": "34",
+      "volume": "Vol I",
+      "section": "Section 3 — Annotated Diagram: Deriving assessment methods from competencies-2",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 36,
+      "printed_page": "35",
+      "volume": "Vol I",
+      "section": "Section 3 — The concept of integration",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 37,
+      "printed_page": "36",
+      "volume": "Vol I",
+      "section": "Section 3 — Figure 1: Integration concepts framed in the GMR (Harden)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 38,
+      "printed_page": "37",
+      "volume": "Vol I",
+      "section": "Definitions used in the Manual — Definitions & Action Verbs",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-03"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 39,
+      "printed_page": "38",
+      "volume": "Vol I",
+      "section": "Definitions used in the Manual — Note & Explanation of terms",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-03"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 40,
+      "printed_page": "39",
+      "volume": "Vol I",
+      "section": "Definitions used in the Manual — Domains of learning & Levels of competency",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B02-03"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

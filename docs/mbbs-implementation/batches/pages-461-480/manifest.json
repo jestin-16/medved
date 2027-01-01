@@ -1,0 +1,382 @@
+{
+  "batch_id": "B24",
+  "source_stem": "pages-461-480",
+  "source_path": "notes/pages-461-480.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    461,
+    480
+  ],
+  "page_count": 20,
+  "subjects": [
+    "PE",
+    "PS"
+  ],
+  "counts": {
+    "owning_rows": 112,
+    "cross_listings": 76,
+    "topic_starts": 19,
+    "parts": 10
+  },
+  "part_ids": [
+    "B24-01",
+    "B24-02",
+    "B24-03",
+    "B24-04",
+    "B24-05",
+    "B24-06",
+    "B24-07",
+    "B24-08",
+    "B24-09",
+    "B24-10"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B23",
+    "prev_manifest": "../pages-441-460/manifest.json",
+    "next_batch": "B25",
+    "next_manifest": "../pages-481-500/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B08",
+    "B11",
+    "B12",
+    "B13",
+    "B16",
+    "B19",
+    "B24",
+    "B25",
+    "B31",
+    "B32",
+    "B34"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 461,
+      "printed_page": "193",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-08"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 462,
+      "printed_page": "194",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-08"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 463,
+      "printed_page": "195",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-08"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 464,
+      "printed_page": "196",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-08",
+        "B24-09"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 465,
+      "printed_page": "197",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-09"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 6,
+      "flags": []
+    },
+    {
+      "pdf_page": 466,
+      "printed_page": "198",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-09"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 467,
+      "printed_page": "199",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-09"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 468,
+      "printed_page": "200",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-09",
+        "B24-10"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 469,
+      "printed_page": "201",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B24-10"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 470,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 471,
+      "printed_page": "203",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-01",
+        "B24-02"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 472,
+      "printed_page": "204",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-02"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 473,
+      "printed_page": "205",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-02",
+        "B24-03"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": [
+        "SOURCE_TRUNCATED"
+      ]
+    },
+    {
+      "pdf_page": 474,
+      "printed_page": "206",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-03"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 475,
+      "printed_page": "207",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-03",
+        "B24-04"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 476,
+      "printed_page": "208",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-04",
+        "B24-05"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 477,
+      "printed_page": "209",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-05",
+        "B24-06"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 478,
+      "printed_page": "210",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-06"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 479,
+      "printed_page": "211",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-06",
+        "B24-07"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 480,
+      "printed_page": "212",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B24-07"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

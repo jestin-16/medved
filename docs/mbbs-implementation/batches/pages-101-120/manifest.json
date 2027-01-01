@@ -1,0 +1,389 @@
+{
+  "batch_id": "B06",
+  "source_stem": "pages-101-120",
+  "source_path": "notes/pages-101-120.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    101,
+    120
+  ],
+  "page_count": 20,
+  "subjects": [
+    "PY"
+  ],
+  "counts": {
+    "owning_rows": 59,
+    "cross_listings": 149,
+    "topic_starts": 4,
+    "parts": 9
+  },
+  "part_ids": [
+    "B06-01",
+    "B06-02",
+    "B06-03",
+    "B06-04",
+    "B06-05",
+    "B06-06",
+    "B06-07",
+    "B06-08",
+    "B06-09"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B05",
+    "prev_manifest": "../pages-081-100/manifest.json",
+    "next_batch": "B07",
+    "next_manifest": "../pages-121-140/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B04",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B13",
+    "B17",
+    "B18",
+    "B19",
+    "B21",
+    "B22",
+    "B23",
+    "B28",
+    "B29",
+    "B30",
+    "B31",
+    "B34"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 101,
+      "printed_page": "99",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B06-01"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 102,
+      "printed_page": "100",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B06-01",
+        "B06-02"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 103,
+      "printed_page": "101",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B06-02",
+        "B06-03"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 104,
+      "printed_page": "102",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B06-03"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 105,
+      "printed_page": "103",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B06-03",
+        "B06-04"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 106,
+      "printed_page": "104",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B06-04",
+        "B06-05"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 6,
+      "integration_count": 6,
+      "flags": []
+    },
+    {
+      "pdf_page": 107,
+      "printed_page": "105",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-05"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 108,
+      "printed_page": "106",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-05",
+        "B06-06"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 109,
+      "printed_page": "107",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-06"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 110,
+      "printed_page": "108",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-06"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 111,
+      "printed_page": "109",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-06",
+        "B06-07"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 112,
+      "printed_page": "110",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-07"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 113,
+      "printed_page": "111",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-07"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 114,
+      "printed_page": "112",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-07",
+        "B06-08"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 115,
+      "printed_page": "113",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-08"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 116,
+      "printed_page": "114",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-08"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 117,
+      "printed_page": "115",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-08",
+        "B06-09"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 118,
+      "printed_page": "116",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-09"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 119,
+      "printed_page": "117",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-09"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 120,
+      "printed_page": "118",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B06-09"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 0,
+      "integration_count": 5,
+      "flags": []
+    }
+  ]
+}

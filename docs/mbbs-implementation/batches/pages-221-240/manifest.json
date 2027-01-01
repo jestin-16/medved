@@ -1,0 +1,378 @@
+{
+  "batch_id": "B12",
+  "source_stem": "pages-221-240",
+  "source_path": "notes/pages-221-240.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    221,
+    240
+  ],
+  "page_count": 20,
+  "subjects": [
+    "FM",
+    "MI"
+  ],
+  "counts": {
+    "owning_rows": 55,
+    "cross_listings": 118,
+    "topic_starts": 3,
+    "parts": 8
+  },
+  "part_ids": [
+    "B12-01",
+    "B12-02",
+    "B12-03",
+    "B12-04",
+    "B12-05",
+    "B12-06",
+    "B12-07",
+    "B12-08"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B11",
+    "prev_manifest": "../pages-201-220/manifest.json",
+    "next_batch": "B13",
+    "next_manifest": "../pages-241-260/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B17",
+    "B18",
+    "B19",
+    "B21",
+    "B22",
+    "B23",
+    "B25",
+    "B28",
+    "B29",
+    "B33",
+    "B35"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 221,
+      "printed_page": "216",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-05"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 222,
+      "printed_page": "217",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-05"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 223,
+      "printed_page": "218",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-05"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 224,
+      "printed_page": "219",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-05",
+        "B12-06"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 225,
+      "printed_page": "220",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-06"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 226,
+      "printed_page": "221",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-06",
+        "B12-07"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": [
+        "SOURCE_DUP_IM6_13"
+      ]
+    },
+    {
+      "pdf_page": 227,
+      "printed_page": "222",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-07"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 228,
+      "printed_page": "223",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-07"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 229,
+      "printed_page": "224",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-07",
+        "B12-08"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 230,
+      "printed_page": "225",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-08"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 231,
+      "printed_page": "226",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-08"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 232,
+      "printed_page": "227",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B12-08"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 233,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 234,
+      "printed_page": "228",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B12-01"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 235,
+      "printed_page": "229",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B12-01",
+        "B12-02"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 236,
+      "printed_page": "230",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B12-02"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 237,
+      "printed_page": "231",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B12-02",
+        "B12-03"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 238,
+      "printed_page": "232",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B12-03"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 239,
+      "printed_page": "233",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B12-03",
+        "B12-04"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 240,
+      "printed_page": "234",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B12-04"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

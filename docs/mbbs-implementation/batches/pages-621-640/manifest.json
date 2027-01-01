@@ -1,0 +1,379 @@
+{
+  "batch_id": "B32",
+  "source_stem": "pages-621-640",
+  "source_path": "notes/pages-621-640.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    621,
+    640
+  ],
+  "page_count": 20,
+  "subjects": [
+    "OG"
+  ],
+  "counts": {
+    "owning_rows": 92,
+    "cross_listings": 73,
+    "topic_starts": 26,
+    "parts": 9
+  },
+  "part_ids": [
+    "B32-01",
+    "B32-02",
+    "B32-03",
+    "B32-04",
+    "B32-05",
+    "B32-06",
+    "B32-07",
+    "B32-08",
+    "B32-09"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B31",
+    "prev_manifest": "../pages-601-620/manifest.json",
+    "next_batch": "B33",
+    "next_manifest": "../pages-641-660/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B13",
+    "B16",
+    "B25"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 621,
+      "printed_page": "107",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-01"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 622,
+      "printed_page": "108",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-01"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 6,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 623,
+      "printed_page": "109",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-01",
+        "B32-02"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 624,
+      "printed_page": "110",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-02"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 625,
+      "printed_page": "111",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-02"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 626,
+      "printed_page": "112",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-02",
+        "B32-03"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 627,
+      "printed_page": "113",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-03"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 628,
+      "printed_page": "114",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-03"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 629,
+      "printed_page": "115",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-04",
+        "B32-05"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 630,
+      "printed_page": "116",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-05"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 631,
+      "printed_page": "117",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-05",
+        "B32-06"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 632,
+      "printed_page": "118",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B32-06"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 633,
+      "printed_page": "119",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-07"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 634,
+      "printed_page": "120",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-07"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 635,
+      "printed_page": "121",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-07",
+        "B32-08"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 636,
+      "printed_page": "122",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-08"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 637,
+      "printed_page": "123",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-08"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 638,
+      "printed_page": "124",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-08"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 639,
+      "printed_page": "125",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-08",
+        "B32-09"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 640,
+      "printed_page": "126",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B32-09"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    }
+  ]
+}

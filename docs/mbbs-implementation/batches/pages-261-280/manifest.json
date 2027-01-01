@@ -1,0 +1,352 @@
+{
+  "batch_id": "B14",
+  "source_stem": "pages-261-280",
+  "source_path": "notes/pages-261-280.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    261,
+    280
+  ],
+  "page_count": 20,
+  "subjects": [],
+  "counts": {
+    "owning_rows": 0,
+    "cross_listings": 0,
+    "topic_starts": 0,
+    "parts": 1
+  },
+  "part_ids": [
+    "B14-01"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B13",
+    "prev_manifest": "../pages-241-260/manifest.json",
+    "next_batch": "B15",
+    "next_manifest": "../pages-281-300/manifest.json"
+  },
+  "cross_listed_owner_batches": [],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 261,
+      "printed_page": "255",
+      "volume": "Vol I",
+      "section": "Vol I contributing subject Experts (4/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 262,
+      "printed_page": "256",
+      "volume": "Vol I",
+      "section": "Vol I contributing subject Experts (5/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 263,
+      "printed_page": "257",
+      "volume": "Vol I",
+      "section": "Vol I contributing subject Experts (6/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 264,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Volume II cover",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 265,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 2) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 266,
+      "printed_page": "2",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 3) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 267,
+      "printed_page": "3",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 4) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 268,
+      "printed_page": "4",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 5) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 269,
+      "printed_page": "5",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 6) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 270,
+      "printed_page": "6",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 7) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 271,
+      "printed_page": "7",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 8) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 272,
+      "printed_page": "8",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 9) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 273,
+      "printed_page": "9",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 10) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 274,
+      "printed_page": "10",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 11) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 275,
+      "printed_page": "11",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 12) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 276,
+      "printed_page": "12",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 13) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 277,
+      "printed_page": "13",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 14) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 278,
+      "printed_page": "14",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 15) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 279,
+      "printed_page": "15",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 16) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 280,
+      "printed_page": "16",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 17) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [
+        "B14-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    }
+  ]
+}

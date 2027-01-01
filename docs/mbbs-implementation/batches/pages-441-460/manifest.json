@@ -1,0 +1,385 @@
+{
+  "batch_id": "B23",
+  "source_stem": "pages-441-460",
+  "source_path": "notes/pages-441-460.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    441,
+    460
+  ],
+  "page_count": 20,
+  "subjects": [
+    "PE"
+  ],
+  "counts": {
+    "owning_rows": 172,
+    "cross_listings": 30,
+    "topic_starts": 11,
+    "parts": 13
+  },
+  "part_ids": [
+    "B23-01",
+    "B23-02",
+    "B23-03",
+    "B23-04",
+    "B23-05",
+    "B23-06",
+    "B23-07",
+    "B23-08",
+    "B23-09",
+    "B23-10",
+    "B23-11",
+    "B23-12",
+    "B23-13"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B22",
+    "prev_manifest": "../pages-421-440/manifest.json",
+    "next_batch": "B24",
+    "next_manifest": "../pages-461-480/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B04",
+    "B06",
+    "B07",
+    "B09",
+    "B10"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 441,
+      "printed_page": "173",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-01"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 442,
+      "printed_page": "174",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-01",
+        "B23-02"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 443,
+      "printed_page": "175",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-02"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 444,
+      "printed_page": "176",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-02",
+        "B23-03"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 445,
+      "printed_page": "177",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-03",
+        "B23-04"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 446,
+      "printed_page": "178",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-04"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 447,
+      "printed_page": "179",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-04",
+        "B23-05"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 448,
+      "printed_page": "180",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-05"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 449,
+      "printed_page": "181",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-05",
+        "B23-06"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 450,
+      "printed_page": "182",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-06"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 451,
+      "printed_page": "183",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-06",
+        "B23-07",
+        "B23-08"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 452,
+      "printed_page": "184",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-08",
+        "B23-09"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 453,
+      "printed_page": "185",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-09"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 454,
+      "printed_page": "186",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-09",
+        "B23-10"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 455,
+      "printed_page": "187",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-10",
+        "B23-11"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 456,
+      "printed_page": "188",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B23-11"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 457,
+      "printed_page": "189",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B23-11",
+        "B23-12",
+        "B23-13"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 4,
+      "integration_count": 1,
+      "flags": []
+    },
+    {
+      "pdf_page": 458,
+      "printed_page": "190",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B23-13"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 459,
+      "printed_page": "191",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B23-13"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 460,
+      "printed_page": "192",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B23-13"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    }
+  ]
+}

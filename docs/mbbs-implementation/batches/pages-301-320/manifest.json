@@ -1,0 +1,368 @@
+{
+  "batch_id": "B16",
+  "source_stem": "pages-301-320",
+  "source_path": "notes/pages-301-320.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    301,
+    320
+  ],
+  "page_count": 20,
+  "subjects": [
+    "CM"
+  ],
+  "counts": {
+    "owning_rows": 107,
+    "cross_listings": 37,
+    "topic_starts": 20,
+    "parts": 8
+  },
+  "part_ids": [
+    "B16-01",
+    "B16-02",
+    "B16-03",
+    "B16-04",
+    "B16-05",
+    "B16-06",
+    "B16-07",
+    "B16-08"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B15",
+    "prev_manifest": "../pages-281-300/manifest.json",
+    "next_batch": "B17",
+    "next_manifest": "../pages-321-340/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B11",
+    "B12",
+    "B17",
+    "B18",
+    "B19",
+    "B24",
+    "B25",
+    "B30",
+    "B31",
+    "B32"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 301,
+      "printed_page": "37",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 38) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 302,
+      "printed_page": "38",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 39) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 303,
+      "printed_page": "39",
+      "volume": "Vol II",
+      "section": "Repeated Vol I front matter (PDF p. 40) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 304,
+      "printed_page": "40",
+      "volume": "Vol II",
+      "section": "Volume II divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 305,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 306,
+      "printed_page": "41",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-01"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 307,
+      "printed_page": "42",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-01",
+        "B16-02"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 308,
+      "printed_page": "43",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-02"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 309,
+      "printed_page": "44",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-02",
+        "B16-03"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 310,
+      "printed_page": "45",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-03"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 311,
+      "printed_page": "46",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-03",
+        "B16-04"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 312,
+      "printed_page": "47",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-04"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 313,
+      "printed_page": "48",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-04",
+        "B16-05"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 314,
+      "printed_page": "49",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-05"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 315,
+      "printed_page": "50",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B16-06"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 316,
+      "printed_page": "51",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B16-06",
+        "B16-07"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 7,
+      "integration_count": 1,
+      "flags": []
+    },
+    {
+      "pdf_page": 317,
+      "printed_page": "52",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B16-07"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 318,
+      "printed_page": "53",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B16-07"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 319,
+      "printed_page": "54",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B16-07"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 320,
+      "printed_page": "55",
+      "volume": "Vol II",
+      "section": "Community Medicine (CM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B16-07",
+        "B16-08"
+      ],
+      "subjects": [
+        "CM"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    }
+  ]
+}

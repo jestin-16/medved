@@ -1,0 +1,380 @@
+{
+  "batch_id": "B25",
+  "source_stem": "pages-481-500",
+  "source_path": "notes/pages-481-500.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    481,
+    500
+  ],
+  "page_count": 20,
+  "subjects": [
+    "DR",
+    "PM",
+    "PS"
+  ],
+  "counts": {
+    "owning_rows": 97,
+    "cross_listings": 57,
+    "topic_starts": 22,
+    "parts": 10
+  },
+  "part_ids": [
+    "B25-01",
+    "B25-02",
+    "B25-03",
+    "B25-04",
+    "B25-05",
+    "B25-06",
+    "B25-07",
+    "B25-08",
+    "B25-09",
+    "B25-10"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B24",
+    "prev_manifest": "../pages-461-480/manifest.json",
+    "next_batch": "B26",
+    "next_manifest": "../pages-501-520/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B06",
+    "B08",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B16",
+    "B18",
+    "B19",
+    "B21",
+    "B22",
+    "B23",
+    "B25",
+    "B26"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 481,
+      "printed_page": "213",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B25-01",
+        "B25-09"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 5,
+      "integration_count": 4,
+      "flags": [
+        "SOURCE_TRUNCATED"
+      ]
+    },
+    {
+      "pdf_page": 482,
+      "printed_page": "214",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B25-09"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 483,
+      "printed_page": "215",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B25-09"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 484,
+      "printed_page": "216",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B25-09",
+        "B25-10"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 485,
+      "printed_page": "217",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B25-10"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 486,
+      "printed_page": "218",
+      "volume": "Vol II",
+      "section": "Psychiatry (PS)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B25-10"
+      ],
+      "subjects": [
+        "PS"
+      ],
+      "owning_count": 0,
+      "integration_count": 2,
+      "flags": []
+    },
+    {
+      "pdf_page": 487,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 488,
+      "printed_page": "219",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-02"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 489,
+      "printed_page": "220",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-02"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 490,
+      "printed_page": "221",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-03"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 491,
+      "printed_page": "222",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-03",
+        "B25-04"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 492,
+      "printed_page": "223",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-04",
+        "B25-05"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 493,
+      "printed_page": "224",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-05"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 494,
+      "printed_page": "225",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-05",
+        "B25-06"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 495,
+      "printed_page": "226",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-06"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 496,
+      "printed_page": "227",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B25-08"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 497,
+      "printed_page": "228",
+      "volume": "Vol II",
+      "section": "Dermatology, Venereology & Leprosy (DR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B25-08"
+      ],
+      "subjects": [
+        "DR"
+      ],
+      "owning_count": 0,
+      "integration_count": 5,
+      "flags": []
+    },
+    {
+      "pdf_page": 498,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Physical Medicine & Rehabilitation (PM) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 499,
+      "printed_page": "229",
+      "volume": "Vol II",
+      "section": "Physical Medicine & Rehabilitation (PM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-07"
+      ],
+      "subjects": [
+        "PM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 500,
+      "printed_page": "230",
+      "volume": "Vol II",
+      "section": "Physical Medicine & Rehabilitation (PM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B25-07"
+      ],
+      "subjects": [
+        "PM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

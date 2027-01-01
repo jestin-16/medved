@@ -1,0 +1,369 @@
+{
+  "batch_id": "B33",
+  "source_stem": "pages-641-660",
+  "source_path": "notes/pages-641-660.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    641,
+    660
+  ],
+  "page_count": 20,
+  "subjects": [
+    "OG",
+    "OR"
+  ],
+  "counts": {
+    "owning_rows": 39,
+    "cross_listings": 80,
+    "topic_starts": 14,
+    "parts": 6
+  },
+  "part_ids": [
+    "B33-01",
+    "B33-02",
+    "B33-03",
+    "B33-04",
+    "B33-05",
+    "B33-06"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B32",
+    "prev_manifest": "../pages-621-640/manifest.json",
+    "next_batch": "B34",
+    "next_manifest": "../pages-661-680/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B04",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B17",
+    "B19",
+    "B22",
+    "B23",
+    "B25",
+    "B26",
+    "B34"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 641,
+      "printed_page": "127",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-04"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 642,
+      "printed_page": "128",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-04"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 643,
+      "printed_page": "129",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-04"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 0,
+      "integration_count": 5,
+      "flags": []
+    },
+    {
+      "pdf_page": 644,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 645,
+      "printed_page": "130",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B33-01",
+        "B33-02"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 646,
+      "printed_page": "131",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B33-02"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 647,
+      "printed_page": "132",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B33-02"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 648,
+      "printed_page": "133",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B33-02"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 4,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 649,
+      "printed_page": "134",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B33-03"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 4,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 650,
+      "printed_page": "135",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B33-03"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 4,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 651,
+      "printed_page": "136",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B33-03"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 4,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 652,
+      "printed_page": "137",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B33-03",
+        "B33-05"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 1,
+      "integration_count": 4,
+      "flags": []
+    },
+    {
+      "pdf_page": 653,
+      "printed_page": "138",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-05"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 654,
+      "printed_page": "139",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-05"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 655,
+      "printed_page": "140",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-05"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 656,
+      "printed_page": "141",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-05",
+        "B33-06"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 657,
+      "printed_page": "142",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-06"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 658,
+      "printed_page": "143",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-06"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 659,
+      "printed_page": "144",
+      "volume": "Vol III",
+      "section": "Orthopaedics (OR)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B33-06"
+      ],
+      "subjects": [
+        "OR"
+      ],
+      "owning_count": 0,
+      "integration_count": 2,
+      "flags": []
+    },
+    {
+      "pdf_page": 660,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Anaesthesiology (AS) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

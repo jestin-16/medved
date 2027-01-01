@@ -1,0 +1,44 @@
+{
+  "total_mapped": 2947,
+  "coverage": {
+    "New content required": 1888,
+    "Partially supported": 333,
+    "New feature required": 299,
+    "Physical practice required": 264,
+    "Faculty-managed": 161,
+    "Requires clarification": 2
+  },
+  "priority": {
+    "P2": 2154,
+    "P3": 499,
+    "P1": 294
+  },
+  "complexity": {
+    "Low": 1430,
+    "Medium": 1424,
+    "High": 93
+  },
+  "suitability_3d": {
+    "No": 2073,
+    "Medium": 374,
+    "High": 308,
+    "Low": 192
+  },
+  "simulation_suitability": {
+    "Low": 1708,
+    "High": 955,
+    "Medium": 284
+  },
+  "quiz_suitability": {
+    "High": 2512,
+    "Medium": 291,
+    "Low (attitude/comm needs rubric)": 142,
+    "Low": 2
+  },
+  "confidence": {
+    "High": 2782,
+    "Medium": 163,
+    "Low": 2
+  },
+  "distinct_recommendations": 99
+}

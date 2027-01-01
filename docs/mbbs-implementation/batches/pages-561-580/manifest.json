@@ -1,0 +1,379 @@
+{
+  "batch_id": "B29",
+  "source_stem": "pages-561-580",
+  "source_path": "notes/pages-561-580.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    561,
+    580
+  ],
+  "page_count": 20,
+  "subjects": [
+    "SU"
+  ],
+  "counts": {
+    "owning_rows": 61,
+    "cross_listings": 124,
+    "topic_starts": 8,
+    "parts": 9
+  },
+  "part_ids": [
+    "B29-01",
+    "B29-02",
+    "B29-03",
+    "B29-04",
+    "B29-05",
+    "B29-06",
+    "B29-07",
+    "B29-08",
+    "B29-09"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B28",
+    "prev_manifest": "../pages-541-560/manifest.json",
+    "next_batch": "B30",
+    "next_manifest": "../pages-581-600/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B04",
+    "B07",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B16"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 561,
+      "printed_page": "49",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B29-01"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 562,
+      "printed_page": "50",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B29-01"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 563,
+      "printed_page": "51",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B29-01",
+        "B29-02",
+        "B29-03"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 564,
+      "printed_page": "52",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B29-03"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 565,
+      "printed_page": "53",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B29-03",
+        "B29-04"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 566,
+      "printed_page": "54",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B29-04"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 567,
+      "printed_page": "55",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B29-04",
+        "B29-05"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 5,
+      "integration_count": 2,
+      "flags": []
+    },
+    {
+      "pdf_page": 568,
+      "printed_page": "56",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-05"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 569,
+      "printed_page": "57",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-05"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 570,
+      "printed_page": "58",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-05",
+        "B29-06"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 571,
+      "printed_page": "59",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-06"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 572,
+      "printed_page": "60",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-06"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 573,
+      "printed_page": "61",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-06",
+        "B29-07"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 574,
+      "printed_page": "62",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-07"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 575,
+      "printed_page": "63",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-07"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 576,
+      "printed_page": "64",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-07",
+        "B29-08"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 577,
+      "printed_page": "65",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-08"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 578,
+      "printed_page": "66",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-08"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 579,
+      "printed_page": "67",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-08"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 6,
+      "flags": []
+    },
+    {
+      "pdf_page": 580,
+      "printed_page": "68",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B29-08",
+        "B29-09"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    }
+  ]
+}

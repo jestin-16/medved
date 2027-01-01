@@ -1,0 +1,334 @@
+{
+  "batch_id": "B28",
+  "source_stem": "pages-541-560",
+  "source_path": "notes/pages-541-560.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    541,
+    560
+  ],
+  "page_count": 20,
+  "subjects": [
+    "SU"
+  ],
+  "counts": {
+    "owning_rows": 71,
+    "cross_listings": 0,
+    "topic_starts": 22,
+    "parts": 5
+  },
+  "part_ids": [
+    "B28-01",
+    "B28-02",
+    "B28-03",
+    "B28-04",
+    "B28-05"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B27",
+    "prev_manifest": "../pages-521-540/manifest.json",
+    "next_batch": "B29",
+    "next_manifest": "../pages-561-580/manifest.json"
+  },
+  "cross_listed_owner_batches": [],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 541,
+      "printed_page": "30",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 31) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 542,
+      "printed_page": "31",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 32) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 543,
+      "printed_page": "32",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 33) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 544,
+      "printed_page": "33",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 34) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 545,
+      "printed_page": "34",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 35) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 546,
+      "printed_page": "35",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 36) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 547,
+      "printed_page": "36",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 37) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 548,
+      "printed_page": "37",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 38) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 549,
+      "printed_page": "38",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 39) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 550,
+      "printed_page": "39",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 40) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 551,
+      "printed_page": "40",
+      "volume": "Vol III",
+      "section": "Volume III divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 552,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "General Surgery (SU) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 553,
+      "printed_page": "41",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-01"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 554,
+      "printed_page": "42",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-01"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 555,
+      "printed_page": "43",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-01",
+        "B28-02"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 556,
+      "printed_page": "44",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-02"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 557,
+      "printed_page": "45",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-02",
+        "B28-03"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 558,
+      "printed_page": "46",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-03",
+        "B28-04"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 559,
+      "printed_page": "47",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-04"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 560,
+      "printed_page": "48",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B28-04",
+        "B28-05"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

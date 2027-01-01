@@ -1,0 +1,313 @@
+{
+  "batch_id": "B01",
+  "source_stem": "pages-001-020",
+  "source_path": "notes/pages-001-020.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    1,
+    20
+  ],
+  "page_count": 20,
+  "subjects": [],
+  "counts": {
+    "owning_rows": 0,
+    "cross_listings": 0,
+    "topic_starts": 0,
+    "parts": 2
+  },
+  "part_ids": [
+    "B01-01",
+    "B01-02"
+  ],
+  "adjacent_batches": {
+    "prev_batch": null,
+    "prev_manifest": null,
+    "next_batch": "B02",
+    "next_manifest": "../pages-021-040/manifest.json"
+  },
+  "cross_listed_owner_batches": [],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 1,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Cover (Volume-I 2018)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 2,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Title page",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 3,
+      "printed_page": "2",
+      "volume": "Vol I",
+      "section": "Blank page",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 4,
+      "printed_page": "3",
+      "volume": "Vol I",
+      "section": "Foreword (1 of 2)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 5,
+      "printed_page": "4",
+      "volume": "Vol I",
+      "section": "Foreword (2 of 2)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 6,
+      "printed_page": "5",
+      "volume": "Vol I",
+      "section": "Contributors (1–5)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 7,
+      "printed_page": "6",
+      "volume": "Vol I",
+      "section": "Contributors (6–10)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 8,
+      "printed_page": "7",
+      "volume": "Vol I",
+      "section": "Grant of Copyright",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 9,
+      "printed_page": "8",
+      "volume": "Vol I",
+      "section": "Contents — Vol. I",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 10,
+      "printed_page": "9",
+      "volume": "Vol I",
+      "section": "Contents — Vol. II",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 11,
+      "printed_page": "10",
+      "volume": "Vol I",
+      "section": "Contents — Vol. III",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-01"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 12,
+      "printed_page": "11",
+      "volume": "Vol I",
+      "section": "Preamble (1 of 3)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 13,
+      "printed_page": "12",
+      "volume": "Vol I",
+      "section": "Preamble (2 of 3)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 14,
+      "printed_page": "13",
+      "volume": "Vol I",
+      "section": "Preamble (3 of 3)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 15,
+      "printed_page": "14",
+      "volume": "Vol I",
+      "section": "How to use the Manual / Section 1 (GMR 2018, Clause 2)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 16,
+      "printed_page": "15",
+      "volume": "Vol I",
+      "section": "Section 1 (GMR 2018, Clauses 2.1–2.2d)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 17,
+      "printed_page": "16",
+      "volume": "Vol I",
+      "section": "Section 1 (GMR 2018, Clause 2.2e–k)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 18,
+      "printed_page": "17",
+      "volume": "Vol I",
+      "section": "Section 1 (Table 11 ref, Clauses 2.3, 3, 3.1.1–3.1.3)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 19,
+      "printed_page": "18",
+      "volume": "Vol I",
+      "section": "Section 1 (Clauses 3.1.4–3.1.12)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 20,
+      "printed_page": "19",
+      "volume": "Vol I",
+      "section": "Section 1 (Clauses 3.1.13–3.1.15, 3.2, 3.3.1–3.3.3)",
+      "disposition": "policy_reference",
+      "part_ids": [
+        "B01-02"
+      ],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

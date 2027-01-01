@@ -1,0 +1,374 @@
+{
+  "batch_id": "B21",
+  "source_stem": "pages-401-420",
+  "source_path": "notes/pages-401-420.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    401,
+    420
+  ],
+  "page_count": 20,
+  "subjects": [
+    "CT",
+    "IM",
+    "PE"
+  ],
+  "counts": {
+    "owning_rows": 78,
+    "cross_listings": 99,
+    "topic_starts": 7,
+    "parts": 9
+  },
+  "part_ids": [
+    "B21-01",
+    "B21-02",
+    "B21-03",
+    "B21-04",
+    "B21-05",
+    "B21-06",
+    "B21-07",
+    "B21-08",
+    "B21-09"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B20",
+    "prev_manifest": "../pages-381-400/manifest.json",
+    "next_batch": "B22",
+    "next_manifest": "../pages-421-440/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B05",
+    "B08",
+    "B19",
+    "B22",
+    "B23",
+    "B24",
+    "B25",
+    "B26",
+    "B29",
+    "B30",
+    "B31",
+    "B33",
+    "B34",
+    "B35"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 401,
+      "printed_page": "135",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-07"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 402,
+      "printed_page": "136",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-07"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 403,
+      "printed_page": "137",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-07"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 404,
+      "printed_page": "138",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-08"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 405,
+      "printed_page": "139",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-08"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 406,
+      "printed_page": "140",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-08"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 407,
+      "printed_page": "141",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-09"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 408,
+      "printed_page": "142",
+      "volume": "Vol II",
+      "section": "General Medicine (IM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-09"
+      ],
+      "subjects": [
+        "IM"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 409,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 410,
+      "printed_page": "143",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-01"
+      ],
+      "subjects": [
+        "CT"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 411,
+      "printed_page": "144",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-01"
+      ],
+      "subjects": [
+        "CT"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 412,
+      "printed_page": "145",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-01",
+        "B21-02"
+      ],
+      "subjects": [
+        "CT"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 413,
+      "printed_page": "146",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-02"
+      ],
+      "subjects": [
+        "CT"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 414,
+      "printed_page": "147",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-02",
+        "B21-03"
+      ],
+      "subjects": [
+        "CT"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 415,
+      "printed_page": "148",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-06"
+      ],
+      "subjects": [
+        "CT"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 416,
+      "printed_page": "149",
+      "volume": "Vol II",
+      "section": "Respiratory Medicine (CT)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B21-06"
+      ],
+      "subjects": [
+        "CT"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 417,
+      "printed_page": "-",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 418,
+      "printed_page": "150",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-04"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 419,
+      "printed_page": "151",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-04",
+        "B21-05"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 420,
+      "printed_page": "152",
+      "volume": "Vol II",
+      "section": "Pediatrics (PE)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B21-05"
+      ],
+      "subjects": [
+        "PE"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

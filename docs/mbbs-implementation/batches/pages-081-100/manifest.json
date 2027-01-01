@@ -1,0 +1,386 @@
+{
+  "batch_id": "B05",
+  "source_stem": "pages-081-100",
+  "source_path": "notes/pages-081-100.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    81,
+    100
+  ],
+  "page_count": 20,
+  "subjects": [
+    "AN",
+    "PY"
+  ],
+  "counts": {
+    "owning_rows": 102,
+    "cross_listings": 85,
+    "topic_starts": 12,
+    "parts": 11
+  },
+  "part_ids": [
+    "B05-01",
+    "B05-02",
+    "B05-03",
+    "B05-04",
+    "B05-05",
+    "B05-06",
+    "B05-07",
+    "B05-08",
+    "B05-09",
+    "B05-10",
+    "B05-11"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B04",
+    "prev_manifest": "../pages-061-080/manifest.json",
+    "next_batch": "B06",
+    "next_manifest": "../pages-101-120/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B05",
+    "B06",
+    "B07",
+    "B09",
+    "B10",
+    "B12",
+    "B17",
+    "B18",
+    "B23",
+    "B25",
+    "B28",
+    "B29",
+    "B30",
+    "B31",
+    "B32",
+    "B33",
+    "B34",
+    "B35"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 81,
+      "printed_page": "79",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-01"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 82,
+      "printed_page": "80",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-01",
+        "B05-02"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 83,
+      "printed_page": "81",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B05-02",
+        "B05-09"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 1,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 84,
+      "printed_page": "82",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-09"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 85,
+      "printed_page": "83",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-09"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 86,
+      "printed_page": "84",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-09",
+        "B05-10"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 87,
+      "printed_page": "85",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-10"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 88,
+      "printed_page": "86",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-10"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 89,
+      "printed_page": "87",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-10"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 90,
+      "printed_page": "88",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-11"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 91,
+      "printed_page": "89",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-11"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 92,
+      "printed_page": "90",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B05-11"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 93,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Physiology (PY) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 94,
+      "printed_page": "92",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-03"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 95,
+      "printed_page": "93",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-04"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 96,
+      "printed_page": "94",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-04",
+        "B05-05"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 97,
+      "printed_page": "95",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-05",
+        "B05-06"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 98,
+      "printed_page": "96",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-06",
+        "B05-07"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 99,
+      "printed_page": "97",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-07"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 100,
+      "printed_page": "98",
+      "volume": "Vol I",
+      "section": "Physiology (PY)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B05-08"
+      ],
+      "subjects": [
+        "PY"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

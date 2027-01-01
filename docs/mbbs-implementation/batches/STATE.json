@@ -1,0 +1,2369 @@
+{
+  "schema_version": "1.0",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "plan_generation_status": "complete",
+  "next_action": "When implementation is requested, use prompts/00_baseline.md for MBBS-004 only.",
+  "batches": {
+    "B01": {
+      "source_stem": "pages-001-020",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B01-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B01-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B02": {
+      "source_stem": "pages-021-040",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B02-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B02-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B02-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B03": {
+      "source_stem": "pages-041-060",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B03-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-12": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-13": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B03-14": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B04": {
+      "source_stem": "pages-061-080",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B04-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-12": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-13": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-14": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B04-15": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B05": {
+      "source_stem": "pages-081-100",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B05-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B05-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B06": {
+      "source_stem": "pages-101-120",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B06-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B06-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B07": {
+      "source_stem": "pages-121-140",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B07-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B07-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B08": {
+      "source_stem": "pages-141-160",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B08-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B08-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B09": {
+      "source_stem": "pages-161-180",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B09-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B09-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B10": {
+      "source_stem": "pages-181-200",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B10-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B10-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B10-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B10-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B10-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B10-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B10-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B10-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B11": {
+      "source_stem": "pages-201-220",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B11-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B11-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B11-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B11-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B11-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B11-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B11-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B11-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B12": {
+      "source_stem": "pages-221-240",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B12-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B12-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B12-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B12-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B12-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B12-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B12-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B12-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B13": {
+      "source_stem": "pages-241-260",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B13-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B13-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B14": {
+      "source_stem": "pages-261-280",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B14-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B15": {
+      "source_stem": "pages-281-300",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B15-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B16": {
+      "source_stem": "pages-301-320",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B16-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B16-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B16-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B16-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B16-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B16-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B16-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B16-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B17": {
+      "source_stem": "pages-321-340",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B17-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-12": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-13": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B17-14": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B18": {
+      "source_stem": "pages-341-360",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B18-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-12": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-13": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-14": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-15": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B18-16": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B19": {
+      "source_stem": "pages-361-380",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B19-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B19-12": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B20": {
+      "source_stem": "pages-381-400",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B20-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B20-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B20-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B20-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B20-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B20-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B20-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B21": {
+      "source_stem": "pages-401-420",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B21-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B21-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B22": {
+      "source_stem": "pages-421-440",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B22-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B22-12": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B23": {
+      "source_stem": "pages-441-460",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B23-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-11": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-12": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B23-13": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B24": {
+      "source_stem": "pages-461-480",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B24-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B24-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B25": {
+      "source_stem": "pages-481-500",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B25-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B25-10": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B26": {
+      "source_stem": "pages-501-520",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B26-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B26-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B26-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B27": {
+      "source_stem": "pages-521-540",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B27-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B28": {
+      "source_stem": "pages-541-560",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B28-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B28-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B28-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B28-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B28-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B29": {
+      "source_stem": "pages-561-580",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B29-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B29-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B30": {
+      "source_stem": "pages-581-600",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B30-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B30-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B30-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B30-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B30-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B30-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B30-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B30-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B31": {
+      "source_stem": "pages-601-620",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B31-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B31-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B32": {
+      "source_stem": "pages-621-640",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B32-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B32-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B33": {
+      "source_stem": "pages-641-660",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B33-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B33-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B33-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B33-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B33-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B33-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B34": {
+      "source_stem": "pages-661-680",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B34-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-04": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-05": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-06": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-07": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-08": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B34-09": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    },
+    "B35": {
+      "source_stem": "pages-681-690",
+      "plan_status": "generated",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "faculty_review_status": "pending",
+      "parts": {
+        "B35-01": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B35-02": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        },
+        "B35-03": {
+          "implementation_status": "pending",
+          "test_status": "not_run",
+          "faculty_review_status": "pending",
+          "notes": ""
+        }
+      }
+    }
+  },
+  "updated_at": "2027-01-01T04:31:04.649330+00:00",
+  "branch_matches_pinned": true,
+  "tasks": {
+    "MBBS-001": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-002": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-003": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-004": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-005": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-006": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-007": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-008": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-009": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-010": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-011": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-012": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-013": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-014": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-015": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-016": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-017": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-018": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-019": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-020": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-021": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-022": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-023": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-024": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-025": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-026": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-027": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-028": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-029": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-030": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-031": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-032": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-033": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-034": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-035": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-036": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-037": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-038": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-039": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-040": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-041": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-042": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-043": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-044": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-045": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-046": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-047": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-048": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-049": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-050": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-051": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-052": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-053": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-054": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-055": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-056": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-057": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-058": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-059": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-060": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-061": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-062": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-063": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-064": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-065": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-066": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-067": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-068": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-069": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-070": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "MBBS-071": {
+      "status": "pending",
+      "evidence": ""
+    }
+  }
+}

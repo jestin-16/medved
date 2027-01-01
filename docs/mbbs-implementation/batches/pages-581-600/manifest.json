@@ -1,0 +1,374 @@
+{
+  "batch_id": "B30",
+  "source_stem": "pages-581-600",
+  "source_path": "notes/pages-581-600.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    581,
+    600
+  ],
+  "page_count": 20,
+  "subjects": [
+    "OP",
+    "SU"
+  ],
+  "counts": {
+    "owning_rows": 60,
+    "cross_listings": 96,
+    "topic_starts": 9,
+    "parts": 8
+  },
+  "part_ids": [
+    "B30-01",
+    "B30-02",
+    "B30-03",
+    "B30-04",
+    "B30-05",
+    "B30-06",
+    "B30-07",
+    "B30-08"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B29",
+    "prev_manifest": "../pages-561-580/manifest.json",
+    "next_batch": "B31",
+    "next_manifest": "../pages-601-620/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B04",
+    "B06",
+    "B08",
+    "B10",
+    "B13",
+    "B17",
+    "B18",
+    "B19",
+    "B22",
+    "B25",
+    "B26",
+    "B32",
+    "B33",
+    "B34"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 581,
+      "printed_page": "69",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-06"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 582,
+      "printed_page": "70",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-06"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 583,
+      "printed_page": "71",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-06"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 584,
+      "printed_page": "72",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-06",
+        "B30-07"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 585,
+      "printed_page": "73",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-07"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 586,
+      "printed_page": "74",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-07"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 587,
+      "printed_page": "75",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-07",
+        "B30-08"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 7,
+      "flags": []
+    },
+    {
+      "pdf_page": 588,
+      "printed_page": "76",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-08"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 589,
+      "printed_page": "77",
+      "volume": "Vol III",
+      "section": "General Surgery (SU)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-08"
+      ],
+      "subjects": [
+        "SU"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 590,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 591,
+      "printed_page": "79",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B30-01"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 592,
+      "printed_page": "80",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B30-01",
+        "B30-02"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 593,
+      "printed_page": "81",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B30-02"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 594,
+      "printed_page": "82",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B30-02",
+        "B30-03"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 595,
+      "printed_page": "83",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B30-03"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 596,
+      "printed_page": "84",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B30-03"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 597,
+      "printed_page": "85",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B30-04"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 598,
+      "printed_page": "86",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B30-04",
+        "B30-05"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 2,
+      "integration_count": 5,
+      "flags": []
+    },
+    {
+      "pdf_page": 599,
+      "printed_page": "87",
+      "volume": "Vol III",
+      "section": "Ophthalmology (OP)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B30-05"
+      ],
+      "subjects": [
+        "OP"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 600,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (EN) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

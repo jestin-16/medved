@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2027-01-01T09:50:00+05:30",
+  "repo_branch": "main",
+  "repo_commit": "e7c4434",
+  "source_branch": "origin/curriculum-analysis",
+  "source_commit": "ba81f3b",
+  "original_pdf_in_repo": false,
+  "original_pdf_note": "Extracted materials only (39 files from origin/curriculum-analysis). tmp/curriculum-research/m.pdf (2.3 MB) is not the 690-page 2018 CBME merged PDF.",
+  "edition": "MCI/BoG Competency Based Undergraduate Curriculum for the Indian Medical Graduate, 2018 (Vols I, II, III)",
+  "totals": {
+    "source_files": 39,
+    "notes_files": 35,
+    "pdf_pages": 690,
+    "volumes": 3,
+    "subjects": 23,
+    "topics_extracted": 412,
+    "topics_stated_in_pdf": 412,
+    "core_competencies_md": 2947,
+    "core_competencies_csv": 2947,
+    "core_competencies_stated_in_pdf": 2949,
+    "integration_rows_hosted": 2001,
+    "cert_col_h_rows": 54,
+    "p_level_without_col_h": 18,
+    "sh_level_with_col_h": 4,
+    "aetcom_referenced_rows": 84
+  },
+  "completed_phases": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "in_progress_phases": [],
+  "pending_phases": [],
+  "app_code_modified": false,
+  "database_modified": false
+}

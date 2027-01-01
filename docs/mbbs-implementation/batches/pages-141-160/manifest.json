@@ -1,0 +1,382 @@
+{
+  "batch_id": "B08",
+  "source_stem": "pages-141-160",
+  "source_path": "notes/pages-141-160.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    141,
+    160
+  ],
+  "page_count": 20,
+  "subjects": [
+    "PH"
+  ],
+  "counts": {
+    "owning_rows": 74,
+    "cross_listings": 131,
+    "topic_starts": 4,
+    "parts": 10
+  },
+  "part_ids": [
+    "B08-01",
+    "B08-02",
+    "B08-03",
+    "B08-04",
+    "B08-05",
+    "B08-06",
+    "B08-07",
+    "B08-08",
+    "B08-09",
+    "B08-10"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B07",
+    "prev_manifest": "../pages-121-140/manifest.json",
+    "next_batch": "B09",
+    "next_manifest": "../pages-161-180/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B05",
+    "B11",
+    "B13",
+    "B16",
+    "B17",
+    "B18",
+    "B19",
+    "B24",
+    "B25",
+    "B34"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 141,
+      "printed_page": "137",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B08-01"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 142,
+      "printed_page": "138",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B08-01"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 143,
+      "printed_page": "139",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B08-01",
+        "B08-02"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 144,
+      "printed_page": "140",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B08-02"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 145,
+      "printed_page": "141",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B08-02",
+        "B08-03"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 146,
+      "printed_page": "142",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B08-03",
+        "B08-04"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 147,
+      "printed_page": "143",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B08-04",
+        "B08-05"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 148,
+      "printed_page": "144",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B08-05",
+        "B08-06"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 2,
+      "integration_count": 5,
+      "flags": []
+    },
+    {
+      "pdf_page": 149,
+      "printed_page": "145",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-06"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 150,
+      "printed_page": "146",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-06"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 151,
+      "printed_page": "147",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-06",
+        "B08-07"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 6,
+      "flags": []
+    },
+    {
+      "pdf_page": 152,
+      "printed_page": "148",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-07"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 153,
+      "printed_page": "149",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-07"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 154,
+      "printed_page": "150",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-07",
+        "B08-08"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 155,
+      "printed_page": "151",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-08"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 156,
+      "printed_page": "152",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-08"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 157,
+      "printed_page": "153",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-08",
+        "B08-09"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 158,
+      "printed_page": "154",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-09"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 159,
+      "printed_page": "155",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-09"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 160,
+      "printed_page": "156",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B08-10"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    }
+  ]
+}

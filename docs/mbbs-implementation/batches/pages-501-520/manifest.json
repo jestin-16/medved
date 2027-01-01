@@ -1,0 +1,329 @@
+{
+  "batch_id": "B26",
+  "source_stem": "pages-501-520",
+  "source_path": "notes/pages-501-520.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    501,
+    520
+  ],
+  "page_count": 20,
+  "subjects": [
+    "PM"
+  ],
+  "counts": {
+    "owning_rows": 24,
+    "cross_listings": 4,
+    "topic_starts": 5,
+    "parts": 3
+  },
+  "part_ids": [
+    "B26-01",
+    "B26-02",
+    "B26-03"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B25",
+    "prev_manifest": "../pages-481-500/manifest.json",
+    "next_batch": "B27",
+    "next_manifest": "../pages-521-540/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B18",
+    "B19",
+    "B21"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 501,
+      "printed_page": "231",
+      "volume": "Vol II",
+      "section": "Physical Medicine & Rehabilitation (PM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B26-01"
+      ],
+      "subjects": [
+        "PM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 502,
+      "printed_page": "232",
+      "volume": "Vol II",
+      "section": "Physical Medicine & Rehabilitation (PM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B26-01"
+      ],
+      "subjects": [
+        "PM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 503,
+      "printed_page": "233",
+      "volume": "Vol II",
+      "section": "Physical Medicine & Rehabilitation (PM)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B26-02",
+        "B26-03"
+      ],
+      "subjects": [
+        "PM"
+      ],
+      "owning_count": 6,
+      "integration_count": 2,
+      "flags": []
+    },
+    {
+      "pdf_page": 504,
+      "printed_page": "234",
+      "volume": "Vol II",
+      "section": "Physical Medicine & Rehabilitation (PM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B26-03"
+      ],
+      "subjects": [
+        "PM"
+      ],
+      "owning_count": 0,
+      "integration_count": 2,
+      "flags": []
+    },
+    {
+      "pdf_page": 505,
+      "printed_page": "235",
+      "volume": "Vol II",
+      "section": "Vol II contributing subject Experts (1/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 506,
+      "printed_page": "236",
+      "volume": "Vol II",
+      "section": "Vol II contributing subject Experts (2/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 507,
+      "printed_page": "237",
+      "volume": "Vol II",
+      "section": "Vol II contributing subject Experts (3/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 508,
+      "printed_page": "238",
+      "volume": "Vol II",
+      "section": "Vol II contributing subject Experts (4/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 509,
+      "printed_page": "239",
+      "volume": "Vol II",
+      "section": "Vol II contributing subject Experts (5/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 510,
+      "printed_page": "240",
+      "volume": "Vol II",
+      "section": "Vol II contributing subject Experts (6/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 511,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Volume III cover",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 512,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 2) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 513,
+      "printed_page": "2",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 3) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 514,
+      "printed_page": "3",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 4) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 515,
+      "printed_page": "4",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 5) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 516,
+      "printed_page": "5",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 6) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 517,
+      "printed_page": "6",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 7) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 518,
+      "printed_page": "7",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 8) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 519,
+      "printed_page": "8",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 9) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    },
+    {
+      "pdf_page": 520,
+      "printed_page": "9",
+      "volume": "Vol III",
+      "section": "Repeated Vol I front matter (PDF p. 10) — skip import",
+      "disposition": "repeated_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "REPEATED_FRONT_MATTER"
+      ]
+    }
+  ]
+}

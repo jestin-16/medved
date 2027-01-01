@@ -1,0 +1,373 @@
+{
+  "batch_id": "B31",
+  "source_stem": "pages-601-620",
+  "source_path": "notes/pages-601-620.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    601,
+    620
+  ],
+  "page_count": 20,
+  "subjects": [
+    "EN",
+    "OG"
+  ],
+  "counts": {
+    "owning_rows": 110,
+    "cross_listings": 44,
+    "topic_starts": 16,
+    "parts": 9
+  },
+  "part_ids": [
+    "B31-01",
+    "B31-02",
+    "B31-03",
+    "B31-04",
+    "B31-05",
+    "B31-06",
+    "B31-07",
+    "B31-08",
+    "B31-09"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B30",
+    "prev_manifest": "../pages-581-600/manifest.json",
+    "next_batch": "B32",
+    "next_manifest": "../pages-621-640/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B04",
+    "B06",
+    "B16",
+    "B19",
+    "B22",
+    "B23",
+    "B28",
+    "B35"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 601,
+      "printed_page": "89",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-01"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 602,
+      "printed_page": "90",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-01",
+        "B31-02"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 603,
+      "printed_page": "91",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-02",
+        "B31-03"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 604,
+      "printed_page": "92",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-03"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 605,
+      "printed_page": "93",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-03",
+        "B31-04"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 606,
+      "printed_page": "94",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-04"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 607,
+      "printed_page": "95",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-04"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 608,
+      "printed_page": "96",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-04",
+        "B31-05"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 609,
+      "printed_page": "97",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B31-05",
+        "B31-08"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 5,
+      "integration_count": 4,
+      "flags": []
+    },
+    {
+      "pdf_page": 610,
+      "printed_page": "98",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B31-08"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 611,
+      "printed_page": "99",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B31-08"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 612,
+      "printed_page": "100",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B31-08",
+        "B31-09"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 613,
+      "printed_page": "101",
+      "volume": "Vol III",
+      "section": "Otorhinolaryngology (ENT) (EN)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B31-09"
+      ],
+      "subjects": [
+        "EN"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 614,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 615,
+      "printed_page": "-",
+      "volume": "Vol III",
+      "section": "BLANK PAGE (0 text, 0 images, no printed page number — disposition: confirm blank & skip)",
+      "disposition": "blank_skip",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "BLANK_PAGE"
+      ]
+    },
+    {
+      "pdf_page": 616,
+      "printed_page": "102",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-06"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 6,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 617,
+      "printed_page": "103",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-06"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 6,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 618,
+      "printed_page": "104",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-06",
+        "B31-07"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 619,
+      "printed_page": "105",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-07"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 6,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 620,
+      "printed_page": "106",
+      "volume": "Vol III",
+      "section": "Obstetrics & Gynaecology (OG)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B31-07"
+      ],
+      "subjects": [
+        "OG"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

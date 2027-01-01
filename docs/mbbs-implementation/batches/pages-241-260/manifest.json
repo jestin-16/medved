@@ -1,0 +1,370 @@
+{
+  "batch_id": "B13",
+  "source_stem": "pages-241-260",
+  "source_path": "notes/pages-241-260.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    241,
+    260
+  ],
+  "page_count": 20,
+  "subjects": [
+    "FM"
+  ],
+  "counts": {
+    "owning_rows": 107,
+    "cross_listings": 24,
+    "topic_starts": 11,
+    "parts": 9
+  },
+  "part_ids": [
+    "B13-01",
+    "B13-02",
+    "B13-03",
+    "B13-04",
+    "B13-05",
+    "B13-06",
+    "B13-07",
+    "B13-08",
+    "B13-09"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B12",
+    "prev_manifest": "../pages-221-240/manifest.json",
+    "next_batch": "B14",
+    "next_manifest": "../pages-261-280/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B08",
+    "B19",
+    "B25",
+    "B28",
+    "B31",
+    "B32",
+    "B34"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 241,
+      "printed_page": "235",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-01"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 6,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 242,
+      "printed_page": "236",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-01"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 243,
+      "printed_page": "237",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-01",
+        "B13-02"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 244,
+      "printed_page": "238",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-03"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 245,
+      "printed_page": "239",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-03"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 246,
+      "printed_page": "240",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-04",
+        "B13-05"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 247,
+      "printed_page": "241",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-05"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 248,
+      "printed_page": "242",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-05"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 7,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 249,
+      "printed_page": "243",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-05",
+        "B13-06"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 6,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 250,
+      "printed_page": "244",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-06"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 4,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 251,
+      "printed_page": "245",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-06"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 5,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 252,
+      "printed_page": "246",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-07"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 253,
+      "printed_page": "247",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B13-07"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 254,
+      "printed_page": "248",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B13-07",
+        "B13-08",
+        "B13-09"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 5,
+      "integration_count": 1,
+      "flags": []
+    },
+    {
+      "pdf_page": 255,
+      "printed_page": "249",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B13-09"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 256,
+      "printed_page": "250",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B13-09"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 257,
+      "printed_page": "251",
+      "volume": "Vol I",
+      "section": "Forensic Medicine & Toxicology (FM)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B13-09"
+      ],
+      "subjects": [
+        "FM"
+      ],
+      "owning_count": 0,
+      "integration_count": 6,
+      "flags": []
+    },
+    {
+      "pdf_page": 258,
+      "printed_page": "252",
+      "volume": "Vol I",
+      "section": "Vol I contributing subject Experts (1/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 259,
+      "printed_page": "253",
+      "volume": "Vol I",
+      "section": "Vol I contributing subject Experts (2/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    },
+    {
+      "pdf_page": 260,
+      "printed_page": "254",
+      "volume": "Vol I",
+      "section": "Vol I contributing subject Experts (3/6)",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": [
+        "NON_COMPETENCY_META"
+      ]
+    }
+  ]
+}

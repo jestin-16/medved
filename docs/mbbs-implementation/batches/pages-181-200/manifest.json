@@ -1,0 +1,383 @@
+{
+  "batch_id": "B10",
+  "source_stem": "pages-181-200",
+  "source_path": "notes/pages-181-200.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    181,
+    200
+  ],
+  "page_count": 20,
+  "subjects": [
+    "PA"
+  ],
+  "counts": {
+    "owning_rows": 27,
+    "cross_listings": 166,
+    "topic_starts": 6,
+    "parts": 8
+  },
+  "part_ids": [
+    "B10-01",
+    "B10-02",
+    "B10-03",
+    "B10-04",
+    "B10-05",
+    "B10-06",
+    "B10-07",
+    "B10-08"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B09",
+    "prev_manifest": "../pages-161-180/manifest.json",
+    "next_batch": "B11",
+    "next_manifest": "../pages-201-220/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B03",
+    "B04",
+    "B05",
+    "B07",
+    "B11",
+    "B12",
+    "B13",
+    "B16",
+    "B17",
+    "B18",
+    "B25",
+    "B30",
+    "B31",
+    "B34",
+    "B35"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 181,
+      "printed_page": "176",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B10-01"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 182,
+      "printed_page": "177",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B10-01"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 183,
+      "printed_page": "178",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B10-01",
+        "B10-02"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 184,
+      "printed_page": "179",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B10-02",
+        "B10-03"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 2,
+      "integration_count": 5,
+      "flags": []
+    },
+    {
+      "pdf_page": 185,
+      "printed_page": "180",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-03"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 186,
+      "printed_page": "181",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-03"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 187,
+      "printed_page": "182",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-03",
+        "B10-04"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 188,
+      "printed_page": "183",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-04"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 189,
+      "printed_page": "184",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-04"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 190,
+      "printed_page": "185",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-04",
+        "B10-05"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 191,
+      "printed_page": "186",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-05"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 192,
+      "printed_page": "187",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-05"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 193,
+      "printed_page": "188",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-05"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 194,
+      "printed_page": "189",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-05",
+        "B10-06"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 195,
+      "printed_page": "190",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-06"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 196,
+      "printed_page": "191",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-06"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 197,
+      "printed_page": "192",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-07"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 198,
+      "printed_page": "193",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-07"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 199,
+      "printed_page": "194",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-07",
+        "B10-08"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 200,
+      "printed_page": "195",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B10-08"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    }
+  ]
+}

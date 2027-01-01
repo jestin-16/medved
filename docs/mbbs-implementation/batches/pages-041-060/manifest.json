@@ -1,0 +1,372 @@
+{
+  "batch_id": "B03",
+  "source_stem": "pages-041-060",
+  "source_path": "notes/pages-041-060.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    41,
+    60
+  ],
+  "page_count": 20,
+  "subjects": [
+    "AN"
+  ],
+  "counts": {
+    "owning_rows": 184,
+    "cross_listings": 0,
+    "topic_starts": 28,
+    "parts": 14
+  },
+  "part_ids": [
+    "B03-01",
+    "B03-02",
+    "B03-03",
+    "B03-04",
+    "B03-05",
+    "B03-06",
+    "B03-07",
+    "B03-08",
+    "B03-09",
+    "B03-10",
+    "B03-11",
+    "B03-12",
+    "B03-13",
+    "B03-14"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B02",
+    "prev_manifest": "../pages-021-040/manifest.json",
+    "next_batch": "B04",
+    "next_manifest": "../pages-061-080/manifest.json"
+  },
+  "cross_listed_owner_batches": [],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 41,
+      "printed_page": "40",
+      "volume": "Vol I",
+      "section": "Volume I divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 42,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 43,
+      "printed_page": "41",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-01",
+        "B03-13"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 44,
+      "printed_page": "42",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-02",
+        "B03-13"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 45,
+      "printed_page": "43",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-02",
+        "B03-03"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 13,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 46,
+      "printed_page": "44",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-03",
+        "B03-04"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 47,
+      "printed_page": "45",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-04"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 48,
+      "printed_page": "46",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-04",
+        "B03-05"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 49,
+      "printed_page": "47",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-05"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 50,
+      "printed_page": "48",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-05",
+        "B03-06"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 51,
+      "printed_page": "49",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-06"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 52,
+      "printed_page": "50",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-06",
+        "B03-07"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 53,
+      "printed_page": "51",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-07",
+        "B03-08"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 54,
+      "printed_page": "52",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-08"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 12,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 55,
+      "printed_page": "53",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-08",
+        "B03-09"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 56,
+      "printed_page": "54",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-09"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 57,
+      "printed_page": "55",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-09",
+        "B03-10"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 58,
+      "printed_page": "56",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-10",
+        "B03-11"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 59,
+      "printed_page": "57",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-11",
+        "B03-14"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 60,
+      "printed_page": "58",
+      "volume": "Vol I",
+      "section": "Human Anatomy (AN)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B03-12",
+        "B03-14"
+      ],
+      "subjects": [
+        "AN"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

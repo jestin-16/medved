@@ -1,0 +1,374 @@
+{
+  "batch_id": "B07",
+  "source_stem": "pages-121-140",
+  "source_path": "notes/pages-121-140.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    121,
+    140
+  ],
+  "page_count": 20,
+  "subjects": [
+    "BI",
+    "PH"
+  ],
+  "counts": {
+    "owning_rows": 100,
+    "cross_listings": 82,
+    "topic_starts": 12,
+    "parts": 10
+  },
+  "part_ids": [
+    "B07-01",
+    "B07-02",
+    "B07-03",
+    "B07-04",
+    "B07-05",
+    "B07-06",
+    "B07-07",
+    "B07-08",
+    "B07-09",
+    "B07-10"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B06",
+    "prev_manifest": "../pages-101-120/manifest.json",
+    "next_batch": "B08",
+    "next_manifest": "../pages-141-160/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B05",
+    "B06",
+    "B09",
+    "B17",
+    "B18",
+    "B19",
+    "B22",
+    "B23",
+    "B25",
+    "B28",
+    "B30"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 121,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 122,
+      "printed_page": "119",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-01"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 123,
+      "printed_page": "120",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-01",
+        "B07-02"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 124,
+      "printed_page": "121",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-02"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 125,
+      "printed_page": "122",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-03"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 126,
+      "printed_page": "123",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-03",
+        "B07-04"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 127,
+      "printed_page": "124",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-04"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 128,
+      "printed_page": "125",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-04",
+        "B07-05"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 129,
+      "printed_page": "126",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-05"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 130,
+      "printed_page": "127",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-05"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 5,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 131,
+      "printed_page": "128",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B07-06",
+        "B07-08"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 4,
+      "integration_count": 4,
+      "flags": []
+    },
+    {
+      "pdf_page": 132,
+      "printed_page": "129",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B07-08"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 133,
+      "printed_page": "130",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B07-08"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 134,
+      "printed_page": "131",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B07-08",
+        "B07-09"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 135,
+      "printed_page": "132",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B07-09"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 136,
+      "printed_page": "133",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B07-09"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 137,
+      "printed_page": "134",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B07-09",
+        "B07-10"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 0,
+      "integration_count": 13,
+      "flags": []
+    },
+    {
+      "pdf_page": 138,
+      "printed_page": "135",
+      "volume": "Vol I",
+      "section": "Biochemistry (BI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B07-10"
+      ],
+      "subjects": [
+        "BI"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 139,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 140,
+      "printed_page": "136",
+      "volume": "Vol I",
+      "section": "Pharmacology (PH)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B07-07"
+      ],
+      "subjects": [
+        "PH"
+      ],
+      "owning_count": 11,
+      "integration_count": 0,
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "batch_id": "B11",
+  "source_stem": "pages-201-220",
+  "source_path": "notes/pages-201-220.md",
+  "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
+  "branch_matches_pinned": true,
+  "page_range": [
+    201,
+    220
+  ],
+  "page_count": 20,
+  "subjects": [
+    "MI",
+    "PA"
+  ],
+  "counts": {
+    "owning_rows": 54,
+    "cross_listings": 121,
+    "topic_starts": 8,
+    "parts": 8
+  },
+  "part_ids": [
+    "B11-01",
+    "B11-02",
+    "B11-03",
+    "B11-04",
+    "B11-05",
+    "B11-06",
+    "B11-07",
+    "B11-08"
+  ],
+  "adjacent_batches": {
+    "prev_batch": "B10",
+    "prev_manifest": "../pages-181-200/manifest.json",
+    "next_batch": "B12",
+    "next_manifest": "../pages-221-240/manifest.json"
+  },
+  "cross_listed_owner_batches": [
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B16",
+    "B18",
+    "B19",
+    "B21",
+    "B22",
+    "B23",
+    "B25",
+    "B28",
+    "B31",
+    "B33",
+    "B34"
+  ],
+  "unresolved_reference_count": 0,
+  "pages": [
+    {
+      "pdf_page": 201,
+      "printed_page": "196",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-06"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 202,
+      "printed_page": "197",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-06"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 203,
+      "printed_page": "198",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-06",
+        "B11-07"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 12,
+      "flags": []
+    },
+    {
+      "pdf_page": 204,
+      "printed_page": "199",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-07"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 205,
+      "printed_page": "200",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-07"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 206,
+      "printed_page": "201",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-07",
+        "B11-08"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 207,
+      "printed_page": "202",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-08"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 8,
+      "flags": []
+    },
+    {
+      "pdf_page": 208,
+      "printed_page": "203",
+      "volume": "Vol I",
+      "section": "Pathology (PA)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-08"
+      ],
+      "subjects": [
+        "PA"
+      ],
+      "owning_count": 0,
+      "integration_count": 5,
+      "flags": []
+    },
+    {
+      "pdf_page": 209,
+      "printed_page": "-",
+      "volume": "Vol I",
+      "section": "Microbiology (MI) divider page",
+      "disposition": "experts_or_divider_meta",
+      "part_ids": [],
+      "subjects": [],
+      "owning_count": 0,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 210,
+      "printed_page": "205",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B11-01"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 211,
+      "printed_page": "206",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B11-01"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 9,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 212,
+      "printed_page": "207",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B11-01",
+        "B11-02"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 213,
+      "printed_page": "208",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B11-02"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 214,
+      "printed_page": "209",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B11-02",
+        "B11-03"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 8,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 215,
+      "printed_page": "210",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "owning_competencies",
+      "part_ids": [
+        "B11-03"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 10,
+      "integration_count": 0,
+      "flags": []
+    },
+    {
+      "pdf_page": 216,
+      "printed_page": "211",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "owning_and_integration",
+      "part_ids": [
+        "B11-03",
+        "B11-04"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 3,
+      "integration_count": 4,
+      "flags": []
+    },
+    {
+      "pdf_page": 217,
+      "printed_page": "212",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-04"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 11,
+      "flags": []
+    },
+    {
+      "pdf_page": 218,
+      "printed_page": "213",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-04"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    },
+    {
+      "pdf_page": 219,
+      "printed_page": "214",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-04",
+        "B11-05"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 9,
+      "flags": []
+    },
+    {
+      "pdf_page": 220,
+      "printed_page": "215",
+      "volume": "Vol I",
+      "section": "Microbiology (MI)",
+      "disposition": "integration_cross_listings",
+      "part_ids": [
+        "B11-05"
+      ],
+      "subjects": [
+        "MI"
+      ],
+      "owning_count": 0,
+      "integration_count": 10,
+      "flags": []
+    }
+  ]
+}
