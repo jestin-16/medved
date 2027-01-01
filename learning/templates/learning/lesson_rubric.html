@@ -1,0 +1,26 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Written assignment · {{ lesson.title }}{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div><div class="kicker">{{ lesson.title }}</div><h1>Written assignment</h1></div>
+  <a class="button ghost" href="{% url 'lesson' lesson.pk %}">Back to lesson</a>
+</div>
+<p>Faculty feedback is for practice only. This exercise awards no certification and does not change your quiz score.</p>
+{% if form %}
+<section class="dash-card form-card">
+  <h2>{{ current.get_kind_display }}</h2>
+  {{ current.prompt|linebreaks }}
+  <h3>Review criteria · 4 points each</h3>
+  <ul>{% for item in current.criteria.all %}<li>{{ item.description }}</li>{% endfor %}</ul>
+  <p>Use fictional details only. Leave out names and patient information. You can submit once per version.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Submit for faculty review</button>
+  </form>
+</section>
+{% elif not current %}<p>Submissions are closed.</p>{% endif %}
+{% for submission in history %}
+  <section class="dash-card">{% include "learning/rubric_response.html" %}</section>
+{% endfor %}
+{% endblock %}

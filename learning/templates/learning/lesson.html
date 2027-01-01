@@ -38,6 +38,7 @@
   {% if lesson.planes_diagram %}{% include "learning/planes.html" %}{% endif %}
   <div class="actions">
     {% if lesson.atlas_topic and not study %}<a href="{% url 'atlas' %}?model={{ lesson.atlas_topic }}">Explore {{ lesson.get_atlas_topic_display }} in 3D →</a>{% endif %}
+    {% if has_assignment %}<a class="button secondary" href="{% url 'lesson_rubric' lesson.pk %}">Written assignment</a>{% endif %}
     {% if has_questions %}<a class="button" href="{% url 'quiz' lesson.pk %}">Start quiz <span aria-hidden="true">→</span></a>{% endif %}
     {% if enrolled and not has_questions %}
       <form method="post" id="lesson-complete-form" data-lesson-id="{{ lesson.pk }}" data-has-quiz="0">{% csrf_token %}

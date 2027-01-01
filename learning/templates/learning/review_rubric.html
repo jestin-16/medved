@@ -1,0 +1,20 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Review response · {{ lesson.title }}{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div><div class="kicker">{{ lesson.title }}</div><h1>{{ submission.student.get_username }}</h1></div>
+  <a class="button ghost" href="{% url 'faculty_lesson_rubric' lesson.pk %}">Back to responses</a>
+</div>
+<section class="dash-card">{% include "learning/rubric_response.html" %}</section>
+{% if form %}
+<section class="dash-card form-card">
+  <h2>Review against the original criteria</h2>
+  <p>Enter whole points for every criterion. Saving sends final feedback to the learner. It grants no certification.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Save final feedback</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

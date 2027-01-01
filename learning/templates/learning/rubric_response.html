@@ -1,0 +1,15 @@
+<div class="card-kicker">{{ submission.rubric.get_kind_display }} · Version {{ submission.rubric_id }}</div>
+{{ submission.rubric.prompt|linebreaks }}
+<h3>Response · {{ submission.submitted_at }}</h3>
+{{ submission.response|linebreaks }}
+{% if submission.reviewed_at %}
+  <h3>Faculty feedback · {{ submission.reviewed_at }}</h3>
+  <ul>
+    {% for mark in submission.marks %}
+      <li>{{ mark.criterion }} <strong>{{ mark.points }} / 4</strong></li>
+    {% endfor %}
+  </ul>
+  {{ submission.feedback|linebreaks }}
+{% else %}
+  <span class="pill pill-pending">Awaiting faculty review</span>
+{% endif %}

@@ -134,6 +134,10 @@ def lesson(request, pk):
             "lesson": obj,
             "enrolled": enrolled,
             "has_questions": has_questions,
+            "has_assignment": (
+                enrolled and obj.published and obj.course.instructor_id != request.user.pk
+                and obj.rubrics.filter(Q(active=True) | Q(submissions__student=request.user)).exists()
+            ),
             "study": study,
             "study_views": [resolve_bookmark(key) for key in study.unit.models] if study else [],
             "study_reviewed": study and CurriculumLink.objects.filter(

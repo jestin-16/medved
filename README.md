@@ -144,9 +144,15 @@ docker compose exec -T web tar -xzf - -C /app < medved_media_backup.tar.gz
 
 Start new application branches from the latest `origin/main`. The [public planning branch](https://github.com/jestin-16/medved/tree/mbbs-implementation-planning-public/docs/mbbs-implementation) contains the roadmap and task tracker. A standard checkout can run the app and its tests without the local curriculum sources.
 
-When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0015 add the catalogue, competency links, profile preferences and practice records. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
+When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0016 add the catalogue, competency links, profile preferences, practice records and written assignments. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
 
 Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
+
+### Faculty-reviewed written assignments
+
+From **Manage questions → Written assignment**, the assigned instructor can publish a prescription audit, forensic report or AETCOM reflection using fictional material. Enter one to ten criteria, one per line. Enrolled learners can submit once per version from the published lesson. Closing an assignment preserves previous responses. Saving another version keeps the original instructions and criteria for each earlier review.
+
+Reviewers award 0–4 whole points per criterion and submit final written feedback. The assignment is separate from quizzes, lesson completion and supervised certification. Students can read their own feedback while enrolled. Written responses stay out of offline copies.
 
 ## Development and verification
 

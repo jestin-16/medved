@@ -2199,3 +2199,65 @@ class RevisionCardState(models.Model):
 
     def __str__(self):
         return f"u{self.student_id}/q{self.question_id} box={self.box}"
+
+
+class Rubric(models.Model):
+    """Published versions are retained so earlier responses keep their original task."""
+
+    class Kind(models.TextChoices):
+        PRESCRIPTION = "prescription", "Prescription audit"
+        REPORT = "report", "Forensic report"
+        REFLECTION = "reflection", "AETCOM reflection"
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="rubrics")
+    kind = models.CharField(max_length=16, choices=Kind.choices)
+    prompt = models.TextField(max_length=2000)
+    active = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["lesson"], condition=models.Q(active=True), name="one_active_lesson_rubric"
+            ),
+        ]
+
+
+class RubricCriterion(models.Model):
+    rubric = models.ForeignKey(Rubric, on_delete=models.CASCADE, related_name="criteria")
+    description = models.CharField(max_length=200)
+
+    class Meta:
+        ordering = ["pk"]
+
+
+class RubricSubmission(models.Model):
+    rubric = models.ForeignKey(Rubric, on_delete=models.PROTECT, related_name="submissions")
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="rubric_submissions"
+    )
+    response = models.TextField(max_length=6000)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    reviewer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="rubric_reviews",
+        null=True, blank=True,
+    )
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    marks = models.JSONField(default=list, blank=True)
+    feedback = models.TextField(max_length=3000, blank=True)
+
+    class Meta:
+        ordering = ["-submitted_at", "-pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["rubric", "student"], name="one_response_per_rubric"),
+            models.CheckConstraint(
+                condition=~models.Q(student=models.F("reviewer")), name="no_rubric_self_review"
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(reviewer__isnull=True, reviewed_at__isnull=True, feedback="", marks=[])
+                    | (models.Q(reviewer__isnull=False, reviewed_at__isnull=False)
+                       & ~models.Q(feedback="") & ~models.Q(marks=[]))
+                ),
+                name="consistent_rubric_review",
+            ),
+        ]

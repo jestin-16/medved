@@ -321,9 +321,35 @@ print("QIDS_JSON=" + json.dumps({"q1": q1.pk, "q2": q2.pk}))
   await browser.goto(`${BASE_URL}/dashboard/faculty/lessons/${SEED.lesson_id}/questions/`, 400);
   await browser.screenshot(path.join(SHOTS_DIR, "e2e-faculty-questions.png"));
 
+  // Publish a short written exercise through the faculty form.
+  const authorUrl = `${BASE_URL}/dashboard/faculty/lessons/${SEED.lesson_id}/assignment/`;
+  const assignmentUrl = `${BASE_URL}/lessons/${SEED.lesson_id}/assignment/`;
+  assert.ok(await browser.evalJs(`!!document.querySelector('a[href="' + new URL('${authorUrl}').pathname + '"]')`));
+  await browser.goto(authorUrl);
+  await browser.evalJs(`(() => {
+    document.querySelector('#id_kind').value = 'reflection';
+    document.querySelector('#id_prompt').value = 'Reflect on this simulated case';
+    document.querySelector('#id_criteria').value = 'Reasoning\\nClarity';
+    document.querySelector('#id_prompt').form.requestSubmit();
+  })()`);
+  await new Promise(r=>setTimeout(r,500));
+  assert.match(await browser.evalJs('document.body.innerText'), /Current version/);
+
   // Learner 1 logs in, takes quiz (Q1 right = D, Q2 wrong = A), views result, bookmarks AN1.1
   await logout();
   await login("e2e_learner1", "synth-pass-not-real");
+  await browser.setViewport(390,844);
+  await browser.goto(assignmentUrl);
+  assert.ok(await browser.evalJs("document.documentElement.scrollWidth <= window.innerWidth + 1"));
+  await browser.screenshot(path.join(SHOTS_DIR, "e2e-assignment-mobile.png"));
+  await browser.evalJs(`(() => {
+    const response = document.querySelector('#id_response');
+    response.value = 'Synthetic reflection for review';
+    response.form.requestSubmit();
+  })()`);
+  await new Promise(r=>setTimeout(r,500));
+  assert.match(await browser.evalJs('document.body.innerText'), /Awaiting faculty review/);
+  await browser.setViewport(1440,900);
   await browser.goto(`${BASE_URL}/lessons/${SEED.lesson_id}/quiz/`, 500);
   await browser.screenshot(path.join(SHOTS_DIR, "e2e-quiz-desktop.png"));
   await browser.evalJs(`(() => {
@@ -377,9 +403,25 @@ q.explanation = "Edited explanation!"
 q.save()
 `);
 
+  await browser.goto(authorUrl);
+  const reviewUrl = await browser.evalJs("document.querySelector('.question-item a').href");
+  await browser.goto(reviewUrl);
+  assert.match(await browser.evalJs('document.body.innerText'), /Synthetic reflection for review/);
+  await browser.screenshot(path.join(SHOTS_DIR, "e2e-assignment-review.png"));
+  await browser.evalJs(`(() => {
+    document.querySelectorAll('input[name^="mark_"]').forEach(input=>input.value=3);
+    const feedback = document.querySelector('#id_feedback');
+    feedback.value = 'Synthetic instructor comments';
+    feedback.form.requestSubmit();
+  })()`);
+  await new Promise(r=>setTimeout(r,500));
+  assert.match(await browser.evalJs('document.body.innerText'), /Synthetic instructor comments/);
+
   // Learner 1 reloads historical result -> STILL shows original prompt, D, rationale, score 1 of 2!
   await logout();
   await login("e2e_learner1", "synth-pass-not-real");
+  await browser.goto(assignmentUrl);
+  assert.match(await browser.evalJs('document.body.innerText'), /Synthetic instructor comments/);
   await browser.goto(resultUrl, 400);
   const afterEditText = await browser.evalJs(`document.body.innerText`);
   assert.match(afterEditText, /1 of 2 correct/);
@@ -397,6 +439,9 @@ q.save()
     const rFac = await fetch('/dashboard/faculty/questions/${qIds.q1}/edit/');
     return { rLesson: rLesson.status, rImg: rImg.status, rRes: rRes.status, rFac: rFac.status };
   })()`);
+  for (const url of [reviewUrl,assignmentUrl]) {
+    assert.equal(await browser.evalJs(`fetch('${url}').then(r=>r.status)`),404);
+  }
   assert.equal(denied.rLesson, 404);
   assert.equal(denied.rImg, 404);
   assert.equal(denied.rRes, 404);
@@ -406,7 +451,7 @@ q.save()
   await browser.goto(`${BASE_URL}/dashboard/student/revision/`, 300);
   assert.match(await browser.evalJs(`document.body.innerText`), /Nothing due for revision/);
 
-  console.log("PASS: e2e_browser.test.mjs (SW, 401, 50/5 split, dup skip, account switch purge, profile form, widget isolation, instructor->learner immutable result, unauthorized denied)");
+  console.log("PASS: e2e_browser.test.mjs (SW, 401, 50/5 split, dup skip, account switch purge, profile form, widget isolation, instructor->learner immutable result, manual review, unauthorized denied)");
 } finally {
   if (browser) await browser.close();
   if (serverProc) serverProc.kill("SIGTERM");
