@@ -1,0 +1,51 @@
+{
+  "title": "Reading a fictional chart",
+  "mode": "case_study",
+  "discipline": "medicine",
+  "overview": "Practise locating information in a simulated chart.",
+  "patient_context": "All observations in this exercise are invented.",
+  "learning_objectives": "Distinguish a chart entry from an observation that has yet to be recorded.",
+  "competency_keys": [],
+  "published": false,
+  "review_status": "pending",
+  "steps": [
+    {
+      "step_order": 1,
+      "title": "Review the record",
+      "prompt": "Which section contains the code for the demonstration sample?",
+      "chart_tabs": {
+        "history": "Practice session A.",
+        "exam": "No observations recorded.",
+        "labs": "Demonstration sample code BLUE.",
+        "imaging": "No image provided."
+      },
+      "media_url": "",
+      "is_terminal": false,
+      "choices": [
+        {
+          "label": "Labs",
+          "next_step_order": 2,
+          "points": 1,
+          "is_optimal": true,
+          "feedback": "The Labs panel contains the sample code."
+        },
+        {
+          "label": "Exam",
+          "next_step_order": 2,
+          "points": 0,
+          "is_optimal": false,
+          "feedback": "The Exam panel contains no observations. The code appears under Labs."
+        }
+      ]
+    },
+    {
+      "step_order": 2,
+      "title": "Review",
+      "prompt": "Compare your choice with the recorded information.",
+      "chart_tabs": {},
+      "media_url": "",
+      "is_terminal": true,
+      "choices": []
+    }
+  ]
+}

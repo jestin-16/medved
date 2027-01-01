@@ -1,4 +1,5 @@
 {% extends 'learning/base.html' %}
+{% load static %}
 {% block title %}{{ sim.title }}{% if step %} · Step {{ step.step_order }}{% endif %}{% endblock %}
 {% block content %}
 <section class="paper report-paper">
@@ -48,6 +49,24 @@
         <p><a href="{% url 'atlas' %}?model={{ sim.atlas_topic }}" target="_blank" rel="noopener">Open {{ sim.get_atlas_topic_display }} 3D reference ↗</a></p>
       {% endif %}
     </div>
+
+    {% with panels=step.chart_panels media_link=step.safe_media_url %}
+      {% if panels or media_link %}
+        <details class="dash-card case-chart" open>
+          <summary>Fictional patient chart</summary>
+          {% for key, text in panels %}
+            <section id="chart-{{ key }}">
+              <h3>{{ key|title }}</h3>
+              {{ text|linebreaks }}
+            </section>
+          {% endfor %}
+          {% if media_link %}
+            <p><a href="{{ media_link }}" target="_blank" rel="noopener noreferrer">Open teaching media ↗</a></p>
+          {% endif %}
+        </details>
+        {% if panels %}<script defer src="{% static 'learning/case-chart.js' %}"></script>{% endif %}
+      {% endif %}
+    {% endwith %}
 
     {% if history %}
       {% with last_item=history|last %}

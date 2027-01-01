@@ -2,6 +2,7 @@
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.db.models.deletion import ProtectedError
 from django.http import Http404, HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
@@ -90,6 +91,7 @@ def simulation_detail(request, pk):
             "sim": sim,
             "is_preview": is_preview,
             "steps_count": len(steps),
+            "competencies": sim.competencies.filter(is_active=True).select_related("edition"),
             "max_score": validation.max_score,
             "validation": validation,
             "attempts": attempts,
@@ -323,7 +325,9 @@ def faculty_simulation_create(request):
         if not is_admin_user(request.user) and sim.course.instructor_id != request.user.pk:
             raise Http404
         sim.public_sample = False
-        sim.save()
+        with transaction.atomic():
+            sim.save()
+            form.save_m2m()
         messages.success(request, f"Simulation '{sim.title}' created as a draft. Add steps and a terminal outcome before publishing.")
         return redirect("faculty_simulation_edit", pk=sim.pk)
     return render(
@@ -365,7 +369,9 @@ def faculty_simulation_edit(request, pk):
             updated = sim_form.save(commit=False)
             updated.course = sim.course
             updated.public_sample = sim.public_sample
-            updated.save()
+            with transaction.atomic():
+                updated.save()
+                sim_form.save_m2m()
             messages.success(request, "Simulation settings saved.")
             return redirect("faculty_simulation_edit", pk=sim.pk)
         if kind == "step" and step_form.is_valid():

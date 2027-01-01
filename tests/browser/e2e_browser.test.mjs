@@ -104,7 +104,11 @@ reading_lessons = [
     Lesson.objects.create(course=course, title=f"Reading {i}", body="Synthetic note.", published=True).pk
     for i in range(1, 56)
 ]
-print("SEED_JSON=" + json.dumps({"lesson_id": lesson.pk, "course_id": course.pk, "reading_ids": reading_lessons}))
+sim = course.simulations.create(title="Practice chart", overview="Fictional", published=True)
+step = sim.steps.create(title="Start", prompt="Choose", chart_tabs={"history":"First note","labs":"Second note"})
+end = sim.steps.create(title="End", step_order=2, prompt="Done", is_terminal=True)
+step.choices.create(label="Continue", feedback="Finished", next_step=end, points=1)
+print("SEED_JSON=" + json.dumps({"sim_id":sim.pk, "lesson_id": lesson.pk, "course_id": course.pk, "reading_ids": reading_lessons}))
 `,
   );
   const seedLine = seedOut.split("\n").find((l) => l.startsWith("SEED_JSON="));
@@ -339,6 +343,21 @@ print("QIDS_JSON=" + json.dumps({"q1": q1.pk, "q2": q2.pk}))
   await logout();
   await login("e2e_learner1", "synth-pass-not-real");
   await browser.setViewport(390,844);
+  await browser.goto(`${BASE_URL}/simulations/${SEED.sim_id}/play/`);
+  const tabCheck = await browser.evalJs(`(() => {
+    const chart = document.querySelector('.case-chart');
+    const first = chart.querySelector('[role="tab"]');
+    first.focus();
+    first.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}));
+    const selected = document.activeElement.getAttribute('aria-controls');
+    const active = chart.querySelector('[role="tabpanel"]:not([hidden])').innerText;
+    document.activeElement.dispatchEvent(new KeyboardEvent("keydown",{key:"Home",bubbles:true}));
+    return {selected,active,home:document.activeElement === first, fits:document.documentElement.scrollWidth <= innerWidth+1};
+  })()`);
+  assert.equal(tabCheck.selected, "chart-labs");
+  assert.match(tabCheck.active, /Second note/);
+  assert.ok(tabCheck.home && tabCheck.fits);
+  await browser.screenshotSelector('.case-chart',path.join(SHOTS_DIR,"e2e-chart-mobile.png"));
   await browser.goto(assignmentUrl);
   assert.ok(await browser.evalJs("document.documentElement.scrollWidth <= window.innerWidth + 1"));
   await browser.screenshot(path.join(SHOTS_DIR, "e2e-assignment-mobile.png"));

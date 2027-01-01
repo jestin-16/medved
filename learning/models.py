@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import RegexValidator
+from django.core.validators import RegexValidator, URLValidator
 from django.db import models, router, transaction
 
 from .atlas import TOPICS
@@ -590,6 +590,7 @@ class Simulation(models.Model):
         max_length=32, blank=True, choices=[(k, t["title"]) for k, t in TOPICS.items()]
     )
     overview = models.TextField()
+    competencies = models.ManyToManyField("Competency", blank=True, related_name="simulations")
     patient_context = models.TextField(
         blank=True,
         help_text="Fictional educational context only; never enter real patient records.",
@@ -616,6 +617,18 @@ class Simulation(models.Model):
         return f"{self.course} · {self.title}"
 
 
+CHART_SECTIONS = ("history", "exam", "labs", "imaging")
+validate_simulation_media = URLValidator(schemes=["https"])
+
+
+def validate_chart_tabs(value):
+    if not isinstance(value, dict) or any(
+        key not in CHART_SECTIONS or not isinstance(text, str) or not text.strip()
+        or len(text) > 3000 for key, text in value.items()
+    ):
+        raise ValidationError("Use history, exam, labs or imaging with 1–3000 characters each.")
+
+
 class SimulationStep(models.Model):
     simulation = models.ForeignKey(
         Simulation, on_delete=models.CASCADE, related_name="steps"
@@ -625,6 +638,25 @@ class SimulationStep(models.Model):
     prompt = models.TextField()
     clinical_vitals = models.JSONField(default=dict, blank=True)
     is_terminal = models.BooleanField(default=False)
+    chart_tabs = models.JSONField(default=dict, blank=True, validators=[validate_chart_tabs])
+    media_url = models.URLField(max_length=500, blank=True, validators=[validate_simulation_media])
+
+    @property
+    def chart_panels(self):
+        try:
+            validate_chart_tabs(self.chart_tabs)
+        except ValidationError:
+            return []
+        return [(key, self.chart_tabs[key]) for key in CHART_SECTIONS if key in self.chart_tabs]
+
+    @property
+    def safe_media_url(self):
+        if self.media_url:
+            try:
+                validate_simulation_media(self.media_url)
+            except ValidationError:
+                return ""
+        return self.media_url
 
     class Meta:
         ordering = ("step_order", "pk")

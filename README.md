@@ -144,7 +144,7 @@ docker compose exec -T web tar -xzf - -C /app < medved_media_backup.tar.gz
 
 Start new application branches from the latest `origin/main`. The [public planning branch](https://github.com/jestin-16/medved/tree/mbbs-implementation-planning-public/docs/mbbs-implementation) contains the roadmap and task tracker. A standard checkout can run the app and its tests without the local curriculum sources.
 
-When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0016 add the catalogue, competency links, profile preferences, practice records and written assignments. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
+When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0017 add the catalogue, competency links, profile preferences, practice records, written assignments and simulation charts. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
 
 Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Timed sets use a session countdown that survives refreshes and allows late formative feedback. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
 
@@ -153,6 +153,12 @@ Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/
 From **Manage questions → Written assignment**, the assigned instructor can publish a prescription audit, forensic report or AETCOM reflection using fictional material. Enter one to ten criteria, one per line. Enrolled learners can submit once per version from the published lesson. Closing an assignment preserves previous responses. Saving another version keeps the original instructions and criteria for each earlier review.
 
 Reviewers award 0–4 whole points per criterion and submit final written feedback. The assignment is separate from quizzes, lesson completion and supervised certification. Students can read their own feedback while enrolled. Written responses stay out of offline copies.
+
+### Simulation authoring
+
+Use the [fictional case template](docs/simulation-template.json) as a worksheet for the faculty simulation builder. Keep drafts unpublished until reviewed. Select active competencies by edition and code. These tags describe the exercise and do not create reviewed curriculum links or sign-offs.
+
+Create the steps first, then connect the choices using the indicated destination step numbers. For non-terminal steps, fill any of History, Exam, Labs or Imaging with fictional text (up to 3,000 characters per panel). Use only approved HTTPS teaching links. Learners see the current step’s chart in a collapsible panel. Use the arrow keys, Home or End to switch tabs. With scripting disabled all populated sections remain readable. Preview the full graph before publishing.
 
 ## Development and verification
 

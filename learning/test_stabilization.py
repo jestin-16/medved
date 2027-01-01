@@ -88,6 +88,51 @@ class SimulationStabilizationTests(TestCase):
         )
         return sim, s1, s_a, s_b, end
 
+    def test_chart_panels_are_optional_escaped_and_step_scoped(self):
+        sim, start, next_step, _, _ = self._build_branching_sim(published=True)
+        play = reverse("simulation_play", args=[sim.pk])
+        self.assertNotContains(self.client.get(play), "case-chart")
+        next_step.chart_tabs = {"labs": "Later result"}
+        next_step.save()
+        self.client.force_login(self.faculty)
+        edit = reverse("faculty_simulation_step_edit", args=[start.pk])
+        data = {
+            "title": start.title, "step_order": 1, "prompt": start.prompt,
+            "chart_history": "Fictional <script>example</script>", "chart_exam": "Exam note",
+            "chart_labs": "  ", "chart_imaging": "Diagram", "media_url": "https://example.org/demo",
+        }
+        self.assertContains(self.client.get(edit), "Never enter real patient")
+        self.assertEqual(self.client.post(edit, data).status_code, 302)
+        start.refresh_from_db()
+        self.assertEqual([k for k, _ in start.chart_panels], ["history", "exam", "imaging"])
+        self.assertContains(self.client.get(edit), "Exam note")
+        self.client.logout()
+        page = self.client.get(play)
+        self.assertContains(page, "Fictional &lt;script&gt;example&lt;/script&gt;")
+        self.assertContains(page, 'href="https://example.org/demo"')
+        self.assertNotContains(page, "Later result")
+        self.assertEqual(validate_and_score_simulation(sim).max_score, 12)
+        self.client.post(play, {"choice_id": start.choices.get(next_step=next_step).pk})
+        self.assertContains(self.client.get(play), "Later result")
+        self.assertNotContains(self.client.get(play), "Exam note")
+
+    def test_chart_rejects_untrusted_links_and_invalid_sections(self):
+        sim, start, *_ = self._build_branching_sim(published=True)
+        self.client.force_login(self.faculty)
+        edit = reverse("faculty_simulation_step_edit", args=[start.pk])
+        for url in ("javascript:alert(1)", "http://example.org/asset"):
+            response = self.client.post(edit, {
+                "title": start.title, "step_order": 1, "prompt": start.prompt, "media_url": url,
+            })
+            self.assertIn("media_url", response.context["form"].errors)
+        for bad in ({"labs": 1}, {"exam": " "}, {"unknown": "text"}, {"history": "x"*3001}):
+            start.chart_tabs = bad
+            with self.assertRaises(ValidationError):
+                start.full_clean()
+        start.media_url = "javascript:alert(1)"
+        start.save()
+        self.assertNotContains(self.client.get(reverse("simulation_play", args=[sim.pk])), "case-chart")
+
     def test_branching_max_score_and_unreachable_exclusion(self):
         sim, s1, s_a, s_b, end = self._build_branching_sim()
         res = validate_and_score_simulation(sim)

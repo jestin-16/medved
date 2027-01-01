@@ -147,6 +147,16 @@ class ModulesEndToEndTests(TestCase):
         self.assertContains(resp2, "1 of 2 correct")
         self.assertContains(resp2, "Needs more detail")
 
+    def test_seeded_simulations_score_identically_with_optional_chart(self):
+        from .services.scoring import validate_and_score_simulation
+
+        self.assertEqual(Simulation.objects.count(), 3)
+        for sim in Simulation.objects.all():
+            before = validate_and_score_simulation(sim)
+            self.assertTrue(before.valid)
+            sim.steps.filter(is_terminal=False).update(chart_tabs={"history": "Fictional example"})
+            self.assertEqual(validate_and_score_simulation(sim), before)
+
     def test_simulations_guest_student_and_privacy(self):
         sim = Simulation.objects.get(title="Acute Chest Pain & Cardiac Triage")
         # Guest plays public_sample simulation

@@ -7,6 +7,7 @@ from django.db.models import Q
 
 from .curriculum import PERIOD_CHOICES
 from .models import (
+    CHART_SECTIONS,
     Competency,
     Course,
     CourseResource,
@@ -559,6 +560,7 @@ class SimulationForm(forms.ModelForm):
             "overview",
             "patient_context",
             "learning_objectives",
+            "competencies",
             "published",
         )
         widgets = {
@@ -574,6 +576,12 @@ class SimulationForm(forms.ModelForm):
             self.fields["course"].queryset = Course.objects.filter(instructor=user)
         if lock_course:
             self.fields["course"].disabled = True
+
+        tags = self.fields["competencies"]
+        tags.queryset = Competency.objects.filter(is_active=True).select_related("edition").order_by(
+            "edition__slug", "code"
+        )
+        tags.label_from_instance = lambda c: f"{c.edition.slug} · {c}"
 
     def clean_published(self):
         publish = self.cleaned_data.get("published", False)
@@ -606,11 +614,19 @@ class SimulationStepForm(forms.ModelForm):
 
     class Meta:
         model = SimulationStep
-        fields = ("step_order", "title", "prompt", "is_terminal")
+        fields = ("step_order", "title", "prompt", "is_terminal", "media_url")
+        labels = {"media_url": "Optional teaching media link (HTTPS)"}
         widgets = {"prompt": forms.Textarea(attrs={"rows": 4})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        panels = dict(self.instance.chart_panels)
+        for key in CHART_SECTIONS:
+            self.fields[f"chart_{key}"] = forms.CharField(
+                label=f"Chart · {key.title()} (optional)", required=False,
+                max_length=3000, widget=forms.Textarea(attrs={"rows": 2}),
+                initial=panels.get(key, ""),
+            )
         if self.instance.pk and isinstance(self.instance.clinical_vitals, dict):
             self.fields["vitals_text"].initial = ", ".join(
                 f"{k}: {v}" for k, v in self.instance.clinical_vitals.items()
@@ -627,6 +643,10 @@ class SimulationStepForm(forms.ModelForm):
                     if k.strip() and v.strip():
                         vitals[k.strip()] = v.strip()
         step.clinical_vitals = vitals
+        step.chart_tabs = {
+            key: self.cleaned_data[f"chart_{key}"] for key in CHART_SECTIONS
+            if self.cleaned_data[f"chart_{key}"]
+        }
         if commit:
             step.save()
         return step

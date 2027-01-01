@@ -2218,3 +2218,9 @@ button[disabled] {
   color: var(--accent-ink);
   box-shadow: inset 0 -3px var(--accent-strong);
 }
+
+.case-chart { margin-block: 18px; overflow-wrap: anywhere; }
+.case-chart summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+.case-chart [role="tablist"] { flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+.case-chart [role="tab"] { min-height: 44px; }
+.case-chart [role="tabpanel"] { padding: 4px 8px; }

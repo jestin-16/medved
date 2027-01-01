@@ -91,6 +91,30 @@ class PracticeProgressRevisionTests(TestCase):
         )
         cls.q_multi.competencies.add(cls.c1, cls.c2)
 
+    def test_simulation_competency_tags_are_active_and_separate_from_reviewed_links(self):
+        from .roles import ensure_faculty_group
+
+        self.faculty.groups.add(ensure_faculty_group())
+        self.client.force_login(self.faculty)
+        url = reverse("faculty_simulation_create")
+        data = {"title": "Tag exercise", "course": self.course.pk, "discipline": "medicine",
+                "mode": "case_study", "overview": "Synthetic", "competencies": [self.c2.pk]}
+        self.assertEqual(self.client.post(url, data).status_code, 302)
+        sim = Simulation.objects.get(title=data["title"])
+        self.assertEqual(list(sim.competencies.all()), [self.c2])
+        self.assertFalse(CurriculumLink.objects.filter(simulation=sim).exists())
+        detail = reverse("simulation_detail", args=[sim.pk])
+        self.assertContains(self.client.get(detail+"?preview=1"), "cbme-2018 · AN1.2")
+        self.c2.is_active = False
+        self.c2.save(update_fields=["is_active"])
+        self.assertNotContains(self.client.get(detail+"?preview=1"), "AN1.2")
+        self.assertIn("competencies", self.client.post(url, data).context["form"].errors)
+        edit = reverse("faculty_simulation_edit", args=[sim.pk])
+        self.assertEqual(self.client.post(edit, {**data, "form_kind": "sim", "competencies": [self.c1.pk]}).status_code, 302)
+        self.assertEqual(list(sim.competencies.all()), [self.c1])
+        self.client.force_login(self.s1)
+        self.assertEqual(self.client.get(detail).status_code, 404)
+
     def test_competency_bookmarks_isolation_and_idempotency(self):
         # Legacy model Bookmark remains completely separate
         Bookmark.objects.create(student=self.s1, key="heart")

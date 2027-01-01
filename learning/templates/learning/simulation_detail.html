@@ -12,6 +12,11 @@
   <div class="kicker">{{ sim.get_discipline_display }} · {{ sim.get_mode_display }} · Max score {{ max_score }} pt{{ max_score|pluralize }}</div>
   <h1>{{ sim.title }}</h1>
   <p>{{ sim.overview }}</p>
+  {% if competencies %}
+    <p>Practice objectives
+      {% for item in competencies %}<span class="pill">{{ item.edition.slug }} · {{ item.code }}</span> {% endfor %}
+    </p>
+  {% endif %}
 
   {% if sim.patient_context %}
     <div class="status-banner">
