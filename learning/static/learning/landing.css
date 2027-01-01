@@ -359,22 +359,30 @@
 }
 
 /* Model picker */
-.hv-models {
+.hv-models,
+.hv-guide {
   max-width: 1120px;
   padding-block: clamp(48px, 6vw, 88px);
   font-family: var(--hv-display-font);
 }
 
-.hv-models h2 {
-  margin: 0 0 clamp(24px, 3vw, 40px);
+.hv-heading {
+  margin: 0;
   font-size: clamp(32px, 3.6vw, 50px);
   font-weight: 620;
   line-height: 1.1;
   letter-spacing: -0.05em;
-  text-align: center;
+  text-wrap: balance;
 }
 
-.hv-models h2 span { color: #df6108; }
+.hv-heading span { color: #df6108; }
+.hv-models .hv-heading, .hv-intro { text-align: center; }
+.hv-intro {
+  margin: 14px auto clamp(24px, 3vw, 40px);
+  color: var(--hv-muted);
+  font: 400 clamp(15px, 1.3vw, 17px)/1.55 Inter, sans-serif;
+  text-wrap: balance;
+}
 
 .hv-gallery {
   display: grid;
@@ -386,6 +394,8 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  column-gap: 12px;
   align-items: center;
   border-radius: 20px;
   padding: clamp(16px, 1.8vw, 26px);
@@ -426,6 +436,13 @@
   letter-spacing: -0.04em;
 }
 
+.hv-prompt {
+  display: block;
+  margin-top: 4px;
+  color: var(--hv-muted);
+  font: 400 14px/1.5 Inter, sans-serif;
+}
+
 .hv-model svg {
   width: 40px;
   height: 40px;
@@ -438,6 +455,134 @@
 .hv-model:is(:hover, :focus-visible) { background: var(--accent-soft); }
 .hv-model:is(:hover, :focus-visible) img { transform: scale(1.065); }
 .hv-model:is(:hover, :focus-visible) svg { background: var(--accent); }
+
+/* Study guide */
+.hv-guide {
+  display: grid;
+  grid-template-columns: 1fr 1.16fr;
+  gap: clamp(32px, 7vw, 96px);
+  align-items: center;
+  border-top: 1px solid var(--hv-border);
+}
+
+.hv-steps {
+  display: grid;
+  gap: 22px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.hv-steps li {
+  position: relative;
+  padding-left: 44px;
+}
+
+.hv-steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--accent-strong);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hv-steps h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+}
+
+.hv-steps p {
+  margin: 4px 0 0;
+  color: var(--hv-muted);
+  font: 400 15px/1.6 Inter, sans-serif;
+}
+
+.hv-steps a, .hv-hand-controls a:hover {
+  color: var(--hv-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hv-hand {
+  background: #fff6ec;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.hv-diagram {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-block: 5% 2%;
+  color: var(--hv-primary);
+}
+
+.hv-diagram img {
+  position: absolute;
+  width: 66%;
+  height: 99%;
+  left: 17%;
+  top: 0.5%;
+  transform: rotate(180deg);
+  filter: drop-shadow(0 -10px 9px rgb(77 41 18 / 12%));
+}
+
+.hv-diagram svg { position: absolute; inset: 0; width: 100%; }
+.hv-diagram circle { fill: var(--accent-strong); stroke: white; stroke-width: 2; }
+.hv-diagram span {
+  position: absolute;
+  color: var(--hv-body);
+  font-size: clamp(11px, 1.3vw, 16px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hv-finger { left: 3.67%; bottom: 86%; }
+.hv-palm { right: 3.67%; bottom: 40.5%; }
+.hv-hand:has(input:not(:checked)) .hv-diagram span { visibility: hidden; }
+
+.hv-hand-controls,
+.hv-hand-controls label,
+.hv-hand-controls a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.hv-hand-controls label { cursor: pointer; }
+.hv-hand-controls {
+  justify-content: space-between;
+  padding-block: 10px;
+  margin-inline: 4%;
+  border-top: 1px solid var(--hv-border-strong);
+  font: 600 clamp(12px, 1.15vw, 14px)/1.4 Inter, sans-serif;
+}
+
+.hv-hand-controls input {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--muted);
+  cursor: pointer;
+}
+.hv-hand-controls input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 160ms ease;
+}
+.hv-hand-controls input:checked { background: var(--accent-strong); }
+.hv-hand-controls input:checked::before { transform: translateX(14px); }
 
 .hv-footer {
   color: var(--muted);
@@ -457,20 +602,29 @@
 .hv-footer a { padding-block: 12px; }
 .hv-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+@media (max-width: 900px) {
+  .hv-guide { grid-template-columns: 1fr; max-width: 600px; }
+  .hv-diagram span { font-size: clamp(11px, 3.25vw, 16px); }
+}
+
 @media (max-width: 720px) {
   .hv-gallery { grid-template-columns: 1fr; }
   .hv-model {
     grid-template-columns: auto 1fr auto;
-    gap: 20px;
-    padding: 12px 20px 12px 12px;
+    grid-template-rows: auto;
+    gap: 12px;
+    padding: 14px 12px;
     border-radius: 16px;
   }
   .hv-specimen {
     grid-column: auto;
-    width: 88px;
+    width: clamp(60px, 21vw, 96px);
     aspect-ratio: 1;
     margin: 0;
   }
+  .hv-model svg { width: 32px; height: 32px; padding: 8px; }
+  .hv-prompt { font-size: 13px; margin-top: 0; }
+  .hv-steps li { padding-left: 36px; }
   .hv-footer .hv-wrap { justify-content: center; column-gap: 16px; font-size: 12px; }
   .hv-footer span { width: 100%; text-align: center; }
 }

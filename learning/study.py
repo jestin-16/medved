@@ -39,7 +39,11 @@ def home(request):
         {
             "counts": atlas_counts(),
             "topic_count": len(TOPICS),
-            "models": [(key, TOPICS[key]["title"]) for key in ("brain", "heart", "skull")],
+            "models": [
+                ("brain", TOPICS["brain"]["title"], "Rotate the brain to find the cerebellum."),
+                ("heart", TOPICS["heart"]["title"], "Trace the arch of the aorta above the heart."),
+                ("skull", TOPICS["skull"]["title"], "Find the large opening at the base of the skull."),
+            ],
         },
     )
 

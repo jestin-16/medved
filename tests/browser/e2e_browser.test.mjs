@@ -142,8 +142,18 @@ open(r"${PNG_PATH}", "wb").write(png)
     for (const width of [320, 390, 768, 1440]) {
       await browser.setViewport(width, 900);
       const layout = await browser.evalJs(`(() => {
-        const controls = document.querySelectorAll(".site-header a, .site-header button, main a, footer a");
+        const controls = document.querySelectorAll(".site-header a, .site-header button, main a, main input, footer a");
+        const toggle = document.querySelector(".hv-hand input");
+        const labels = document.querySelectorAll(".hv-diagram span");
+        const visibleLabels = () => Array.from(labels).filter(label => getComputedStyle(label).visibility === "visible").length;
+        const labelCounts = [visibleLabels()];
+        toggle.click();
+        labelCounts.push(visibleLabels());
+        toggle.click();
+        labelCounts.push(visibleLabels());
         return {
+          labelCounts,
+          hand: document.querySelector(".hv-hand a").search,
           fits: Array.from(controls).every(control => {
             const rect = control.getBoundingClientRect();
             return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth;
@@ -155,6 +165,8 @@ open(r"${PNG_PATH}", "wb").write(png)
       })()`);
       assert.ok(layout.fits, `Homepage controls clipped at ${width}px (signed in: ${signedIn})`);
       assert.equal(layout.hasMenu, false);
+      assert.deepEqual(layout.labelCounts, [2, 0, 2]);
+      assert.equal(layout.hand, "?model=hand");
       assert.equal(layout.secondary, signedIn ? "/dashboard/" : "/library/");
       assert.deepEqual(layout.models, ["?model=brain", "?model=heart", "?model=skull"]);
     }

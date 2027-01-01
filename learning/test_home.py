@@ -16,8 +16,11 @@ class LandingTests(TestCase):
         self.assertNotContains(page, "preview-manifest")
         self.assertNotContains(page, "posters/")
         self.assertEqual(page.context["topic_count"], len(TOPICS))
-        for key in ("heart", "brain", "skull"):
+        for key in ("heart", "brain", "skull", "hand"):
             self.assertContains(page, f"{reverse('atlas')}?model={key}")
+        self.assertContains(page, "No sign-in needed")
+        self.assertContains(page, 'class="hv-prompt"', count=3)
+        self.assertContains(page, "How to study with MEDVED")
         self.assertContains(page, reverse("signup"))
         self.assertContains(page, reverse("signup_faculty"))
         self.assertContains(page, reverse("login"))
@@ -39,6 +42,7 @@ class LandingTests(TestCase):
         page = self.client.get(reverse("home"))
         self.assertContains(page, 'href="{}">My dashboard'.format(reverse("dashboard")))
         self.assertContains(page, reverse("faculty_apply"))
+        self.assertNotContains(page, "No sign-in needed")
         self.assertNotContains(page, 'class="join"')
 
     def test_home_does_not_fetch_or_embed_lesson_case_or_answer_data(self):
