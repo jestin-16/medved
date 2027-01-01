@@ -139,7 +139,7 @@ open(r"${PNG_PATH}", "wb").write(png)
     browser.requests.length = 0;
     await browser.goto(`${BASE_URL}${route}`, 400);
     const bad = browser.requests.filter((u) =>
-      /(spotter|charts|pathway|microscopy)\.bundle\.js/.test(u),
+      /(spotter|charts|pathway|microscopy|calculators)\.bundle\.js/.test(u),
     );
     assert.deepEqual(bad, [], `Unrelated route ${route} unexpectedly loaded widget bundle(s): ${bad}`);
   }

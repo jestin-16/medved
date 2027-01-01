@@ -113,6 +113,7 @@ INDEX_HTML = """<!doctype html>
       <a href="#charts-section">Charts (MBBS-036)</a>
       <a href="#pathway-section">Pathway (MBBS-038)</a>
       <a href="#microscopy-section">Microscopy (MBBS-037)</a>
+      <a href="#calculators-section">Calculators (MBBS-039)</a>
     </div>
 
     <section id="spotter-section" class="preview-section">
@@ -134,6 +135,10 @@ INDEX_HTML = """<!doctype html>
       <h2>4. Virtual Microscopy Viewer (MBBS-037)</h2>
       <div id="microscopy-root"></div>
     </section>
+    <section id="calculators-section" class="preview-section">
+      <h2>5. Plotting and calculations (MBBS-039)</h2>
+      <div id="calculators-root"></div>
+    </section>
   </main>
 
   <script type="module">
@@ -142,7 +147,10 @@ INDEX_HTML = """<!doctype html>
     import { mountPathway } from '/static/learning/pathway.bundle.js';
     import { mountMicroscopy } from '/static/learning/microscopy.bundle.js';
 
+    import { mountCalculators } from '/static/learning/calculators.bundle.js';
+
     window.__widgets = {
+      calculators: mountCalculators(document.getElementById('calculators-root')),
       spotter: mountSpotter(document.getElementById('spotter-root'), {
         title: 'Synthetic region identification (quiz mode)',
         prompt: 'Objective: Identify Region I (upper-left oval) using the diagram or accessible marker list.',

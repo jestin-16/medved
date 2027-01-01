@@ -112,6 +112,47 @@ try {
     }
   }
 
+  for (const width of [390,768,1440]) {
+    await browser.setViewport(width,900);
+    const checks = await browser.evalJs(`(() => {
+      const root = document.querySelector('#calculators-root');
+      const out = root.querySelector('.exercise-result');
+      const read = ()=>out.querySelector('path')?.getAttribute('d') || out.textContent;
+      const results = [];
+      for (const button of root.querySelectorAll('[data-exercise]')) {
+        button.click();
+        const initial = read();
+        const input = root.querySelector('input');
+        function set(value) {
+          input.value = value;
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        const next = input.valueAsNumber + Number(input.step);
+        set('');
+        const cleared = !out.querySelector('svg,table') && out.textContent.length>0;
+        set(next);
+        const changed = read()!==initial && !!out.querySelector('svg,table');
+        root.querySelector('.widget-btn').click();
+        results.push([button.dataset.exercise,cleared,changed,read()===initial,
+          root.scrollWidth<=root.clientWidth+1 && !!root.querySelector('th[scope=row]')]);
+      }
+      return results;
+    })()`);
+    assert.equal(checks.length,5);
+    for (const [key,...values] of checks) assert.ok(values.every(Boolean), JSON.stringify({width,key,values}));
+    if (width===390) await browser.screenshotSelector("#calculators-section",path.join(SHOTS_DIR,"widget-growth-mobile.png"));
+  }
+  const growth = await browser.evalJs(`(async () => {
+    const {mountCalculators} = await import('/static/learning/calculators.bundle.js');
+    const el = document.createElement('div');
+    const demo = mountCalculators(el,{growthReference:{source:"Fixture",weights:[3,5,6,7,8,9,10,11,12]}});
+    el.querySelector('[data-exercise=growth]').click();
+    const valid = el.querySelectorAll('path').length===2 && el.textContent.includes("Fixture");
+    demo.destroy();
+    return valid && !el.children.length;
+  })()`);
+  assert.ok(growth);
+
   // 3. Desktop interactions & feedback states
   await browser.setViewport(1440, 900);
 
@@ -181,6 +222,7 @@ try {
 
   // Destroy/remount safety: no duplicate handlers or console errors
   const remountOk = await browser.evalJs(`(() => {
+    window.__widgets.calculators.destroy();
     window.__widgets.spotter.destroy();
     window.__widgets.charts.destroy();
     window.__widgets.pathway.destroy();
@@ -190,7 +232,7 @@ try {
   assert.equal(remountOk, true);
 
   assert.deepEqual(browser.consoleErrors, [], `Console errors observed: ${browser.consoleErrors.join(" | ")}`);
-  console.log("PASS: widgets_browser.test.mjs (all 4 widgets verified at 390/768/1440px, progressive loading, feedback, destroy, 0 console errors)");
+  console.log("PASS: widgets_browser.test.mjs (all 5 widgets verified at 390/768/1440px, progressive loading, feedback, destroy, 0 console errors)");
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");

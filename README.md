@@ -162,7 +162,7 @@ npm run build
 
 Tests run automatically with an isolated temporary `MEDIA_ROOT` via `config/test_runner.py`, so uploaded test fixtures never touch `media/`. GitHub Actions (`.github/workflows/ci.yml`) runs Django checks, migrations, and tests on both SQLite and PostgreSQL 15 plus the frontend build.
 
-For a standalone synthetic widget preview run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. To run browser checks on Linux, use Node 22.12+ and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`. Leave localhost ports 8769 and 8771 available.
+For a standalone [synthetic widget preview](docs/WIDGETS.md) run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. To run browser checks on Linux, use Node 22.12+ and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`. Leave localhost ports 8769 and 8771 available.
 
 ```bash
 node tests/browser/widgets_browser.test.mjs
