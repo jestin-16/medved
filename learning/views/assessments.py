@@ -1,99 +1,149 @@
-"""Assessment quiz grading, result review, instructor reports, and question authoring."""
+"""Assessment quiz grading, image serving, result review, instructor reports, and question authoring."""
 
-import math
-import re
+import json
+import mimetypes
+import uuid
 
 from django import forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.http import Http404, HttpResponseForbidden
+from django.http import FileResponse, Http404, HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
 from ..forms import QuestionForm
 from ..models import Attempt, LessonProgress, Question
-from ..roles import is_faculty_user
+from ..roles import is_admin_user, is_faculty_user
 from ..services.access import (
     accessible_lesson_or_404,
+    accessible_lessons_qs,
     faculty_lesson_or_404,
     faculty_question_or_404,
     is_enrolled_in_course,
 )
 from ..services.analytics import first_attempt_stats
+from ..services.assessments import (
+    evaluate_question_answer,
+    evaluate_structured_answer as _evaluate_structured_answer,
+    public_hotspot_payload,
+)
 from ..services.curriculum import next_study
+from ..services.revision import record_attempt_revision_outcomes
 
 
-def _evaluate_structured_answer(question, response_text):
-    raw_kw = [
-        k.strip().lower()
-        for k in (question.expected_keywords or "").split(",")
-        if k.strip()
-    ]
-    norm_text = re.sub(r"\s+", " ", (response_text or "").lower())
-    matched = [kw for kw in raw_kw if kw in norm_text]
-    missing = [kw for kw in raw_kw if kw not in norm_text]
-    if raw_kw:
-        needed = max(1, math.ceil(len(raw_kw) * 0.5))
-        passed = len(matched) >= needed
-    else:
-        passed = len(norm_text.strip()) >= 12
-    return passed, matched, missing
+def _versions_snapshot(questions):
+    return {str(q.pk): q.version for q in questions}
+
+
+def _build_quiz_form(questions, post_data=None):
+    form = forms.Form(post_data)
+    items = []
+    for q in questions:
+        key = str(q.pk)
+        if q.question_type == Question.TYPE_STRUCTURED:
+            form.fields[key] = forms.CharField(
+                label=q.prompt,
+                widget=forms.Textarea(
+                    attrs={"rows": 3, "placeholder": "Write your structured response…"}
+                ),
+            )
+            items.append({"field": form[key], "question": q, "type": "structured", "hotspot_json": None})
+        elif q.question_type == Question.TYPE_HOTSPOT:
+            payload = public_hotspot_payload(q)
+            spot_choices = [
+                (s["id"], f"Marker {i + 1}" + (f" — {s['clue']}" if s["clue"] else ""))
+                for i, s in enumerate(payload["spots"])
+            ]
+            form.fields[key] = forms.ChoiceField(
+                label=q.prompt,
+                choices=spot_choices,
+                widget=forms.RadioSelect,
+            )
+            items.append(
+                {
+                    "field": form[key],
+                    "question": q,
+                    "type": "hotspot",
+                    "hotspot_json": json.dumps(payload),
+                }
+            )
+        else:
+            form.fields[key] = forms.ChoiceField(
+                label=q.prompt, choices=list(q.options.items()), widget=forms.RadioSelect
+            )
+            items.append({"field": form[key], "question": q, "type": "mcq", "hotspot_json": None})
+    return form, items
 
 
 @require_http_methods(["GET", "POST"])
 def quiz(request, pk):
     lesson = accessible_lesson_or_404(request.user, pk)
     enrolled = is_enrolled_in_course(request.user, lesson.course)
-    questions = list(lesson.questions.order_by("pk"))
-    form = forms.Form(request.POST if request.method == "POST" else None)
-    for q in questions:
-        if q.question_type == Question.TYPE_STRUCTURED:
-            form.fields[str(q.pk)] = forms.CharField(
-                label=q.prompt,
-                widget=forms.Textarea(
-                    attrs={"rows": 3, "placeholder": "Write your structured response…"}
-                ),
-            )
-        else:
-            form.fields[str(q.pk)] = forms.ChoiceField(
-                label=q.prompt, choices=q.options.items(), widget=forms.RadioSelect
-            )
+    questions = list(lesson.questions.prefetch_related("competencies__edition").order_by("pk"))
+    current_versions = _versions_snapshot(questions)
+    form, question_items = _build_quiz_form(
+        questions, request.POST if request.method == "POST" else None
+    )
+
+    if request.method == "POST" and questions:
+        # Duplicate-submission guard via session token
+        sub_token = (request.POST.get("submission_token") or "").strip()
+        seen_tokens = request.session.get("quiz_submitted_tokens", {})
+        if sub_token and sub_token in seen_tokens:
+            return redirect("result", pk=seen_tokens[sub_token])
+
+        # Stale-submission policy: reject cleanly if any question changed/added/deleted since form render
+        raw_versions = request.POST.get("question_versions", "")
+        if raw_versions:
+            try:
+                submitted_versions = json.loads(raw_versions)
+            except ValueError:
+                submitted_versions = None
+            if submitted_versions != current_versions:
+                messages.warning(
+                    request,
+                    "This quiz was updated while you had it open. Please review the current questions and submit again.",
+                )
+                fresh_form, fresh_items = _build_quiz_form(questions)
+                return render(
+                    request,
+                    "learning/quiz.html",
+                    {
+                        "lesson": lesson,
+                        "form": fresh_form,
+                        "question_items": fresh_items,
+                        "enrolled": enrolled,
+                        "question_versions_json": json.dumps(current_versions),
+                        "submission_token": uuid.uuid4().hex,
+                        "has_hotspot": any(q.question_type == Question.TYPE_HOTSPOT for q in questions),
+                    },
+                )
 
     if questions and form.is_valid():
         answers = []
-        for q in questions:
-            if q.question_type == Question.TYPE_STRUCTURED:
-                response_text = form.cleaned_data[str(q.pk)].strip()
-                passed, matched, missing = _evaluate_structured_answer(q, response_text)
-                answers.append(
-                    {
-                        "type": "structured",
-                        "objective": q.objective,
-                        "prompt": q.prompt,
-                        "selected": response_text,
-                        "correct": q.model_answer,
-                        "matched_keywords": matched,
-                        "missing_keywords": missing,
-                        "passed": passed,
-                        "explanation": q.explanation,
-                    }
-                )
-            else:
-                selected = form.cleaned_data[str(q.pk)]
-                answers.append(
-                    {
-                        "type": "mcq",
-                        "objective": q.objective,
-                        "prompt": q.prompt,
-                        "selected": q.options[selected],
-                        "correct": q.options[q.correct],
-                        "passed": selected == q.correct,
-                        "explanation": q.explanation,
-                    }
-                )
-        score = sum(a["passed"] for a in answers)
+        try:
+            for q in questions:
+                answers.append(evaluate_question_answer(q, form.cleaned_data[str(q.pk)]))
+        except ValidationError as exc:
+            messages.error(request, exc.messages[0])
+            return render(
+                request,
+                "learning/quiz.html",
+                {
+                    "lesson": lesson,
+                    "form": form,
+                    "question_items": question_items,
+                    "enrolled": enrolled,
+                    "question_versions_json": json.dumps(current_versions),
+                    "submission_token": request.POST.get("submission_token") or uuid.uuid4().hex,
+                    "has_hotspot": any(q.question_type == Question.TYPE_HOTSPOT for q in questions),
+                },
+            )
+        score = sum(1 for a in answers if a["passed"])
         if enrolled:
             now = timezone.now()
             with transaction.atomic():
@@ -109,17 +159,63 @@ def quiz(request, pk):
                         "client_updated_at": now,
                     },
                 )
+                record_attempt_revision_outcomes(attempt, now=now)
+            sub_token = (request.POST.get("submission_token") or "").strip()
+            if sub_token:
+                seen_tokens = dict(request.session.get("quiz_submitted_tokens", {}))
+                seen_tokens[sub_token] = attempt.pk
+                if len(seen_tokens) > 25:
+                    for old_k in list(seen_tokens.keys())[:-25]:
+                        seen_tokens.pop(old_k, None)
+                request.session["quiz_submitted_tokens"] = seen_tokens
             return redirect("result", pk=attempt.pk)
         return render(
             request,
             "learning/result.html",
-            {"lesson": lesson, "answers": answers, "score": score, "following": next_study(request.user,lesson)},
+            {
+                "lesson": lesson,
+                "answers": answers,
+                "score": score,
+                "following": next_study(request.user, lesson),
+            },
         )
     return render(
         request,
         "learning/quiz.html",
-        {"lesson": lesson, "form": form, "enrolled": enrolled},
+        {
+            "lesson": lesson,
+            "form": form,
+            "question_items": question_items,
+            "enrolled": enrolled,
+            "question_versions_json": json.dumps(current_versions),
+            "submission_token": uuid.uuid4().hex,
+            "has_hotspot": any(q.question_type == Question.TYPE_HOTSPOT for q in questions),
+        },
     )
+
+
+def question_image(request, pk):
+    """Serve attached question images strictly through access checks (never publicly cached)."""
+    q = get_object_or_404(Question.objects.select_related("lesson", "lesson__course"), pk=pk)
+    if not q.image:
+        raise Http404
+    allowed = accessible_lessons_qs(request.user).filter(pk=q.lesson_id).exists()
+    if not allowed and request.user.is_authenticated:
+        if is_admin_user(request.user) or (
+            is_faculty_user(request.user) and q.lesson.course.instructor_id == request.user.pk
+        ):
+            allowed = True
+    if not allowed:
+        raise Http404
+    try:
+        fh = q.image.open("rb")
+    except OSError:
+        raise Http404
+    ctype = mimetypes.guess_type(q.image.name)[0] or "application/octet-stream"
+    resp = FileResponse(fh, content_type=ctype)
+    resp["Cache-Control"] = "private, no-store"
+    resp["X-Content-Type-Options"] = "nosniff"
+    return resp
 
 
 @login_required
@@ -133,7 +229,7 @@ def result(request, pk):
             "score": attempt.score,
             "answers": attempt.answers,
             "saved": True,
-            "following": next_study(request.user,attempt.lesson),
+            "following": next_study(request.user, attempt.lesson),
         },
     )
 
@@ -169,11 +265,16 @@ def faculty_lesson_questions(request, pk):
     if not is_faculty_user(request.user):
         return HttpResponseForbidden("Approved faculty access required.")
     lesson = faculty_lesson_or_404(request.user, pk)
-    form = QuestionForm(request.POST if request.method == "POST" else None)
+    form = QuestionForm(
+        request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None,
+    )
     if form.is_valid():
-        q = form.save(commit=False)
-        q.lesson = lesson
-        q.save()
+        with transaction.atomic():
+            q = form.save(commit=False)
+            q.lesson = lesson
+            q.save()
+            form.save_m2m()
         messages.success(request, "Question added to lesson.")
         return redirect("faculty_lesson_questions", pk=lesson.pk)
 
@@ -182,7 +283,7 @@ def faculty_lesson_questions(request, pk):
         "learning/faculty_questions.html",
         {
             "lesson": lesson,
-            "questions": lesson.questions.order_by("pk"),
+            "questions": lesson.questions.prefetch_related("competencies__edition").order_by("pk"),
             "form": form,
         },
     )
@@ -195,10 +296,13 @@ def faculty_question_edit(request, pk):
         return HttpResponseForbidden("Approved faculty access required.")
     question = faculty_question_or_404(request.user, pk)
     form = QuestionForm(
-        request.POST if request.method == "POST" else None, instance=question
+        request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None,
+        instance=question,
     )
     if form.is_valid():
-        form.save()
+        with transaction.atomic():
+            form.save()
         messages.success(
             request,
             "Question updated. Existing student grade snapshots are preserved.",
@@ -207,7 +311,12 @@ def faculty_question_edit(request, pk):
     return render(
         request,
         "learning/faculty_question_edit.html",
-        {"question": question, "lesson": question.lesson, "form": form},
+        {
+            "question": question,
+            "lesson": question.lesson,
+            "form": form,
+            "image_url": reverse("question_image", args=[question.pk]) if question.image else "",
+        },
     )
 
 

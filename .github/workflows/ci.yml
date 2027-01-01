@@ -97,5 +97,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Run frontend unit tests
+        run: npm test
+
       - name: Build Three.js bundles
         run: npm run build

@@ -4,6 +4,7 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import ValidationError
 
 from .models import (
+    AssetAttribution,
     Course,
     CourseResource,
     FacultyApplication,
@@ -132,6 +133,42 @@ class SimulationAdmin(admin.ModelAdmin):
     list_display = ("title", "course", "discipline", "mode", "published", "is_archived", "public_sample")
     list_filter = ("discipline", "mode", "published", "is_archived")
     inlines = (SimulationStepInline,)
+
+
+@admin.register(AssetAttribution)
+class AssetAttributionAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "asset_type",
+        "source_name",
+        "licence_code",
+        "licence_verified",
+        "academic_review_status",
+        "consent_required",
+        "deidentification_confirmed",
+        "verified_by",
+        "verified_at",
+    )
+    list_filter = (
+        "asset_type",
+        "licence_verified",
+        "academic_review_status",
+        "consent_required",
+        "deidentification_confirmed",
+    )
+    search_fields = ("title", "source_name", "licence_code", "doi", "storage_path")
+    readonly_fields = ("created", "updated")
+    actions = None
+
+    def has_module_permission(self, request):
+        return request.user.is_superuser
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    has_add_permission = has_change_permission = has_delete_permission = (
+        has_view_permission
+    )
 
 
 admin.site.register(SimulationChoice)

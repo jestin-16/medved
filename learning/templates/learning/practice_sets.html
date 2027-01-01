@@ -1,0 +1,93 @@
+{% extends 'learning/dashboard_base.html' %}
+{% block title %}Practice sets{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Formative practice builder</div>
+    <h1>Practice sets</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button secondary" href="{% url 'revision_queue' %}">Revision queue</a>
+    <a class="button ghost" href="{% url 'student_dashboard' %}">← Student dashboard</a>
+  </div>
+</div>
+
+<p class="section-note">Formative practice sets filter accessible published questions only and never alter official course grades, first-attempt analytics, or mandatory completion.</p>
+
+{% if error_message %}
+  <div class="status-banner status-declined" role="alert">{{ error_message }}</div>
+{% endif %}
+
+<div class="dash-grid-2">
+  <section class="dash-card">
+    <h2>Build a practice set</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="field-row">
+        <label for="ps-title">Title</label>
+        <input id="ps-title" name="title" type="text" placeholder="e.g. Thorax Core Review">
+      </div>
+      <div class="field-row">
+        <label for="ps-subject">Subject (optional)</label>
+        <select id="ps-subject" name="subject">
+          <option value="">All accessible subjects</option>
+          {% for s in subjects %}<option value="{{ s.pk }}">{{ s.edition.slug }} · {{ s.code }} — {{ s.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="ps-topic">Topic (optional)</label>
+        <select id="ps-topic" name="topic">
+          <option value="">All topics</option>
+          {% for t in topics %}<option value="{{ t.pk }}">{{ t.subject.code }} · {{ t.seq }}. {{ t.title }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="ps-comp">Competency (optional)</label>
+        <select id="ps-comp" name="competency">
+          <option value="">All competencies</option>
+          {% for c in competencies %}<option value="{{ c.pk }}">{{ c.edition.slug }}:{{ c.code }} — {{ c.wording|truncatechars:60 }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field-row">
+        <label><input type="checkbox" name="core_only" value="1"> Core competencies only</label>
+        <label><input type="checkbox" name="instant_rationale" value="1" checked> Show instant rationale after submission</label>
+      </div>
+      <div class="field-row">
+        <label for="ps-count">Maximum questions (1–50)</label>
+        <input id="ps-count" name="question_count" type="number" min="1" max="50" value="10">
+      </div>
+      <div class="field-row">
+        <label for="ps-timer">Timer in minutes (0 = untimed)</label>
+        <input id="ps-timer" name="timed_minutes" type="number" min="0" max="180" value="0">
+      </div>
+      <button type="submit">Start practice set</button>
+    </form>
+  </section>
+
+  <section class="dash-card">
+    <h2>Saved sets</h2>
+    {% for ps in saved_sets %}
+      <div class="lesson-row">
+        <div>
+          <strong>{{ ps.title }}</strong>
+          <div class="lesson-meta">
+            Up to {{ ps.question_count }} Q{% if ps.timed_minutes %} · {{ ps.timed_minutes }} min{% endif %}{% if ps.core_only %} · Core only{% endif %}
+          </div>
+        </div>
+        <a class="button secondary" href="{% url 'practice_set_take' ps.pk %}">Open</a>
+      </div>
+    {% empty %}
+      <p class="empty-note">No practice sets created yet.</p>
+    {% endfor %}
+
+    {% if recent_attempts %}
+      <h3 style="margin-top:20px">Recent formative attempts</h3>
+      <ul>
+        {% for a in recent_attempts %}
+          <li>{{ a.title_snapshot }} — <strong>{{ a.score }}/{{ a.total }}</strong> ({{ a.created|date:"j M, H:i" }})</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

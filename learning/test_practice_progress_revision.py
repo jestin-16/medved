@@ -1,0 +1,276 @@
+"""Tests for MBBS-026 (bookmarks), MBBS-042 (practice sets), MBBS-046 (6-state progress), and MBBS-047 (revision queue)."""
+
+from datetime import timedelta
+
+from django.contrib.auth import get_user_model
+from django.db import IntegrityError, transaction
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+
+from .models import (
+    Attempt,
+    Bookmark,
+    Competency,
+    CompetencyBookmark,
+    CompetencyIntegration,
+    Course,
+    CurriculumEdition,
+    CurriculumLink,
+    Lesson,
+    LessonProgress,
+    PracticeSet,
+    PracticeSetAttempt,
+    ProfessionalPhase,
+    Programme,
+    Question,
+    RevisionCardState,
+    Simulation,
+    SimulationAttempt,
+    Subject,
+    Topic,
+)
+from .services.competency_progress import summarize_competency_progress
+from .services.revision import (
+    LEITNER_INTERVALS_DAYS,
+    due_revision_cards,
+    record_attempt_revision_outcomes,
+    record_revision_outcome,
+)
+
+
+class PracticeProgressRevisionTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        users = get_user_model().objects
+        cls.faculty = users.create_user("fac-m46", is_staff=True)
+        cls.s1 = users.create_user("s1-m46")
+        cls.s2 = users.create_user("s2-m46")
+
+        cls.prog = Programme.objects.create(slug="mbbs", name="MBBS", short_name="MBBS")
+        cls.ed = CurriculumEdition.objects.create(
+            programme=cls.prog, slug="cbme-2018", title="CBME 2018", year=2018, issuing_body="MCI"
+        )
+        p1 = ProfessionalPhase.objects.create(edition=cls.ed, slug="p1", name="Phase I", ordinal=1)
+        cls.an = Subject.objects.create(edition=cls.ed, phase=p1, code="AN", name="Anatomy", sort_order=1)
+        cls.py = Subject.objects.create(edition=cls.ed, phase=p1, code="PY", name="Physiology", sort_order=2)
+        cls.t_an = Topic.objects.create(subject=cls.an, seq=1, title="Planes")
+        cls.c1 = Competency.objects.create(
+            edition=cls.ed, subject=cls.an, topic=cls.t_an, code="AN1.1", wording="Planes", source_wording="Planes", core_status="Y"
+        )
+        cls.c2 = Competency.objects.create(
+            edition=cls.ed, subject=cls.an, topic=cls.t_an, code="AN1.2", wording="Terms", source_wording="Terms", core_status="N"
+        )
+        # Cross-listing must NOT count as extra owner
+        CompetencyIntegration.objects.create(
+            host_subject=cls.py, competency=cls.c1, integration_type=CompetencyIntegration.TYPE_HORIZONTAL
+        )
+
+        cls.course = Course.objects.create(title="Synthetic AN", instructor=cls.faculty)
+        cls.course.students.add(cls.s1)
+        cls.lesson = Lesson.objects.create(course=cls.course, title="Planes", body="Body", published=True)
+        cls.sim = Simulation.objects.create(course=cls.course, title="Planes Sim", overview="Sim", published=True)
+        CurriculumLink.objects.create(
+            unit="cbme-2018:AN1.1", competency=cls.c1, lesson=cls.lesson, status=CurriculumLink.Status.REVIEWED
+        )
+        CurriculumLink.objects.create(
+            unit="cbme-2018:AN1.1", competency=cls.c1, simulation=cls.sim, status=CurriculumLink.Status.REVIEWED
+        )
+
+        cls.q_multi = Question.objects.create(
+            lesson=cls.lesson,
+            question_type=Question.TYPE_MCQ,
+            objective="Multi",
+            prompt="Multi-tagged question?",
+            option_a="A",
+            option_b="B",
+            option_c="C",
+            option_d="D",
+            correct="B",
+            explanation="B is right.",
+        )
+        cls.q_multi.competencies.add(cls.c1, cls.c2)
+
+    def test_competency_bookmarks_isolation_and_idempotency(self):
+        # Legacy model Bookmark remains completely separate
+        Bookmark.objects.create(student=self.s1, key="heart")
+        self.client.force_login(self.s1)
+        url = reverse("competency_bookmark_toggle", args=[self.c1.pk])
+        self.assertEqual(self.client.post(url, {"action": "save"}).status_code, 302)
+        self.assertEqual(self.client.post(url, {"action": "save"}).status_code, 302)
+        self.assertEqual(CompetencyBookmark.objects.filter(student=self.s1).count(), 1)
+        self.assertEqual(Bookmark.objects.filter(student=self.s1).count(), 1)
+
+        # DB uniqueness constraint enforced
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                CompetencyBookmark.objects.create(student=self.s1, competency=self.c1)
+
+        # s2 cannot see or delete s1's bookmark
+        self.client.force_login(self.s2)
+        page2 = self.client.get(reverse("competency_bookmarks"))
+        self.assertEqual(len(page2.context["rows"]), 0)
+        self.client.post(url, {"action": "remove"})
+        self.assertEqual(CompetencyBookmark.objects.filter(student=self.s1).count(), 1)
+
+    def test_practice_sets_dedup_access_and_no_official_grade_mutation(self):
+        self.client.force_login(self.s1)
+        # Invalid topic/subject combination rejected
+        bad = self.client.post(
+            reverse("practice_sets"),
+            {"title": "Bad", "subject": self.py.pk, "topic": self.t_an.pk},
+        )
+        self.assertEqual(bad.status_code, 200)
+        self.assertContains(bad, "does not belong")
+
+        # Core-only filter returns deduplicated q_multi once
+        resp = self.client.post(
+            reverse("practice_sets"),
+            {"title": "Core Drill", "subject": self.an.pk, "core_only": "1", "question_count": "5"},
+        )
+        self.assertEqual(resp.status_code, 302)
+        take_url = resp["Location"]
+        take_page = self.client.get(take_url)
+        self.assertEqual(len(take_page.context["question_items"]), 1)
+        self.assertTrue(take_page.context["insufficient"])
+
+        # Submit practice set -> creates PracticeSetAttempt ONLY, NOT Attempt or LessonProgress
+        submit = self.client.post(
+            take_url,
+            {
+                str(self.q_multi.pk): "B",
+                "question_versions": take_page.context["question_versions_json"],
+            },
+        )
+        self.assertEqual(submit.status_code, 200)
+        self.assertContains(submit, "1 of 1 correct")
+        self.assertEqual(PracticeSetAttempt.objects.filter(student=self.s1).count(), 1)
+        self.assertEqual(Attempt.objects.filter(student=self.s1).count(), 0)
+        self.assertEqual(LessonProgress.objects.filter(student=self.s1).count(), 0)
+
+        # s2 is NOT enrolled -> cannot see private course question even via practice builder
+        self.client.force_login(self.s2)
+        denied = self.client.post(
+            reverse("practice_sets"),
+            {"title": "Sneaky", "subject": self.an.pk},
+        )
+        self.assertEqual(denied.status_code, 200)
+        self.assertContains(denied, "No accessible published questions")
+        # s2 cannot open s1's practice set
+        self.assertEqual(self.client.get(take_url).status_code, 404)
+
+    def test_practice_set_rejects_stale_or_malformed_filters(self):
+        self.client.force_login(self.s1)
+        self.c2.is_active = False
+        self.c2.save(update_fields=["is_active"])
+        for field, value in (
+            ("subject", "unknown"),
+            ("topic", 999999),
+            ("competency", self.c2.pk),
+        ):
+            with self.subTest(field=field):
+                response = self.client.post(reverse("practice_sets"), {field: value})
+                self.assertContains(response, "Choose a valid")
+        self.assertFalse(PracticeSet.objects.exists())
+
+    def test_practice_set_respects_unchecked_rationale_and_topic_edition(self):
+        self.client.force_login(self.s1)
+        response = self.client.post(reverse("practice_sets"), {"topic": self.t_an.pk})
+        self.assertEqual(response.status_code, 302)
+        practice_set = PracticeSet.objects.get(owner=self.s1)
+        self.assertEqual(practice_set.edition_id, self.ed.pk)
+        self.assertFalse(practice_set.instant_rationale)
+
+    def test_six_state_competency_progress_separation_and_query_count(self):
+        # Legacy snapshot without competency_keys stays unmapped
+        Attempt.objects.create(
+            student=self.s1,
+            lesson=self.lesson,
+            score=1,
+            answers=[{"objective": "Legacy", "passed": True, "prompt": "Old"}],
+        )
+        # Digital activity: view, complete lesson, complete sim, pass quiz
+        LessonProgress.objects.create(student=self.s1, lesson=self.lesson, completed=True)
+        SimulationAttempt.objects.create(
+            student=self.s1, simulation=self.sim, completed=True, score=10, max_score=10
+        )
+        Attempt.objects.create(
+            student=self.s1,
+            lesson=self.lesson,
+            score=1,
+            answers=[
+                {
+                    "question_id": self.q_multi.pk,
+                    "competency_keys": ["cbme-2018:AN1.1"],
+                    "competency_ids": [self.c1.pk],
+                    "passed": True,
+                }
+            ],
+        )
+
+        # Verify bounded query count (4 queries: links, lesson_progress, sim_attempts, attempts)
+        with self.assertNumQueries(4):
+            summary = summarize_competency_progress(self.s1, [self.c1, self.c2])
+
+        c1_state = summary[self.c1.pk]
+        self.assertTrue(c1_state["viewed"])
+        self.assertTrue(c1_state["lesson_completed"])
+        self.assertTrue(c1_state["assessed"])
+        self.assertTrue(c1_state["assessed_passed"])
+        self.assertEqual(c1_state["assessed_attempts"], 1)
+        self.assertTrue(c1_state["simulation_completed"])
+        # HARD INVARIANT: digital activity NEVER sets observed or certified!
+        self.assertFalse(c1_state["observed"])
+        self.assertEqual(c1_state["observed_status"], "unavailable")
+        self.assertFalse(c1_state["certified"])
+        self.assertEqual(c1_state["certified_status"], "unavailable")
+
+        # s2 sees nothing from s1
+        s2_summary = summarize_competency_progress(self.s2, [self.c1, self.c2])
+        self.assertFalse(s2_summary[self.c1.pk]["viewed"])
+        self.assertFalse(s2_summary[self.c1.pk]["assessed"])
+        self.assertFalse(s2_summary[self.c1.pk]["simulation_completed"])
+
+    def test_revision_queue_leitner_schedule_idempotency_and_revocation(self):
+        t0 = timezone.now()
+        # No fake due items for a fresh learner
+        self.assertEqual(due_revision_cards(self.s1, now=t0), [])
+
+        att = Attempt.objects.create(
+            student=self.s1,
+            lesson=self.lesson,
+            score=0,
+            answers=[{"question_id": self.q_multi.pk, "passed": False}],
+        )
+        record_attempt_revision_outcomes(att, now=t0)
+        card = RevisionCardState.objects.get(student=self.s1, question=self.q_multi)
+        self.assertEqual(card.box, 1)
+        self.assertEqual(card.next_due_at, t0 + timedelta(days=LEITNER_INTERVALS_DAYS[1]))
+
+        # Duplicate replay of the SAME attempt MUST NOT advance or shift card
+        record_attempt_revision_outcomes(att, now=t0 + timedelta(hours=5))
+        card.refresh_from_db()
+        self.assertEqual(card.box, 1)
+        self.assertEqual(card.next_due_at, t0 + timedelta(days=1))
+
+        # Not yet due at t0 + 12h; due at t0 + 2d
+        self.assertEqual(len(due_revision_cards(self.s1, now=t0 + timedelta(hours=12))), 0)
+        self.assertEqual(len(due_revision_cards(self.s1, now=t0 + timedelta(days=2))), 1)
+
+        # Correct reviews advance Box 1 -> 2 -> 3 -> 4 -> 5 -> 5 (capped)
+        t = t0 + timedelta(days=2)
+        for expected_box, i in [(2, 1), (3, 2), (4, 3), (5, 4), (5, 5)]:
+            record_revision_outcome(self.s1, self.q_multi.pk, True, token=f"ok-{i}", now=t)
+            card.refresh_from_db()
+            self.assertEqual(card.box, expected_box)
+            self.assertEqual(card.next_due_at, t + timedelta(days=LEITNER_INTERVALS_DAYS[expected_box]))
+            t = card.next_due_at + timedelta(hours=1)
+
+        # Incorrect resets back to Box 1
+        record_revision_outcome(self.s1, self.q_multi.pk, False, token="miss-again", now=t)
+        card.refresh_from_db()
+        self.assertEqual(card.box, 1)
+
+        # Revoking enrolment hides the card from due_revision_cards()
+        self.course.students.remove(self.s1)
+        self.assertEqual(due_revision_cards(self.s1, now=t + timedelta(days=5)), [])

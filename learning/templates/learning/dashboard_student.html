@@ -14,7 +14,20 @@
   {% if study_period %}<a href="{% url 'kerala_stage' study_period.slug study_period.number %}">{{ study_period.label }} →</a>
   {% else %}<a href="{% url 'kerala_map' %}">Kerala curriculum map →</a>{% endif %}
   <a class="source" href="{% url 'account_profile' %}#id_study_period">{% if study_period %}Change{% else %}Choose{% endif %} study period</a>
+  <a class="source" href="{% url 'practice_sets' %}">Practice sets</a>
+  <a class="source" href="{% url 'competency_bookmarks' %}">Competency bookmarks{% if competency_bookmark_count %} ({{ competency_bookmark_count }}){% endif %}</a>
+  {% if due_revision_cards %}<a class="source" href="{% url 'revision_queue' %}"><strong>Revision due ({{ due_revision_cards|length }}) →</strong></a>{% endif %}
 </p>
+
+{% if due_revision_cards %}
+  <section class="dash-card" aria-labelledby="revision-due-heading">
+    <div class="section-row">
+      <h2 id="revision-due-heading">Revision queue ({{ due_revision_cards|length }} due)</h2>
+      <a href="{% url 'revision_queue' %}">Start review →</a>
+    </div>
+    <p class="section-note">Questions due for spaced-repetition practice based on missed quiz attempts.</p>
+  </section>
+{% endif %}
 
 {% if latest_application and not is_faculty %}
   <div class="status-banner status-{{ latest_application.status }}">

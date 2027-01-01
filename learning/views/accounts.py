@@ -109,6 +109,8 @@ def account_profile(request):
     profile = ensure_profile(request.user)
     initial = {
         "study_period": profile.study_period,
+        "curriculum_edition": profile.curriculum_edition_id,
+        "current_phase": profile.current_phase_id,
         "full_name": profile.full_name or request.user.get_full_name(),
         "email": request.user.email,
         "institution": profile.institution,
@@ -120,20 +122,45 @@ def account_profile(request):
         user=request.user,
     )
     if form.is_valid():
+        posted_ed = "curriculum_edition" in request.POST
+        posted_ph = "current_phase" in request.POST
+        eff_ed = (
+            form.cleaned_data["curriculum_edition"]
+            if posted_ed
+            else profile.curriculum_edition
+        )
+        eff_ph = (
+            form.cleaned_data["current_phase"]
+            if posted_ph
+            else profile.current_phase
+        )
+        if eff_ph and (not eff_ed or eff_ph.edition_id != eff_ed.pk):
+            form.add_error(
+                "current_phase",
+                "Selected phase must belong to the selected curriculum edition.",
+            )
+    if form.is_valid():
         full_name = form.cleaned_data["full_name"].strip()
         first, last = _split_name(full_name)
-        request.user.first_name = first
-        request.user.last_name = last
-        request.user.email = form.cleaned_data["email"]
-        request.user.save(update_fields=["first_name", "last_name", "email"])
-        profile.full_name = full_name
-        if "study_period" in request.POST:
-            profile.study_period = form.cleaned_data["study_period"]
-        profile.institution = form.cleaned_data["institution"].strip()
-        profile.department = form.cleaned_data["department"].strip()
-        profile.save(
-            update_fields=["full_name", "institution", "department", "study_period", "updated"]
-        )
+        with transaction.atomic():
+            request.user.first_name = first
+            request.user.last_name = last
+            request.user.email = form.cleaned_data["email"]
+            request.user.save(update_fields=["first_name", "last_name", "email"])
+            profile.full_name = full_name
+            update_fields = ["full_name", "institution", "department", "updated"]
+            if "study_period" in request.POST:
+                profile.study_period = form.cleaned_data["study_period"]
+                update_fields.append("study_period")
+            if "curriculum_edition" in request.POST:
+                profile.curriculum_edition = form.cleaned_data["curriculum_edition"]
+                update_fields.append("curriculum_edition")
+            if "current_phase" in request.POST:
+                profile.current_phase = form.cleaned_data["current_phase"]
+                update_fields.append("current_phase")
+            profile.institution = form.cleaned_data["institution"].strip()
+            profile.department = form.cleaned_data["department"].strip()
+            profile.save(update_fields=update_fields)
         messages.success(request, "Profile updated.")
         return redirect("account_profile")
     latest_app = request.user.faculty_applications.first()

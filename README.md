@@ -140,6 +140,14 @@ docker compose exec -T web tar -xzf - -C /app < medved_media_backup.tar.gz
 - Serve `/media/` downloads exclusively through MEDVED's authorized `/resources/<id>/download/` endpoint rather than exposing `/app/media` directly via Nginx/proxy.
 - Monitor `/healthz/` and application logs; review the [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/).
 
+## Working on the MBBS features
+
+Start new application branches from the latest `origin/main`. The [public planning branch](https://github.com/jestin-16/medved/tree/mbbs-implementation-planning-public/docs/mbbs-implementation) contains the roadmap and task tracker. A standard checkout can run the app and its tests without the local curriculum sources.
+
+When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0015 add the catalogue, competency links, profile preferences and practice records. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
+
+Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
+
 ## Development and verification
 
 ```bash
@@ -147,12 +155,21 @@ docker compose exec -T web tar -xzf - -C /app < medved_media_backup.tar.gz
 .venv/bin/python manage.py makemigrations --check --dry-run
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py test
+npm ci
+npm test
 npm run build
 ```
 
 Tests run automatically with an isolated temporary `MEDIA_ROOT` via `config/test_runner.py`, so uploaded test fixtures never touch `media/`. GitHub Actions (`.github/workflows/ci.yml`) runs Django checks, migrations, and tests on both SQLite and PostgreSQL 15 plus the frontend build.
 
-Edit Three.js source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Commit all three generated entry bundles together with the matching `viewer.shared-<hash>.js` and its notice. Remove obsolete shared chunks from the source tree when the hash changes. The hash keeps cached imports tied to the correct build. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
+For a standalone synthetic widget preview run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. To run browser checks on Linux, use Node 22.12+ and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`. Leave localhost ports 8769 and 8771 available.
+
+```bash
+node tests/browser/widgets_browser.test.mjs
+MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/e2e_browser.test.mjs
+```
+
+Edit browser source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Commit the generated entry bundles together with their matching `viewer.shared-<hash>.js` chunks and any licence notices. Remove obsolete shared chunks from the source tree when the hash changes. The hash keeps cached imports tied to the correct build. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
 
 ## Sources and limits
 

@@ -14,9 +14,17 @@ from .assessments import (
     faculty_lesson_questions,
     faculty_question_delete,
     faculty_question_edit,
+    question_image,
     quiz,
     report,
     result,
+)
+from .practice_sets import (
+    competency_bookmark_toggle,
+    competency_bookmarks,
+    practice_set_take,
+    practice_sets,
+    revision_queue,
 )
 from .assistant import assistant_save_question, assistant_view
 from .courses import (
@@ -85,6 +93,8 @@ __all__ = [
     "assistant_view",
     "atlas_resources_api",
     "claim_saved",
+    "competency_bookmark_toggle",
+    "competency_bookmarks",
     "courses",
     "dashboard",
     "enrol",
@@ -113,11 +123,15 @@ __all__ = [
     "lesson",
     "lesson_offline_content",
     "offline_view",
+    "practice_set_take",
+    "practice_sets",
     "pwa_manifest",
+    "question_image",
     "quiz",
     "report",
     "resource_download",
     "result",
+    "revision_queue",
     "service_worker",
     "signup",
     "signup_faculty",
