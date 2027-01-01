@@ -1,4 +1,4 @@
-"""Install the icons, font and notices used in the Django templates."""
+"""Install the icons, fonts and notices used in the Django templates."""
 
 from pathlib import Path
 
@@ -8,14 +8,17 @@ for name in icons.split():
     (dest / f"icons/{name}.svg").write_bytes(
         Path(f"node_modules/lucide-static/icons/{name}.svg").read_bytes()
     )
-(dest / "inter.woff2").write_bytes(
-    Path(
-        "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
-    ).read_bytes()
-)
+fonts = ["inter", "space-grotesk"]
+for font in fonts:
+    source = Path(f"node_modules/@fontsource-variable/{font}/files")
+    (dest / f"{font}.woff2").write_bytes(
+        (source / f"{font}-latin-wght-normal.woff2").read_bytes()
+    )
+
+packages = ["three", "lucide-static"] + [f"@fontsource-variable/{font}" for font in fonts]
 (dest / "third-party.txt").write_text(
     "\n\n".join(
-        p + "\n" + Path(f"node_modules/{p}/LICENSE").read_text()
-        for p in ["three", "lucide-static", "@fontsource-variable/inter"]
+        p + "\n" + Path(f"node_modules/{p}/LICENSE").read_text().replace(" \n", "\n")
+        for p in packages
     )
 )

@@ -19,7 +19,7 @@ uv pip install -r requirements.txt
 
 The bundled JS, fonts, icons and model files are ready to serve. The viewer needs a modern browser with WebGL 2 and gzip stream support. The 16 study views include static previews for browsers without WebGL. The local server must stay running.
 
-- Open [MEDVED Home](http://127.0.0.1:8000/) for the public overview, featured 3D previews (heart, brain, skull), featured course, sample lesson and account entry points. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
+- Open [MEDVED Home](http://127.0.0.1:8000/) for the public overview, body system links to the 3D atlas, featured course, sample lesson and account entry points. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
 - Open the [Kerala curriculum map](http://127.0.0.1:8000/library/kerala/) to browse selected KUHS programmes. B.Sc. Nursing Semester 1 includes ten ANAT 105 practice lessons with guided 3D exploration and 30 questions. Sign in and enrol to save progress. These independent samples await faculty review. See the [sources, study periods and upgrade notes](docs/KERALA_CURRICULUM.md).
 - Open [3D Atlas](http://127.0.0.1:8000/atlas/). Press `/` to search names, FMA concepts or FJ mesh IDs. Drag to orbit, right-drag to pan, and scroll or pinch to zoom. Use the camera menu for standard directions. Select a mesh or label to inspect it, or choose a row in Parts to isolate it.
 - Open [Full body](http://127.0.0.1:8000/atlas/?model=body) in Systems to combine layers. The initial combination shows the skeleton, heart, arteries and veins. Tick other layers to add them. Each group downloads on demand. A bookmark preserves the model or system, excluding temporary camera and layer changes.
