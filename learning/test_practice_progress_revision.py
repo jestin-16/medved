@@ -19,6 +19,7 @@ from .models import (
     CurriculumLink,
     Lesson,
     LessonProgress,
+    PracticeSet,
     PracticeSetAttempt,
     ProfessionalPhase,
     Programme,
@@ -157,6 +158,28 @@ class PracticeProgressRevisionTests(TestCase):
         self.assertContains(denied, "No accessible published questions")
         # s2 cannot open s1's practice set
         self.assertEqual(self.client.get(take_url).status_code, 404)
+
+    def test_practice_set_rejects_stale_or_malformed_filters(self):
+        self.client.force_login(self.s1)
+        self.c2.is_active = False
+        self.c2.save(update_fields=["is_active"])
+        for field, value in (
+            ("subject", "unknown"),
+            ("topic", 999999),
+            ("competency", self.c2.pk),
+        ):
+            with self.subTest(field=field):
+                response = self.client.post(reverse("practice_sets"), {field: value})
+                self.assertContains(response, "Choose a valid")
+        self.assertFalse(PracticeSet.objects.exists())
+
+    def test_practice_set_respects_unchecked_rationale_and_topic_edition(self):
+        self.client.force_login(self.s1)
+        response = self.client.post(reverse("practice_sets"), {"topic": self.t_an.pk})
+        self.assertEqual(response.status_code, 302)
+        practice_set = PracticeSet.objects.get(owner=self.s1)
+        self.assertEqual(practice_set.edition_id, self.ed.pk)
+        self.assertFalse(practice_set.instant_rationale)
 
     def test_six_state_competency_progress_separation_and_query_count(self):
         # Legacy snapshot without competency_keys stays unmapped

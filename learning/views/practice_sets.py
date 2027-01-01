@@ -141,6 +141,14 @@ def _practice_question_queryset(user, *, subject=None, topic=None, competency=No
     return qs.distinct().order_by("pk")
 
 
+class PracticeFilters(forms.Form):
+    subject = forms.ModelChoiceField(Subject.objects.all(), required=False)
+    topic = forms.ModelChoiceField(Topic.objects.select_related("subject"), required=False)
+    competency = forms.ModelChoiceField(
+        Competency.objects.filter(is_active=True), required=False
+    )
+
+
 @login_required
 @require_http_methods(["GET", "POST"])
 def practice_sets(request):
@@ -154,11 +162,9 @@ def practice_sets(request):
     error_message = ""
     if request.method == "POST":
         title = (request.POST.get("title") or "").strip()[:160] or "Formative practice set"
-        subject_id = request.POST.get("subject") or None
-        topic_id = request.POST.get("topic") or None
-        competency_id = request.POST.get("competency") or None
+        filters = PracticeFilters(request.POST)
         core_only = request.POST.get("core_only") == "1"
-        instant_rationale = request.POST.get("instant_rationale", "1") == "1"
+        instant_rationale = request.POST.get("instant_rationale") == "1"
         try:
             count = max(1, min(50, int(request.POST.get("question_count") or 10)))
             timed = max(0, min(180, int(request.POST.get("timed_minutes") or 0)))
@@ -166,11 +172,13 @@ def practice_sets(request):
             error_message = "Question count and timer must be whole numbers."
             count, timed = 10, 0
 
-        subject = Subject.objects.filter(pk=subject_id).first() if subject_id else None
-        topic = Topic.objects.filter(pk=topic_id).first() if topic_id else None
-        competency = Competency.objects.filter(pk=competency_id, is_active=True).first() if competency_id else None
+        if not filters.is_valid():
+            error_message = "Choose a valid subject, topic or active competency."
 
         if not error_message:
+            subject = filters.cleaned_data["subject"]
+            topic = filters.cleaned_data["topic"]
+            competency = filters.cleaned_data["competency"]
             if subject and topic and topic.subject_id != subject.pk:
                 error_message = "Selected topic does not belong to the selected subject."
             elif topic and competency and competency.topic_id != topic.pk:
@@ -189,10 +197,15 @@ def practice_sets(request):
             if not available.exists():
                 error_message = "No accessible published questions match those filters."
             else:
+                edition_id = subject.edition_id if subject else None
+                if topic:
+                    edition_id = topic.subject.edition_id
+                if competency:
+                    edition_id = competency.edition_id
                 pset = PracticeSet.objects.create(
                     owner=request.user,
                     title=title,
-                    edition=competency.edition if competency else (subject.edition if subject else None),
+                    edition_id=edition_id,
                     subject=subject,
                     topic=topic,
                     competency=competency,
