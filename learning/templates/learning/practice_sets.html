@@ -19,49 +19,51 @@
 {% endif %}
 
 <div class="dash-grid-2">
-  <section class="dash-card">
+  <section class="dash-card form-card">
     <h2>Build a practice set</h2>
     {% if query or competencies.has_other_pages %}
       {% include "learning/competency_search.html" with page=competencies %}
     {% endif %}
-    <form method="post">
+    <form method="post" class="{% if query or competencies.has_other_pages %}practice-builder-form{% endif %}">
       {% csrf_token %}
       <div class="field-row">
         <label for="ps-title">Title</label>
-        <input id="ps-title" name="title" type="text" placeholder="e.g. Thorax Core Review">
+        <input id="ps-title" name="title" type="text" class="form-control" placeholder="e.g. Thorax Core Review">
       </div>
       <div class="field-row">
         <label for="ps-subject">Subject (optional)</label>
-        <select id="ps-subject" name="subject">
+        <select id="ps-subject" name="subject" class="form-control" data-themed-select data-searchable data-search-placeholder="Filter subjects…">
           <option value="">All accessible subjects</option>
           {% for s in subjects %}<option value="{{ s.pk }}">{{ s.edition.slug }} · {{ s.code }} — {{ s.name }}</option>{% endfor %}
         </select>
       </div>
       <div class="field-row">
         <label for="ps-topic">Topic (optional)</label>
-        <select id="ps-topic" name="topic">
+        <select id="ps-topic" name="topic" class="form-control" data-themed-select data-searchable data-search-placeholder="Filter topics…">
           <option value="">All topics</option>
           {% for t in topics %}<option value="{{ t.pk }}">{{ t.subject.code }} · {{ t.seq }}. {{ t.title }}</option>{% endfor %}
         </select>
       </div>
       <div class="field-row">
         <label for="ps-comp">Competency (optional)</label>
-        <select id="ps-comp" name="competency">
+        <select id="ps-comp" name="competency" class="form-control" data-themed-select data-searchable data-search-placeholder="Filter competencies…">
           <option value="">All competencies</option>
           {% for c in competencies %}<option value="{{ c.pk }}">{{ c.edition.slug }}:{{ c.code }} — {{ c.wording|truncatechars:60 }}</option>{% endfor %}
         </select>
       </div>
-      <div class="field-row">
-        <label><input type="checkbox" name="core_only" value="1"> Core competencies only</label>
-        <label><input type="checkbox" name="instant_rationale" value="1" checked> Show instant rationale after submission</label>
+      <div class="field-row checkbox-stack">
+        <label class="checkbox-inline"><input type="checkbox" name="core_only" value="1"> Core competencies only</label>
+        <label class="checkbox-inline"><input type="checkbox" name="instant_rationale" value="1" checked> Show instant rationale after submission</label>
       </div>
-      <div class="field-row">
-        <label for="ps-count">Maximum questions (1–50)</label>
-        <input id="ps-count" name="question_count" type="number" min="1" max="50" value="10">
-      </div>
-      <div class="field-row">
-        <label for="ps-timer">Timer in minutes (0 = untimed)</label>
-        <input id="ps-timer" name="timed_minutes" type="number" min="0" max="180" value="0">
+      <div class="field-pair">
+        <div class="field-row">
+          <label for="ps-count">Maximum questions (1–50)</label>
+          <input id="ps-count" name="question_count" type="number" class="form-control" min="1" max="50" value="10">
+        </div>
+        <div class="field-row">
+          <label for="ps-timer">Timer in minutes (0 = untimed)</label>
+          <input id="ps-timer" name="timed_minutes" type="number" class="form-control" min="0" max="180" value="0">
+        </div>
       </div>
       <button type="submit">Start practice set</button>
     </form>

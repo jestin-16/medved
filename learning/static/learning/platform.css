@@ -40,7 +40,7 @@ i {
 header {
   height: var(--shell);
 }
-nav {
+.site-header nav {
   height: 100%;
   width: auto;
   padding: 0 2.4%;
@@ -840,7 +840,7 @@ dialog::backdrop {
   :root {
     --shell: 105px;
   }
-  nav {
+  .site-header nav {
     flex-wrap: wrap;
     padding: 0 16px;
   }
@@ -1267,12 +1267,18 @@ dialog::backdrop {
 .loginform select,
 .form-control {
   border: 1px solid var(--field-border);
-  padding: 10px;
+  padding: 10px 12px;
   font: inherit;
+  font-size: 14px;
   border-radius: 8px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: #fff;
   color: var(--ink);
+}
+select.form-control {
+  text-overflow: ellipsis;
 }
 .auth-links {
   margin-top: 16px;
@@ -1483,6 +1489,7 @@ dialog::backdrop {
   color: var(--muted);
 }
 .dash-card {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 22px;
@@ -1724,12 +1731,18 @@ dialog::backdrop {
 .form-card select,
 .form-card textarea {
   border: 1px solid var(--field-border);
-  padding: 10px;
+  padding: 10px 12px;
   font: inherit;
+  font-size: 14px;
   border-radius: 8px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: #fff;
   color: var(--ink);
+}
+.form-card select {
+  text-overflow: ellipsis;
 }
 .course-settings-form {
   display: flex;
@@ -2224,3 +2237,307 @@ button[disabled] {
 .case-chart [role="tablist"] { flex-wrap: wrap; gap: 8px; margin-block: 10px; }
 .case-chart [role="tab"] { min-height: 44px; }
 .case-chart [role="tabpanel"] { padding: 4px 8px; }
+
+/* Competency catalogue search, filters, pagination & row alignment */
+.competency-search-form {
+  margin-bottom: 12px;
+}
+.competency-search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.competency-search-controls input[type="search"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+.competency-search-controls select {
+  flex: 0 1 240px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+.competency-search-controls .button,
+.competency-search-controls button {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  gap: 8px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.competency-search-controls .themed-select {
+  flex: 0 1 240px;
+  min-width: 0;
+  max-width: 100%;
+}
+.competency-search-controls .themed-select-trigger {
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.practice-builder-form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.checkbox-stack {
+  display: grid;
+  gap: 8px;
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 520px) {
+  .field-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Progressive-enhancement themed select (keeps native <select> for forms) */
+.themed-select {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.themed-select-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(100%) !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+.themed-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.4;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.themed-select-trigger:hover {
+  background: var(--page);
+  border-color: var(--accent-strong);
+}
+.themed-select.is-open .themed-select-trigger,
+.themed-select-trigger:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 0;
+  border-color: transparent;
+  background: #fff;
+}
+.themed-select-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.themed-select-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.themed-select-caret {
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: transform 0.16s ease, color 0.15s;
+}
+.themed-select.is-open .themed-select-caret {
+  transform: rotate(180deg);
+  color: var(--accent-ink);
+}
+.themed-select-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  min-width: min(280px, calc(100vw - 32px));
+  max-width: min(520px, calc(100vw - 32px));
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(53, 37, 21, 0.14);
+  overflow: hidden;
+}
+.themed-select-panel[data-placement="top"] {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.themed-select-panel[data-align="right"] {
+  left: auto;
+  right: 0;
+}
+.themed-select-search-wrap {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+.themed-select-search {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--field-border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+}
+.themed-select-search:focus {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.themed-select-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 270px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.themed-select-option {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--body);
+  cursor: pointer;
+}
+.themed-select-option-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.themed-select-option.is-active {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.themed-select-option[aria-selected="true"] {
+  background: var(--accent-selected);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.themed-select-option[aria-selected="true"].is-active {
+  background: var(--accent-selected);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+.themed-select-option[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.themed-select-check {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--accent-ink);
+  visibility: hidden;
+}
+.themed-select-option[aria-selected="true"] .themed-select-check {
+  visibility: visible;
+}
+.themed-select-empty {
+  padding: 14px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: center;
+}
+.competency-results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.competency-results-count strong {
+  color: var(--ink);
+}
+.pager-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  padding: 0;
+  width: auto;
+  height: auto;
+}
+.pager-nav--bottom {
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.pager-nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.pager-nav a:hover {
+  text-decoration: underline;
+}
+.competency-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.competency-row-body {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.competency-row-form {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.competency-row-form .button,
+.competency-row-form button {
+  padding: 8px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
