@@ -1,4 +1,4 @@
-import{E as N,K as q,b as B,c as O,i as X,l as W,qa as G,sa as Z,t as E,w as p,z as _}from"./viewer.shared-3MOIG5LS.js";var oe=`
+import{F as N,L as q,b as B,c as O,i as X,l as W,ra as G,t as E,ta as Z,w as p,z as _}from"./viewer.shared-AP2QL3LU.js";var oe=`
 varying vec3 surface, n;
 varying float occlusion;
 uniform vec3 pivot;
