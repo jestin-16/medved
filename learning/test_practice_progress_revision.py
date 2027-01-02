@@ -286,13 +286,27 @@ class PracticeProgressRevisionTests(TestCase):
             [c.stable_key for c in alt_resp.context["available_competencies"]],
             [f"{alt_ed.slug}:PA1.1"],
         )
-        # themed_select.js is loaded only on pages with themed selects
-        self.assertContains(scoped_resp, "themed_select.js")
-        self.assertContains(ps_resp, "themed_select.js")
+        # themed_select.js?v=2 is loaded exactly once only on pages with themed selects
+        prof_resp = self.client.get(reverse("account_profile"))
+        self.assertEqual(scoped_resp.content.decode().count("themed_select.js?v=2"), 1)
+        self.assertEqual(ps_resp.content.decode().count("themed_select.js?v=2"), 1)
+        self.assertEqual(prof_resp.content.decode().count("themed_select.js?v=2"), 1)
+        self.assertContains(prof_resp, 'id="id_study_period"')
+        self.assertContains(prof_resp, 'data-themed-select="1"')
+        self.assertContains(prof_resp, "platform.css?v=11")
         home_resp = self.client.get(reverse("home"))
         self.assertNotContains(home_resp, "themed_select.js")
         dash_resp = self.client.get(reverse("student_dashboard"))
         self.assertNotContains(dash_resp, "themed_select.js")
+        self.assertContains(dash_resp, 'aria-label="Study shortcuts"')
+        self.assertContains(dash_resp, "dash-quick-actions")
+        # Sidebar links & active state indicators
+        for nav_label in ("Competency bookmarks", "Practice sets", "Revision queue"):
+            self.assertContains(dash_resp, nav_label)
+        self.assertContains(scoped_resp, f'href="{url}" class="active"')
+        self.assertContains(ps_resp, f'href="{reverse("practice_sets")}" class="active"')
+        rev_resp = self.client.get(reverse("revision_queue"))
+        self.assertContains(rev_resp, f'href="{reverse("revision_queue")}" class="active"')
 
     def test_practice_sets_dedup_access_and_no_official_grade_mutation(self):
         self.client.force_login(self.s1)

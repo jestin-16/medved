@@ -10,14 +10,14 @@
   <a class="button" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas</a>
 </div>
 
-<p class="card-actions">
-  {% if study_period %}<a href="{% url 'kerala_stage' study_period.slug study_period.number %}">{{ study_period.label }} →</a>
-  {% else %}<a href="{% url 'kerala_map' %}">Kerala curriculum map →</a>{% endif %}
-  <a class="source" href="{% url 'account_profile' %}#id_study_period">{% if study_period %}Change{% else %}Choose{% endif %} study period</a>
-  <a class="source" href="{% url 'practice_sets' %}">Practice sets</a>
-  <a class="source" href="{% url 'competency_bookmarks' %}">Competency bookmarks{% if competency_bookmark_count %} ({{ competency_bookmark_count }}){% endif %}</a>
-  {% if due_revision_count %}<a class="source" href="{% url 'revision_queue' %}"><strong>Revision due ({{ due_revision_count }}) →</strong></a>{% endif %}
-</p>
+<div class="card-actions dash-quick-actions" role="navigation" aria-label="Study shortcuts">
+  {% if study_period %}<a class="button secondary" href="{% url 'kerala_stage' study_period.slug study_period.number %}">{{ study_period.label }} →</a>
+  {% else %}<a class="button secondary" href="{% url 'kerala_map' %}">Kerala curriculum map →</a>{% endif %}
+  <a class="button ghost" href="{% url 'account_profile' %}#id_study_period">{% if study_period %}Change{% else %}Choose{% endif %} study period</a>
+  <a class="button ghost" href="{% url 'practice_sets' %}">Practice sets</a>
+  <a class="button ghost" href="{% url 'competency_bookmarks' %}">Competency bookmarks{% if competency_bookmark_count %} ({{ competency_bookmark_count }}){% endif %}</a>
+  {% if due_revision_count %}<a class="button secondary" href="{% url 'revision_queue' %}">Revision due ({{ due_revision_count }}) →</a>{% endif %}
+</div>
 
 {% if due_revision_count %}
   <section class="dash-card" aria-labelledby="revision-due-heading">
