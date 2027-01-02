@@ -296,7 +296,7 @@ print("COMP_JSON=" + json.dumps({"ed1": ed1.pk, "ed2": ed2.pk, "ph1": ph1.pk, "p
     document.querySelector('input[name="full_name"]').value = 'Synthetic Learner One';
     document.querySelector('select[name="curriculum_edition"]').value = '${COMP.ed1}';
     document.querySelector('select[name="current_phase"]').value = '${COMP.ph2}';
-    document.querySelector('form[method="post"] button[type="submit"], main form button').click();
+    document.querySelector('main form[method="post"] button[type="submit"]').click();
   })()`);
   await new Promise((r) => setTimeout(r, 600));
   const errText = await browser.evalJs(`document.body.innerText`);

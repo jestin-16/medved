@@ -414,8 +414,25 @@
       });
     }
 
+    function focusIfHashed() {
+      if (nativeSelect.id && window.location.hash === "#" + nativeSelect.id && !trigger.disabled) {
+        trigger.focus({ preventScroll: false });
+      }
+    }
+
     var instance = { wrapper: wrapper, close: close };
     buildOptions();
+
+    nativeSelect.addEventListener("focus", function () {
+      if (!trigger.disabled) {
+        trigger.focus({ preventScroll: false });
+      }
+    });
+    focusIfHashed();
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", focusIfHashed, { once: true });
+    }
+    window.addEventListener("hashchange", focusIfHashed);
   }
 
   function init() {

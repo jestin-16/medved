@@ -82,7 +82,10 @@ from django.contrib.auth import get_user_model
 from learning.models import Programme, CurriculumEdition, ProfessionalPhase, Subject, Topic, Competency
 
 User = get_user_model()
-u, _ = User.objects.get_or_create(username="s10student")
+u, _ = User.objects.get_or_create(username="s10student", defaults={"email": "s10@example.org", "first_name": "S10", "last_name": "Student"})
+u.email = "s10@example.org"
+u.first_name = "S10"
+u.last_name = "Student"
 u.set_password("TestPass123!")
 u.save()
 
@@ -144,11 +147,87 @@ Competency.objects.create(edition=ed_b, subject=s_b_pa, topic=t_b_pa, code="PA1.
   `);
   await new Promise((r) => setTimeout(r, 600));
 
-  // 2. Dashboard must NOT load themed_select.js
+  // 2. Dashboard must NOT load themed_select.js and shows Study shortcuts + sidebar links
   requests.length = 0;
   await navigate(`${BASE_URL}/dashboard/student/`);
   const dashLoadedThemed = requests.some((u) => u.includes("themed_select.js"));
   assert.equal(dashLoadedThemed, false, "themed_select.js should not load on student dashboard");
+  const dashCheck = await evalJs(`({
+    hasShortcuts: Boolean(document.querySelector('.dash-quick-actions[aria-label="Study shortcuts"]')),
+    navText: document.querySelector('.dash-links')?.textContent || '',
+  })`);
+  assert.equal(dashCheck.hasShortcuts, true, "Student dashboard should render Study shortcuts");
+  for (const label of ["Competency bookmarks", "Practice sets", "Revision queue"]) {
+    assert.ok(dashCheck.navText.includes(label), `Sidebar missing link: ${label}`);
+  }
+  for (const width of [320, 390, 768, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 800, deviceScaleFactor: 1, mobile: width < 768 });
+    await new Promise((r) => setTimeout(r, 150));
+    const ov = await evalJs(`document.documentElement.scrollWidth > window.innerWidth + 1`);
+    assert.equal(ov, false, `Horizontal overflow on student dashboard at ${width}px`);
+  }
+
+  // 2b. Profile page: scoped themed_select.js?v=2, hash focus on #id_study_period, save & invalid edition/phase
+  requests.length = 0;
+  await navigate(`${BASE_URL}/account/#id_study_period`);
+  const profScripts = await evalJs(`Array.from(document.querySelectorAll('script[src*="themed_select.js"]')).map(s => s.getAttribute('src'))`);
+  assert.equal(profScripts.length, 1, "account_profile must load themed_select.js exactly once");
+  assert.ok(profScripts[0].includes("?v=2"), `Expected themed_select.js?v=2, got ${profScripts[0]}`);
+  const profCheck = await evalJs(`({
+    themedCount: document.querySelectorAll('.themed-select-trigger').length,
+    activeFocused: Boolean(document.activeElement && document.activeElement.classList.contains('themed-select-trigger')),
+    activeControlsStudyPeriod: Boolean(document.activeElement && document.activeElement.closest('.themed-select')?.querySelector('#id_study_period')),
+  })`);
+  assert.equal(profCheck.themedCount, 3, "Profile should enhance study_period, curriculum_edition, current_phase");
+  assert.equal(profCheck.activeFocused, true, "Hash #id_study_period should focus themed select trigger");
+  assert.equal(profCheck.activeControlsStudyPeriod, true, "Focused trigger should control #id_study_period");
+
+  // Save valid edition/phase combination
+  await evalJs(`
+    const edSel = document.querySelector('#id_curriculum_edition');
+    const phSel = document.querySelector('#id_current_phase');
+    const edAlpha = Array.from(edSel.options).find(o => o.textContent.includes('Alpha Edition'));
+    const phAlpha = Array.from(phSel.options).find(o => o.textContent.includes('ed-alpha'));
+    edSel.value = edAlpha.value;
+    phSel.value = phAlpha.value;
+    edSel.dispatchEvent(new Event('change', { bubbles: true }));
+    phSel.dispatchEvent(new Event('change', { bubbles: true }));
+    document.querySelector('.loginform form button[type="submit"]').click();
+  `);
+  await new Promise((r) => setTimeout(r, 600));
+  const savedOk = await evalJs(`document.body.innerText.includes('Profile updated')`);
+  assert.equal(savedOk, true, "Valid edition/phase profile save should succeed");
+  const persisted = await evalJs(`({
+    edText: document.querySelector('#id_curriculum_edition')?.selectedOptions[0]?.textContent || '',
+    phText: document.querySelector('#id_current_phase')?.selectedOptions[0]?.textContent || '',
+  })`);
+  assert.ok(persisted.edText.includes("Alpha Edition"), "Saved edition should persist after redirect");
+  assert.ok(persisted.phText.includes("ed-alpha"), "Saved phase should persist after redirect");
+
+  // Invalid edition/phase combination fails safely
+  await evalJs(`
+    const edSel = document.querySelector('#id_curriculum_edition');
+    const phSel = document.querySelector('#id_current_phase');
+    const edAlpha = Array.from(edSel.options).find(o => o.textContent.includes('Alpha Edition'));
+    const phBeta = Array.from(phSel.options).find(o => o.textContent.includes('ed-beta'));
+    edSel.value = edAlpha.value;
+    phSel.value = phBeta.value;
+    document.querySelector('.loginform form button[type="submit"]').click();
+  `);
+  await new Promise((r) => setTimeout(r, 600));
+  const invalidHandled = await evalJs(`document.body.innerText.includes('must belong to the selected curriculum edition')`);
+  assert.equal(invalidHandled, true, "Mismatched edition/phase combination must fail safely");
+
+  // No-JS fallback on /account/
+  await send("Emulation.setScriptExecutionDisabled", { value: true });
+  await navigate(`${BASE_URL}/account/`);
+  const profNoJs = await evalJs(`({
+    selects: document.querySelectorAll('#id_study_period, #id_curriculum_edition, #id_current_phase').length,
+    triggers: document.querySelectorAll('.themed-select-trigger').length,
+  })`);
+  await send("Emulation.setScriptExecutionDisabled", { value: false });
+  assert.equal(profNoJs.selects, 3, "All 3 native profile selects must exist without JS");
+  assert.equal(profNoJs.triggers, 0, "No themed triggers should render without JS");
 
   // 3. Home must NOT load themed_select.js
   requests.length = 0;
