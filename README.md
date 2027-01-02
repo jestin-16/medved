@@ -182,7 +182,14 @@ npm run build
 
 Tests run automatically with an isolated temporary `MEDIA_ROOT` via `config/test_runner.py`, so uploaded test fixtures never touch `media/`. GitHub Actions (`.github/workflows/ci.yml`) runs Django checks, migrations, and tests on both SQLite and PostgreSQL 15 plus the frontend build.
 
-For a standalone [synthetic widget preview](docs/WIDGETS.md) run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. To run browser checks on Linux, use Node 22.12+, Python `.venv`, and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`, and set `SHOTS_DIR` to store screenshots outside the repo. Leave localhost ports 8769, 8771, 8773, 8774, and 8775 available.
+For a standalone [synthetic widget preview](docs/WIDGETS.md) run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. For a standalone multi-organ 3D viewer preview (Uterus v1.1, an original non-anatomical synthetic fixture, rapid-switch cleanup, and fallback states), run `python3 tests/preview/organ_preview.py` and optionally pass `--eval-dir <local-folder>` to inspect permitted local GLBs outside Git and `/static/`. To validate any local GLB against its crosswalk CSV and optional upstream `raw.manifest.csv` offline:
+
+```bash
+.venv/bin/python manage.py validate_organ_asset --organ-slug uterus
+.venv/bin/python manage.py validate_organ_asset --glb /path/to/model.glb --crosswalk /path/to/crosswalk.csv --manifest /path/to/raw.manifest.csv --json
+```
+
+To run browser checks on Linux, use Node 22.12+, Python `.venv`, and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`, and set `SHOTS_DIR` to store screenshots outside the repo. Leave localhost ports 8769, 8771, 8773, 8774, 8775, 8776, and 8777 available.
 
 ```bash
 node tests/browser/widgets_browser.test.mjs
@@ -190,6 +197,7 @@ MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/e2e_browser.test.mjs
 MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/session_03_browser.test.mjs
 MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/session_04_browser.test.mjs
 MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/session_05_browser.test.mjs
+MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/organ_viewer_browser.test.mjs
 ```
 
 Edit browser source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Commit the generated entry bundles together with their matching `viewer.shared-<hash>.js` chunks and any licence notices. Remove obsolete shared chunks from the source tree when the hash changes. The hash keeps cached imports tied to the correct build. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
