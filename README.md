@@ -202,6 +202,18 @@ MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/organ_viewer_browser.te
 
 Edit browser source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Commit the generated entry bundles together with their matching `viewer.shared-<hash>.js` chunks and any licence notices. Remove obsolete shared chunks from the source tree when the hash changes. The hash keeps cached imports tied to the correct build. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
 
+### Competency search and CSV validation
+
+Competency bookmarks and practice sets support relevance-ranked search across code, wording, subject, and edition. The bookmarks catalogue filter uses edition-qualified subject keys (`<edition>:<code>`) so repeated subject codes across curriculum editions never mix results; bare subject codes remain accepted for backwards compatibility. Searchable themed dropdowns progressively enhance native `<select>` controls and load only on the bookmarks and practice-set pages.
+
+To validate a competency CSV without modifying the database (default behaviour):
+
+```bash
+.venv/bin/python manage.py import_competencies /path/to/competencies.csv
+```
+
+The validator checks UTF-8 encoding, required/duplicate headers, SHA-256 checksum, malformed codes, subject/topic sequence mapping, defect flags, and duplicates with zero writes (including zero `CurriculumImportLog` rows). Real curriculum ingestion (such as `cbme-2018`) remains disabled pending source verification and academic sign-off. Isolated tests may pass `--apply-synthetic --edition synthetic-<name>` to exercise idempotent persistence, strict atomic failure on duplicate/invalid rows (unless `--allow-partial` is passed), and preservation of existing faculty edits (unless `--update-existing` is passed).
+
 ## Sources and limits
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. See the [official terms](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geometry and terminology come from [Human Atlas, revision 1c38bf3](https://github.com/ashemag/human-atlas/tree/1c38bf35c254a891200d3cedecfd57abebe83d8d/public). MEDVED repacks this simplified distribution by topic, adjusts display groups, colours and lighting, adds vertex shading, and renders thumbnails. The [upstream attribution](learning/static/learning/models/ATTRIBUTION.md) and [software notices](learning/static/learning/third-party.txt) are bundled.

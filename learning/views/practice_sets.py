@@ -10,7 +10,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Case, IntegerField, Q, Value, When
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -91,13 +91,64 @@ def _missed_competency_keys_for_user(user):
     return missed
 
 
-def _catalogue_search(queryset, query):
+def _parse_subject_filter(raw_value):
+    """Parse an edition-qualified '<edition>:<code'> or legacy '<code>' subject filter."""
+    cleaned = (raw_value or "").strip()[:84]
+    if not cleaned:
+        return None, None
+    if ":" in cleaned:
+        ed_slug, subj_code = cleaned.split(":", 1)
+        ed_slug = ed_slug.strip()
+        subj_code = subj_code.strip()
+        if not ed_slug or not subj_code:
+            return None, "__invalid__"
+        return ed_slug, subj_code
+    return None, cleaned
+
+
+def _catalogue_search(queryset, query, subject_code=None):
+    if subject_code:
+        ed_slug, subj_code = _parse_subject_filter(subject_code)
+        if subj_code == "__invalid__":
+            return queryset.none()
+        if ed_slug:
+            queryset = queryset.filter(
+                subject__edition__slug__iexact=ed_slug,
+                subject__code__iexact=subj_code,
+            )
+        else:
+            queryset = queryset.filter(subject__code__iexact=subj_code)
     if query:
         queryset = queryset.filter(
-            Q(code__icontains=query) | Q(wording__icontains=query)
-            | Q(subject__name__icontains=query) | Q(edition__slug__icontains=query)
+            Q(code__icontains=query)
+            | Q(wording__icontains=query)
+            | Q(subject__code__iexact=query)
+            | Q(subject__name__icontains=query)
+            | Q(edition__slug__icontains=query)
         )
-    return queryset.order_by("edition__slug", "code", "pk")
+        return queryset.annotate(
+            search_rank=Case(
+                When(code__iexact=query, then=Value(0)),
+                When(code__istartswith=f"{query}.", then=Value(1)),
+                When(
+                    Q(subject__code__iexact=query) | Q(subject__name__iexact=query),
+                    then=Value(2),
+                ),
+                When(subject__name__icontains=query, then=Value(3)),
+                When(code__istartswith=query, then=Value(4)),
+                When(
+                    Q(code__icontains=query) | Q(edition__slug__icontains=query),
+                    then=Value(5),
+                ),
+                default=Value(6),
+                output_field=IntegerField(),
+            )
+        ).order_by(
+            "search_rank", "edition__slug", "subject__sort_order", "topic__seq", "code", "pk"
+        )
+    return queryset.order_by(
+        "edition__slug", "subject__sort_order", "topic__seq", "code", "pk"
+    )
 
 
 @login_required
@@ -121,17 +172,41 @@ def competency_bookmarks(request):
         for c in comps
     ]
     query = request.GET.get("q", "").strip()[:120]
-    available = Competency.objects.filter(is_active=True).select_related("edition").exclude(
-        pk__in=saved.values("competency_id")
+    selected_subject = request.GET.get("subject", "").strip()[:84]
+    subjects = list(
+        Subject.objects.filter(competencies__is_active=True)
+        .select_related("edition")
+        .distinct()
+        .order_by("edition__slug", "sort_order", "code")
     )
-    page = Paginator(_catalogue_search(available, query), 20).get_page(request.GET.get("page"))
+    for s in subjects:
+        s.filter_key = f"{s.edition.slug}:{s.code}"
+    selected_subject_key = ""
+    if selected_subject:
+        ed_slug, subj_code = _parse_subject_filter(selected_subject)
+        if ed_slug and subj_code and subj_code != "__invalid__":
+            selected_subject_key = f"{ed_slug}:{subj_code}".lower()
+        elif subj_code and subj_code != "__invalid__":
+            code_matches = [s for s in subjects if s.code.lower() == subj_code.lower()]
+            if len(code_matches) == 1:
+                selected_subject_key = code_matches[0].filter_key.lower()
+    available = (
+        Competency.objects.filter(is_active=True)
+        .select_related("edition", "subject")
+        .exclude(pk__in=saved.values("competency_id"))
+    )
+    page = Paginator(
+        _catalogue_search(available, query, subject_code=selected_subject or None), 20
+    ).get_page(request.GET.get("page"))
     return render(
         request,
         "learning/competency_bookmarks.html",
         {
             "rows": rows, "saved_page": saved_page,
             "filter_missed": filter_missed, "missed_count": len(missed_ids),
-            "query": query, "available_competencies": page,
+            "query": query, "selected_subject": selected_subject,
+            "selected_subject_key": selected_subject_key,
+            "subjects": subjects, "available_competencies": page,
         },
     )
 
@@ -207,7 +282,11 @@ class PracticeFilters(forms.Form):
 @require_http_methods(["GET", "POST"])
 def practice_sets(request):
     subjects = list(Subject.objects.select_related("edition").order_by("edition__slug", "code"))
-    topics = list(Topic.objects.select_related("subject").order_by("subject__code", "seq"))
+    topics = list(
+        Topic.objects.select_related("subject__edition").order_by(
+            "subject__edition__slug", "subject__code", "seq"
+        )
+    )
     query = request.GET.get("q", "").strip()[:120]
     competencies = Paginator(
         _catalogue_search(Competency.objects.select_related("edition").filter(is_active=True), query),

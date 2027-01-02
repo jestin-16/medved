@@ -22,12 +22,12 @@
 }
 body {margin:0;color:var(--ink);font:16px/1.55 system-ui,sans-serif;background:var(--page)}
 header {border-bottom:1px solid var(--line);background:#fff}
-nav,main {width:min(1110px,90%);margin:auto}
-nav,.brand,.actions,.button,.planes label,.login {display:flex;align-items:center}
-nav {height:80px;gap:24px}
+header nav,main {width:min(1110px,90%);margin:auto}
+header nav,.brand,.actions,.button,.planes label,.login {display:flex;align-items:center}
+header nav {height:80px;gap:24px}
 a {color:var(--accent-ink)}
 strong {color:var(--ink)}
-nav a,.button {text-decoration:none;font-weight:600}
+header nav a,.button {text-decoration:none;font-weight:600}
 .brand {gap:10px;font-size:21px;font-weight:800;letter-spacing:1px;color:var(--ink);margin-right:auto}
 .brand svg {color:var(--accent-ink)}
 .login {gap:14px;padding:8px 18px;border-radius:9px;border:1px solid var(--line);font-size:15px}
@@ -78,7 +78,7 @@ legend {font-size:18px;font-weight:600;margin-bottom:9px}
   .planes label {padding:9px 14px}
   .planes label+label {margin-top:6px}
   .planes b {font-size:15px}
-  nav {height:65px;gap:12px;font-size:14px}
+  header nav {height:65px;gap:12px;font-size:14px}
   .brand {font-size:16px;gap:7px}
   .brand svg {width:27px}
   .kicker,figcaption {font-size:10px;letter-spacing:1px}
