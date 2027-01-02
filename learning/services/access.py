@@ -11,6 +11,7 @@ from ..models import (
     Simulation,
     SimulationChoice,
     SimulationStep,
+    StationAttempt,
 )
 from ..roles import is_admin_user, is_faculty_user
 
@@ -83,6 +84,44 @@ def is_enrolled_in_course(user, course):
         and user.is_authenticated
         and course.students.filter(pk=user.pk).exists()
     )
+
+
+def student_station_lessons_qs(user):
+    """Published lessons where the user is an actively enrolled non-instructor learner."""
+    if not user or not user.is_authenticated or not user.is_active:
+        return Lesson.objects.none()
+    return (
+        Lesson.objects.select_related("course")
+        .filter(published=True, course__students=user)
+        .exclude(course__instructor=user)
+        .distinct()
+    )
+
+
+def student_station_lesson_or_404(user, pk):
+    return get_object_or_404(student_station_lessons_qs(user), pk=pk)
+
+
+def student_station_attempts_qs(user):
+    """Station attempts owned by the user on published lessons with active non-instructor enrolment."""
+    if not user or not user.is_authenticated or not user.is_active:
+        return StationAttempt.objects.none()
+    return (
+        StationAttempt.objects.select_related(
+            "station", "station__lesson", "station__lesson__course", "version"
+        )
+        .filter(
+            student=user,
+            station__lesson__published=True,
+            station__lesson__course__students=user,
+        )
+        .exclude(station__lesson__course__instructor=user)
+        .distinct()
+    )
+
+
+def owned_station_attempt_or_404(user, attempt_id):
+    return get_object_or_404(student_station_attempts_qs(user), pk=attempt_id)
 
 
 def faculty_course_or_404(user, pk):

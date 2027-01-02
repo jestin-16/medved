@@ -23,7 +23,42 @@
   <div class="stat-box"><span>Published lessons</span><strong>{{ stats.published }}</strong></div>
   <div class="stat-box"><span>Draft lessons</span><strong>{{ stats.drafts }}</strong></div>
   <div class="stat-box"><span>Quiz submissions</span><strong>{{ stats.submissions }}</strong></div>
+  <div class="stat-box"><span>Station reviews pending</span><strong>{{ stats.pending_station_reviews }}</strong></div>
 </div>
+
+<section class="dash-card" aria-labelledby="pending-station-reviews-heading">
+  <div class="section-row">
+    <div>
+      <h2 id="pending-station-reviews-heading">Pending station reviews ({{ pending_station_review_count }})</h2>
+      <p class="section-note">Submitted formative OSCE/OSPE runs awaiting separate faculty checklist feedback. Historical attempts remain reviewable even if enrolment changes.</p>
+    </div>
+    <a href="{% url 'faculty_station_reviews_queue' %}">View all pending →</a>
+  </div>
+  {% if pending_station_reviews %}
+    <div class="lesson-list">
+      {% for att in pending_station_reviews %}
+        <div class="lesson-row">
+          <div>
+            <strong class="lesson-title">{{ att.version.title }} <span class="muted-text">(v{{ att.version.version_number }})</span></strong>
+            <div class="lesson-meta">
+              <span>{{ att.student.username }} · {{ att.station.lesson.title }} · {{ att.station.lesson.course.title }}</span>
+              <span class="pill {% if att.status == 'self_assessed' %}pill-completed{% else %}pill-pending{% endif %}">
+                {% if att.status == 'self_assessed' %}Self-assessed{% else %}Finished (awaiting self-assessment){% endif %}
+              </span>
+              {% if att.is_late %}<span class="pill pill-revoked">Late practice</span>{% endif %}
+              <span class="muted-text">Finished {{ att.finished_at|date:"j M, H:i" }}</span>
+            </div>
+          </div>
+          <div class="lesson-row-actions">
+            <a class="button secondary" href="{% url 'faculty_station_review' att.station.lesson_id att.station_id att.pk %}">Review checklist →</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-note">No submitted practical station runs are awaiting formative faculty review.</p>
+  {% endif %}
+</section>
 
 <section class="dash-section" aria-labelledby="assigned-courses-heading">
   <h2 id="assigned-courses-heading">Assigned courses</h2>

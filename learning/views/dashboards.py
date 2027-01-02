@@ -34,9 +34,12 @@ from ..roles import (
     revoke_faculty_access,
 )
 from ..curriculum import PERIODS
+from ..services.stations import get_student_station_dashboard_summary
 from ..services.analytics import compute_faculty_analytics
-from ..services.revision import due_revision_cards
+from ..services.revision import due_revision_cards_qs
 from ..services.scoring import validate_and_score_simulation
+from ..services.stations import faculty_pending_station_reviews_qs
+from django.utils import timezone
 
 User = get_user_model()
 
@@ -170,7 +173,11 @@ def student_dashboard(request):
         )[:10]
     )
 
-    due_cards = due_revision_cards(request.user, limit=5)
+    now = timezone.now()
+    due_qs = due_revision_cards_qs(request.user, now=now)
+    due_revision_count = due_qs.count()
+    due_cards = list(due_qs[:5]) if due_revision_count else []
+    station_summary = get_student_station_dashboard_summary(request.user, limit=5, now=now)
 
     return render(
         request,
@@ -187,6 +194,8 @@ def student_dashboard(request):
             "recommendations": student_recommendations(request.user),
             "saved_models": saved_models,
             "due_revision_cards": due_cards,
+            "due_revision_count": due_revision_count,
+            "station_summary": station_summary,
             "competency_bookmark_count": request.user.competency_bookmarks.count(),
             "latest_application": request.user.faculty_applications.first(),
         },
@@ -312,6 +321,11 @@ def faculty_dashboard(request):
             active_sims.append(row)
 
     resource_count = CourseResource.objects.filter(course__in=assigned_courses).count()
+    pending_reviews_qs = faculty_pending_station_reviews_qs(request.user)
+    pending_station_review_count = pending_reviews_qs.count()
+    pending_station_reviews = (
+        list(pending_reviews_qs[:5]) if pending_station_review_count else []
+    )
 
     return render(
         request,
@@ -321,12 +335,15 @@ def faculty_dashboard(request):
             "assigned_sims": active_sims,
             "archived_sims": archived_sims,
             "resource_count": resource_count,
+            "pending_station_review_count": pending_station_review_count,
+            "pending_station_reviews": pending_station_reviews,
             "stats": {
                 "courses": len(assigned_courses),
                 "students": len(total_students),
                 "published": published_count,
                 "drafts": draft_count,
                 "submissions": len(all_attempts),
+                "pending_station_reviews": pending_station_review_count,
             },
             "frequently_missed": frequently_missed,
             "recent_submissions": annotated_submissions[:15],

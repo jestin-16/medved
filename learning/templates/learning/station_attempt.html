@@ -1,0 +1,58 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Practice run · {{ version.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="station-compact-header">
+  <div>
+    <div class="kicker">Formative practice · {{ version.get_station_type_display }} · v{{ version.version_number }} · {{ version.duration_minutes }} min</div>
+    <h1>{{ version.title }}</h1>
+  </div>
+  <a class="button ghost btn-sm" href="{% url 'lesson_stations' lesson.pk %}">← Stations</a>
+</div>
+
+<div class="station-timer-bar">
+  <div>
+    <span id="station-clock"
+          class="station-clock"
+          role="timer"
+          aria-live="off"
+          data-deadline-ms="{{ deadline_ms }}"
+          data-server-now-ms="{{ server_now_ms }}"
+          data-remaining-seconds="{{ remaining_seconds }}"
+          data-state="{% if is_overdue %}late{% elif remaining_seconds <= 60 %}warning{% else %}active{% endif %}">
+      {% if is_overdue %}Past target time{% else %}{{ remaining_display }} remaining{% endif %}
+    </span>
+    <span class="muted-text" style="display:block;font-size:0.82rem">Server-persisted timer ({{ version.duration_minutes }} min target)</span>
+  </div>
+  <span id="station-timer-status" role="status" aria-live="polite" class="muted-text">
+    {% if is_overdue %}Target practice time reached. You can finish now or continue with a late practice indicator.{% else %}Finish early or continue after time with a late indicator.{% endif %}
+  </span>
+</div>
+
+<section class="dash-card">
+  <h2>Candidate instructions</h2>
+  {{ version.instructions|linebreaks }}
+  {% if version.diagram_image %}
+    <p><img src="{% url 'station_version_image' version.pk %}" alt="{{ version.diagram_alt }}" class="station-diagram"></p>
+  {% endif %}
+</section>
+
+<div class="station-section-list">
+  {% for group in grouped_sections %}
+    <section class="station-section-card">
+      <h3>Part {{ group.section.order }}: {{ group.section.title }}</h3>
+      {% if group.section.prompt %}{{ group.section.prompt|linebreaks }}{% endif %}
+    </section>
+  {% endfor %}
+</div>
+
+<section class="dash-card">
+  <p class="muted-text">When you finish the tasks, submit below to complete your checklist self-assessment and unlock the debrief. This practice does not affect grades or certification.</p>
+  <form method="post" action="{% url 'station_finish' attempt.pk %}">
+    {% csrf_token %}
+    <button type="submit">Finish practice run</button>
+  </form>
+</section>
+<script defer src="{% static 'learning/station-timer.js' %}"></script>
+{% endblock %}

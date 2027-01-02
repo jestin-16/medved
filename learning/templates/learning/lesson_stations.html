@@ -1,0 +1,126 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Practical stations · {{ lesson.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">{{ lesson.title }} · Formative practice</div>
+    <h1>Practical stations</h1>
+  </div>
+  <a class="button ghost" href="{% url 'lesson' lesson.pk %}">← Back to lesson</a>
+</div>
+
+<p class="section-note">These timed OSCE and OSPE stations are for <strong>formative practice only</strong>. They do not award official grades, lesson completion, clinical observation credit, or certification.</p>
+
+{% if closed_active %}
+  <section class="dash-card" style="margin-bottom:16px">
+    <h2>Active runs on closed stations</h2>
+    <p class="muted-text">These stations no longer accept new runs, but you may finish your active attempt using its original version.</p>
+    {% for item in closed_active %}
+      <div class="question-item">
+        <div class="card-kicker">
+          {{ item.version.get_station_type_display }} · {{ item.version.duration_minutes }} min · v{{ item.version.version_number }} ·
+          {% if item.timer_info.is_overdue %}
+            <span class="pill pill-revoked">Past target time</span>
+          {% else %}
+            <span class="pill pill-pending">{{ item.timer_info.remaining_display }} remaining</span>
+          {% endif %}
+        </div>
+        <strong>{{ item.version.title }}</strong> (v{{ item.version.version_number }})
+        <div style="margin-top:8px">
+          <a class="button secondary" href="{% url 'station_attempt' item.attempt.pk %}">Resume run (v{{ item.version.version_number }}) →</a>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+{% endif %}
+
+<section class="dash-card" style="margin-bottom:16px">
+  <h2>Available stations</h2>
+  {% for card in station_cards %}
+    <div class="question-item">
+      <div class="card-kicker">
+        {{ card.version.get_station_type_display }} · {{ card.version.duration_minutes }} min · v{{ card.version.version_number }}
+        {% if card.active_attempt %}
+          {% if card.timer_info.is_overdue %}
+            <span class="pill pill-revoked">Past target time</span>
+          {% else %}
+            <span class="pill pill-pending">In progress · {{ card.timer_info.remaining_display }} left</span>
+          {% endif %}
+        {% endif %}
+      </div>
+      <h3>{{ card.version.title }}</h3>
+      {% if card.active_attempt %}
+        <p class="muted-text">Your active run is pinned to v{{ card.version.version_number }} ({{ card.version.duration_minutes }} min). Resuming continues your existing timer.</p>
+        {% if card.has_newer_version %}
+          <p class="station-newer-note">
+            Newer version available after you finish this run: <strong>v{{ card.published_version.version_number }} — {{ card.published_version.title }}</strong> ({{ card.published_version.duration_minutes }} min).
+          </p>
+        {% endif %}
+        <a class="button" href="{% url 'station_attempt' card.active_attempt.pk %}">Resume active run (v{{ card.version.version_number }}) →</a>
+      {% else %}
+        <p class="muted-text">Formative timed self-practice with checklist self-assessment and post-attempt debrief.</p>
+        <form method="post" action="{% url 'station_start' card.station.pk %}">
+          {% csrf_token %}
+          <button type="submit">Start timed practice</button>
+        </form>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="empty-note">No published practical stations are open for this lesson right now.</p>
+  {% endfor %}
+</section>
+
+{% if unfinished_sa_items %}
+  <section class="station-unfinished-banner" aria-label="Unfinished self-assessments">
+    <h2 style="margin:0 0 6px;font-size:1.05rem">Unfinished self-assessments ({{ unfinished_sa_count }})</h2>
+    <p class="muted-text" style="margin:0 0 8px">Complete these checklists to unlock each run's debrief.</p>
+    <ul class="station-summary-list">
+      {% for att in unfinished_sa_items %}
+        <li>
+          <strong>{{ att.version.title }}</strong> (v{{ att.version.version_number }}) ·
+          Started {{ att.started_at|date:"j M Y, H:i" }} ·
+          <a href="{% url 'station_self_assess' att.pk %}">Complete self-assessment →</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+<section class="dash-card">
+  <h2>Your completed runs{% if page_obj.paginator.count %} ({{ page_obj.paginator.count }}){% endif %}</h2>
+  {% for att in page_obj %}
+    <div class="question-item">
+      <div class="card-kicker">
+        {{ att.version.get_station_type_display }} · v{{ att.version.version_number }} ·
+        {% if att.is_late %}<span class="pill pill-revoked">Late practice</span>{% else %}<span class="pill pill-completed">On time</span>{% endif %}
+        {% if att.faculty_review %}<span class="pill pill-completed">Faculty reviewed</span>{% endif %}
+      </div>
+      <h3>{{ att.version.title }}</h3>
+      <p class="muted-text">Started {{ att.started_at|date:"j M Y, H:i" }} · Elapsed {{ att.elapsed_seconds }}s</p>
+      {% if att.status == 'finished' %}
+        <a class="button secondary" href="{% url 'station_self_assess' att.pk %}">Complete self-assessment →</a>
+      {% else %}
+        <a class="button secondary" href="{% url 'station_result' att.pk %}">View debrief &amp; feedback →</a>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="empty-note">Completed practice runs will appear here once you finish a station.</p>
+  {% endfor %}
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="station-pagination" aria-label="Completed runs pages">
+      <span class="muted-text" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} runs</span>
+      <div class="card-actions">
+        {% if page_obj.has_previous %}
+          <a class="button ghost" href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a class="button ghost" href="?page={{ page_obj.next_page_number }}">Next →</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

@@ -2293,3 +2293,224 @@ class RubricSubmission(models.Model):
                 name="consistent_rubric_review",
             ),
         ]
+
+
+class PracticalStation(models.Model):
+    """Formative OSCE/OSPE practice station attached to a lesson (MBBS-044).
+
+    Never alters official quiz Attempt grades, LessonProgress, or certification.
+    """
+
+    STATUS_DRAFT = "draft"
+    STATUS_PUBLISHED = "published"
+    STATUS_CLOSED = "closed"
+    STATUS_CHOICES = [
+        (STATUS_DRAFT, "Draft"),
+        (STATUS_PUBLISHED, "Published"),
+        (STATUS_CLOSED, "Closed"),
+    ]
+
+    lesson = models.ForeignKey(
+        Lesson, on_delete=models.CASCADE, related_name="practical_stations"
+    )
+    status = models.CharField(
+        max_length=16, choices=STATUS_CHOICES, default=STATUS_DRAFT, db_index=True
+    )
+    published_version = models.ForeignKey(
+        "PracticalStationVersion",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    edit_revision = models.PositiveIntegerField(
+        default=1,
+        help_text="Monotonic edit counter incremented on every save, publish, or close.",
+    )
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("pk",)
+
+    def __str__(self):
+        v = self.published_version or self.versions.order_by("-version_number").first()
+        title = v.title if v else f"Station {self.pk}"
+        return f"{self.lesson.title} · {title} ({self.status})"
+
+
+class PracticalStationVersion(models.Model):
+    """Immutable snapshot of a station's instructions, timing, sections, checklist, and debrief."""
+
+    TYPE_OSCE = "osce"
+    TYPE_OSPE = "ospe"
+    TYPE_CHOICES = [
+        (TYPE_OSCE, "OSCE"),
+        (TYPE_OSPE, "OSPE"),
+    ]
+
+    station = models.ForeignKey(
+        PracticalStation, on_delete=models.CASCADE, related_name="versions"
+    )
+    version_number = models.PositiveIntegerField(default=1)
+    title = models.CharField(max_length=160)
+    station_type = models.CharField(max_length=8, choices=TYPE_CHOICES, default=TYPE_OSPE)
+    instructions = models.TextField(max_length=3000)
+    duration_minutes = models.PositiveSmallIntegerField(default=5)
+    sections = models.JSONField(default=list)
+    checklist_items = models.JSONField(default=list)
+    debrief = models.TextField(max_length=4000)
+    diagram_image = models.FileField(
+        upload_to="station_diagrams/%Y/%m/",
+        blank=True,
+        help_text="Immutable copy of an authorised course illustration.",
+    )
+    diagram_alt = models.CharField(max_length=240, blank=True)
+    source_question = models.ForeignKey(
+        Question,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="station_versions",
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="authored_station_versions",
+    )
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-version_number", "-pk")
+        constraints = (
+            models.UniqueConstraint(
+                fields=("station", "version_number"),
+                name="unique_station_version_number",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(duration_minutes__gte=1, duration_minutes__lte=120),
+                name="station_duration_1_to_120",
+            ),
+        )
+
+    def __str__(self):
+        return f"{self.title} (v{self.version_number})"
+
+
+class StationAttempt(models.Model):
+    """One learner practice run pinned to the immutable station version active at start."""
+
+    STATUS_IN_PROGRESS = "in_progress"
+    STATUS_FINISHED = "finished"
+    STATUS_SELF_ASSESSED = "self_assessed"
+    STATUS_CHOICES = [
+        (STATUS_IN_PROGRESS, "In progress"),
+        (STATUS_FINISHED, "Finished (awaiting self-assessment)"),
+        (STATUS_SELF_ASSESSED, "Self-assessed"),
+    ]
+
+    station = models.ForeignKey(
+        PracticalStation, on_delete=models.PROTECT, related_name="attempts"
+    )
+    version = models.ForeignKey(
+        PracticalStationVersion, on_delete=models.PROTECT, related_name="attempts"
+    )
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="station_attempts",
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default=STATUS_IN_PROGRESS,
+        db_index=True,
+    )
+    started_at = models.DateTimeField()
+    deadline_at = models.DateTimeField()
+    finished_at = models.DateTimeField(null=True, blank=True)
+    elapsed_seconds = models.PositiveIntegerField(null=True, blank=True)
+    is_late = models.BooleanField(default=False)
+    self_assessed_at = models.DateTimeField(null=True, blank=True)
+    self_assessment = models.JSONField(default=list, blank=True)
+    self_notes = models.TextField(max_length=2000, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-started_at", "-pk")
+        constraints = (
+            models.UniqueConstraint(
+                fields=("student", "station"),
+                condition=models.Q(status="in_progress"),
+                name="one_active_station_attempt_per_student",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(deadline_at__gte=models.F("started_at")),
+                name="station_deadline_after_start",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(status="in_progress", finished_at__isnull=True)
+                    | (~models.Q(status="in_progress") & models.Q(finished_at__isnull=False))
+                ),
+                name="station_finish_timestamp_consistent",
+            ),
+        )
+
+    @property
+    def completed_count(self):
+        return sum(1 for row in (self.self_assessment or []) if row.get("status") == "done")
+
+    @property
+    def missed_count(self):
+        return sum(1 for row in (self.self_assessment or []) if row.get("status") == "missed")
+
+    def __str__(self):
+        return f"u{self.student_id} / {self.version.title} v{self.version.version_number} ({self.status})"
+
+
+class StationFacultyReview(models.Model):
+    """Separate final formative checklist review by an authorised course instructor.
+
+    Never modifies the learner's self-assessment and never awards certification.
+    """
+
+    attempt = models.OneToOneField(
+        StationAttempt, on_delete=models.PROTECT, related_name="faculty_review"
+    )
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="station_reviews_received",
+    )
+    reviewer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="station_reviews_given",
+    )
+    station_version = models.ForeignKey(
+        PracticalStationVersion,
+        on_delete=models.PROTECT,
+        related_name="faculty_reviews",
+    )
+    checklist_results = models.JSONField(default=list)
+    feedback = models.TextField(max_length=3000)
+    reviewed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-reviewed_at", "-pk")
+        constraints = (
+            models.CheckConstraint(
+                condition=~models.Q(student=models.F("reviewer")),
+                name="no_station_self_review",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(feedback=""),
+                name="station_review_feedback_nonempty",
+            ),
+        )
+
+    def __str__(self):
+        return f"Review for attempt {self.attempt_id} by u{self.reviewer_id}"

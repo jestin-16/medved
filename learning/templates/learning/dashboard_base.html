@@ -6,63 +6,88 @@
       <div class="kicker">{{ user_role_label }}</div>
       <div class="dash-name">{{ user_display_name }}</div>
     </div>
-    <nav class="dash-links" aria-label="Role sections">
-      {% if is_admin %}
-        <a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' or request.resolver_match.url_name == 'admin_course_roster' %}active{% endif %}">
-          <i style="--i:url(/static/learning/icons/layers.svg)"></i>Administrator console
+    <details class="dash-nav-details">
+      <summary class="dash-nav-toggle">
+        <span class="dash-nav-toggle-identity">
+          <span class="kicker">{{ user_role_label }}</span>
+          <span class="dash-nav-toggle-name">{{ user_display_name }}</span>
+        </span>
+        <span class="dash-nav-toggle-action" aria-hidden="true">Menu</span>
+      </summary>
+      <nav class="dash-links" aria-label="Role sections">
+        {% if is_admin %}
+          <a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' or request.resolver_match.url_name == 'admin_course_roster' %}active{% endif %}">
+            <i style="--i:url(/static/learning/icons/layers.svg)"></i>Administrator console
+          </a>
+          <a href="{% url 'admin:index' %}">
+            <i style="--i:url(/static/learning/icons/external-link.svg)"></i>Django admin
+          </a>
+        {% endif %}
+        {% if is_faculty %}
+          <a href="{% url 'faculty_dashboard' %}" class="{% if request.resolver_match.url_name == 'faculty_dashboard' or 'faculty_lesson' in request.resolver_match.url_name or 'faculty_question' in request.resolver_match.url_name or 'faculty_station' in request.resolver_match.url_name %}active{% endif %}">
+            <i style="--i:url(/static/learning/icons/book-open.svg)"></i>Faculty workspace
+          </a>
+          <a href="{% url 'curriculum_coverage' %}" class="{% if request.resolver_match.url_name == 'curriculum_coverage' %}active{% endif %}">
+            <i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Curriculum coverage
+          </a>
+          <a href="{% url 'faculty_resources' %}" class="{% if request.resolver_match.url_name == 'faculty_resources' %}active{% endif %}">
+            <i style="--i:url(/static/learning/icons/layers.svg)"></i>Course resources
+          </a>
+          <a href="{% url 'faculty_analytics' %}" class="{% if request.resolver_match.url_name == 'faculty_analytics' %}active{% endif %}">
+            <i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Learning analytics
+          </a>
+        {% endif %}
+        <a href="{% url 'student_dashboard' %}" class="{% if request.resolver_match.url_name == 'student_dashboard' or request.resolver_match.url_name == 'student_stations_list' %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Student learning
         </a>
-        <a href="{% url 'admin:index' %}">
-          <i style="--i:url(/static/learning/icons/external-link.svg)"></i>Django admin
+        {% if not is_faculty %}
+          <a href="{% url 'faculty_apply' %}" class="{% if request.resolver_match.url_name == 'faculty_apply' %}active{% endif %}">
+            <i style="--i:url(/static/learning/icons/info.svg)"></i>Faculty application
+          </a>
+        {% endif %}
+        <a href="{% url 'account_profile' %}" class="{% if request.resolver_match.url_name == 'account_profile' %}active{% endif %}">
+          <i style="--i:url(/static/learning/icons/user-round.svg)"></i>Profile &amp; password
         </a>
-      {% endif %}
-      {% if is_faculty %}
-        <a href="{% url 'faculty_dashboard' %}" class="{% if request.resolver_match.url_name == 'faculty_dashboard' or 'faculty_lesson' in request.resolver_match.url_name or 'faculty_question' in request.resolver_match.url_name %}active{% endif %}">
-          <i style="--i:url(/static/learning/icons/book-open.svg)"></i>Faculty workspace
+        <hr class="dash-sep">
+        <a href="{% url 'atlas' %}">
+          <i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas
         </a>
-        <a href="{% url 'curriculum_coverage' %}" class="{% if request.resolver_match.url_name == 'curriculum_coverage' %}active{% endif %}">
-          <i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Curriculum coverage
+        <a href="{% url 'simulations' %}">
+          <i style="--i:url(/static/learning/icons/heart-pulse.svg)"></i>Simulations
         </a>
-        <a href="{% url 'faculty_resources' %}" class="{% if request.resolver_match.url_name == 'faculty_resources' %}active{% endif %}">
-          <i style="--i:url(/static/learning/icons/layers.svg)"></i>Course resources
+        <a href="{% url 'assistant' %}">
+          <i style="--i:url(/static/learning/icons/lightbulb.svg)"></i>AI Study Assistant
         </a>
-        <a href="{% url 'faculty_analytics' %}" class="{% if request.resolver_match.url_name == 'faculty_analytics' %}active{% endif %}">
-          <i style="--i:url(/static/learning/icons/chart-no-axes-column.svg)"></i>Learning analytics
+        <a href="{% url 'library' %}">
+          <i style="--i:url(/static/learning/icons/library.svg)"></i>Study library
         </a>
-      {% endif %}
-      <a href="{% url 'student_dashboard' %}" class="{% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}">
-        <i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Student learning
-      </a>
-      {% if not is_faculty %}
-        <a href="{% url 'faculty_apply' %}" class="{% if request.resolver_match.url_name == 'faculty_apply' %}active{% endif %}">
-          <i style="--i:url(/static/learning/icons/info.svg)"></i>Faculty application
+        <a href="{% url 'practice' %}">
+          <i style="--i:url(/static/learning/icons/target.svg)"></i>3D Practice
         </a>
-      {% endif %}
-      <a href="{% url 'account_profile' %}" class="{% if request.resolver_match.url_name == 'account_profile' %}active{% endif %}">
-        <i style="--i:url(/static/learning/icons/user-round.svg)"></i>Profile &amp; password
-      </a>
-      <hr class="dash-sep">
-      <a href="{% url 'atlas' %}">
-        <i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas
-      </a>
-      <a href="{% url 'simulations' %}">
-        <i style="--i:url(/static/learning/icons/heart-pulse.svg)"></i>Simulations
-      </a>
-      <a href="{% url 'assistant' %}">
-        <i style="--i:url(/static/learning/icons/lightbulb.svg)"></i>AI Study Assistant
-      </a>
-      <a href="{% url 'library' %}">
-        <i style="--i:url(/static/learning/icons/library.svg)"></i>Study library
-      </a>
-      <a href="{% url 'practice' %}">
-        <i style="--i:url(/static/learning/icons/target.svg)"></i>3D Practice
-      </a>
-      <a href="{% url 'offline' %}">
-        <i style="--i:url(/static/learning/icons/expand.svg)"></i>Offline saved
-      </a>
-    </nav>
+        <a href="{% url 'offline' %}">
+          <i style="--i:url(/static/learning/icons/expand.svg)"></i>Offline saved
+        </a>
+      </nav>
+    </details>
   </aside>
   <section class="dash-main">
     {% block dash_content %}{% endblock %}
   </section>
 </div>
+<script>
+(function(){
+  var details = document.querySelector('.dash-nav-details');
+  if (!details || !window.matchMedia) return;
+  var mq = window.matchMedia('(min-width: 961px)');
+  function sync(e){
+    details.open = Boolean(e.matches);
+  }
+  sync(mq);
+  if (typeof mq.addEventListener === 'function') {
+    mq.addEventListener('change', sync);
+  } else if (typeof mq.addListener === 'function') {
+    mq.addListener(sync);
+  }
+})();
+</script>
 {% endblock %}

@@ -1,1 +1,1 @@
-import{a,b,c,d,e,f,g,h,i}from"./viewer.shared-PLWOHKWE.js";export{h as buildAccessibleAlt,f as checkSpotterAnswer,b as clampPan,a as clampZoom,e as createSpotterState,i as mountSpotter,d as nextHotspotIndex,c as normalizeHotspot,g as resetSpotter};
+import{a,b,c,d,e,f,g,h,i,j}from"./viewer.shared-RF2RRJNU.js";export{h as buildAccessibleAlt,f as checkSpotterAnswer,b as clampPan,a as clampZoom,e as createSpotterState,i as mountSpotter,j as mountSpotterFields,d as nextHotspotIndex,c as normalizeHotspot,g as resetSpotter};
