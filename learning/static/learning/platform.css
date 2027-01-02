@@ -75,8 +75,9 @@ nav {
   align-items: center;
 }
 .links {
-  gap: 32px;
+  gap: clamp(12px, 2vw, 32px);
   height: 100%;
+  min-width: 0;
 }
 .links a,
 .login {
@@ -84,6 +85,12 @@ nav {
   font-size: 14px;
   color: var(--body);
   font-weight: 550;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .links a {
   height: 100%;
@@ -983,27 +990,36 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.nav-auth .plain {
+  white-space: nowrap;
 }
 .nav-toggle {
   display: none;
   background: none;
   color: var(--ink);
   padding: 7px;
+  min-width: 40px;
+  min-height: 40px;
   border-radius: 8px;
   border: 1px solid var(--line);
+  flex-shrink: 0;
 }
 .nav-toggle:hover {
   background: var(--accent-selected);
   color: var(--accent-ink);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   :root {
     --shell: 64px;
   }
   .site-header nav {
     flex-wrap: nowrap;
     gap: 10px;
+    padding: 0 16px;
   }
   .site-header .brand {
     margin-right: auto;
@@ -1323,6 +1339,8 @@ dialog::backdrop {
   font-size: 17px;
 }
 .table-wrap {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -1404,6 +1422,38 @@ dialog::backdrop {
   border-bottom: 1px solid var(--line);
   margin-bottom: 10px;
 }
+.dash-nav-toggle {
+  display: none;
+  list-style: none;
+  cursor: pointer;
+}
+.dash-nav-toggle::-webkit-details-marker {
+  display: none;
+}
+@media (min-width: 961px) {
+  @supports selector(::details-content) {
+    .dash-nav-details::details-content {
+      display: block;
+      content-visibility: visible;
+    }
+  }
+  @supports not selector(::details-content) {
+    .dash-nav-details:not([open]) .dash-nav-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+}
 .dash-name {
   font-size: 16px;
   font-weight: 700;
@@ -1447,6 +1497,7 @@ dialog::backdrop {
 .dash-main {
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
 }
 .dash-header {
@@ -1455,20 +1506,28 @@ dialog::backdrop {
   align-items: flex-end;
   gap: 16px;
   flex-wrap: wrap;
+  min-width: 0;
+}
+.dash-header > div {
+  min-width: 0;
 }
 .dash-header h1 {
   margin: 6px 0 0;
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(24px, 3vw, 36px);
   letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 .dash-section {
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .dash-section h2 {
   margin: 0;
   font-size: 21px;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 .section-row {
   display: flex;
@@ -1476,6 +1535,10 @@ dialog::backdrop {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+  min-width: 0;
+}
+.section-row > * {
+  min-width: 0;
 }
 .section-note {
   margin: 4px 0 0;
@@ -1483,10 +1546,12 @@ dialog::backdrop {
   color: var(--muted);
 }
 .dash-card {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 22px;
   background: #fff;
+  overflow-wrap: anywhere;
 }
 .dash-card h2 {
   margin: 0 0 10px;
@@ -1505,17 +1570,24 @@ dialog::backdrop {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   align-items: start;
+  min-width: 0;
+}
+.dash-grid-2 > * {
+  min-width: 0;
 }
 .stat-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
   gap: 12px;
+  min-width: 0;
 }
 .stat-box {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 13px;
   padding: 14px 16px;
   background: var(--page);
+  overflow-wrap: anywhere;
 }
 .stat-box span {
   display: block;
@@ -1524,7 +1596,9 @@ dialog::backdrop {
   margin-bottom: 4px;
 }
 .stat-box strong {
-  font-size: 22px;
+  display: block;
+  font-size: clamp(18px, 3vw, 22px);
+  line-height: 1.25;
   color: var(--ink);
 }
 .course-card-head {
@@ -1706,6 +1780,8 @@ dialog::backdrop {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 .inline-search input {
   border: 1px solid var(--field-border);
@@ -1713,6 +1789,9 @@ dialog::backdrop {
   padding: 8px 12px;
   font: inherit;
   font-size: 14px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 160px;
 }
 .course-create-form {
   margin-top: 16px;
@@ -1728,6 +1807,8 @@ dialog::backdrop {
   font: inherit;
   border-radius: 8px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: #fff;
   color: var(--ink);
 }
@@ -1738,6 +1819,15 @@ dialog::backdrop {
   align-items: center;
   padding-top: 12px;
   border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.course-settings-form label {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .course-settings-form select {
   border: 1px solid var(--field-border);
@@ -1745,7 +1835,8 @@ dialog::backdrop {
   padding: 7px 10px;
   font: inherit;
   font-size: 14px;
-  margin-left: 6px;
+  max-width: 100%;
+  min-width: 0;
 }
 .checkbox-inline {
   display: inline-flex !important;
@@ -1973,13 +2064,83 @@ dialog::backdrop {
 @media (max-width: 960px) {
   .dash-shell {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .dash-main {
+    gap: 14px;
   }
   .dash-nav {
     position: static;
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+  .dash-user {
+    display: none;
+  }
+  .dash-nav-details::details-content {
+    display: none;
+    content-visibility: hidden;
+  }
+  .dash-nav-details[open]::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+  .dash-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 6px;
+    border-radius: 8px;
+  }
+  .dash-nav-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .dash-nav-toggle-identity {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .dash-nav-toggle-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dash-nav-toggle-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--subtle);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .dash-nav-toggle-action::after {
+    content: "▾";
+    font-size: 11px;
+  }
+  .dash-nav-details[open] .dash-nav-toggle-action::after {
+    content: "▴";
   }
   .dash-links {
     flex-direction: row;
     flex-wrap: wrap;
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .dash-links a {
+    min-height: 40px;
   }
   .dash-sep {
     display: none;
@@ -1989,6 +2150,18 @@ dialog::backdrop {
   }
   .progress-summary {
     text-align: left;
+  }
+}
+@media (max-width: 480px) {
+  .stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stat-box {
+    padding: 12px;
+  }
+  .dash-card {
+    padding: 16px;
   }
 }
 

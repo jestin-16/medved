@@ -1,0 +1,85 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Debrief · {{ version.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Formative practice debrief · {{ version.get_station_type_display }} · v{{ version.version_number }}</div>
+    <h1>{{ version.title }}</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button ghost" href="{% url 'lesson_stations' lesson.pk %}">← Stations</a>
+  </div>
+</div>
+
+<div class="status-banner {% if attempt.is_late %}status-pending{% else %}status-approved{% endif %}">
+  <strong>Formative practice summary:</strong>
+  Elapsed {{ attempt.elapsed_seconds }} seconds ·
+  {% if attempt.is_late %}Late practice (target {{ version.duration_minutes }} min){% else %}Within target time ({{ version.duration_minutes }} min){% endif %} ·
+  Self-assessed: <strong>{{ attempt.completed_count }} of {{ total_items }}</strong> completed, <strong>{{ attempt.missed_count }}</strong> missed.
+</div>
+<p class="section-note">This record is formative practice only. No official grade, lesson completion, clinical observation credit, or certification was awarded.</p>
+
+<section class="dash-card" style="margin-top:14px">
+  <h2>Debrief (version v{{ version.version_number }})</h2>
+  {{ version.debrief|linebreaks }}
+  {% if version.diagram_image %}
+    <p><img src="{% url 'station_version_image' version.pk %}" alt="{{ version.diagram_alt }}" class="station-diagram station-diagram-md"></p>
+  {% endif %}
+</section>
+
+<div class="station-comparison-grid">
+  <section class="dash-card">
+    <span class="station-source-badge station-source-learner">Your self-assessment</span>
+    <p class="muted-text">Submitted {{ attempt.self_assessed_at|date:"j M Y, H:i" }} · Pinned to v{{ version.version_number }}</p>
+    <ul class="station-summary-list">
+      {% for row in attempt.self_assessment %}
+        <li>
+          <strong>{{ row.text }}</strong> —
+          {% if row.status == 'done' %}<span class="pill pill-completed">Completed</span>{% else %}<span class="pill pill-pending">Missed</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% if attempt.self_notes %}
+      <p style="margin-top:10px"><strong>Your notes:</strong> {{ attempt.self_notes }}</p>
+    {% endif %}
+  </section>
+
+  <section class="dash-card">
+    <span class="station-source-badge station-source-faculty">Separate faculty checklist review</span>
+    {% if faculty_review %}
+      <p class="muted-text">
+        Reviewer: {{ faculty_review.reviewer.get_username }} ·
+        {{ faculty_review.reviewed_at|date:"j M Y, H:i" }} ·
+        Station version v{{ faculty_review.station_version.version_number }}
+      </p>
+      <ul class="station-summary-list">
+        {% for row in faculty_review.checklist_results %}
+          <li>
+            <strong>{{ row.text }}</strong> —
+            {% if row.status == 'met' %}<span class="pill pill-completed">Met</span>
+            {% elif row.status == 'needs_work' %}<span class="pill pill-revoked">Needs work</span>
+            {% else %}<span class="pill">Not observed</span>{% endif %}
+            {% if row.comment %}<div class="muted-text">{{ row.comment }}</div>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <h3>Faculty feedback</h3>
+      {{ faculty_review.feedback|linebreaks }}
+    {% else %}
+      <p class="empty-note">No faculty checklist review has been submitted for this run. Your self-assessment remains separate.</p>
+    {% endif %}
+  </section>
+</div>
+
+{% if can_retry %}
+  <section class="dash-card" style="margin-top:16px">
+    <p class="muted-text">Retrying creates a brand-new practice run and preserves this earlier attempt and its feedback unchanged.</p>
+    <form method="post" action="{% url 'station_start' station.pk %}">
+      {% csrf_token %}
+      <button type="submit">Start a new practice run</button>
+    </form>
+  </section>
+{% endif %}
+{% endblock %}

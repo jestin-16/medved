@@ -1,0 +1,60 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Preview · {{ version.title }} (v{{ version.version_number }}){% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Instructor preview · {{ version.get_station_type_display }} · v{{ version.version_number }}</div>
+    <h1>{{ version.title }}</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_station_edit' lesson.pk station.pk %}">← Back to edit</a>
+</div>
+
+<div class="status-banner status-pending">
+  <strong>Preview mode
+    {% if is_live %}(Live version)
+    {% elif is_unpublished_draft %}(Unpublished draft)
+    {% elif station.status == 'closed' %}(Closed station)
+    {% else %}(Historical version){% endif %}:
+  </strong>
+  Previewing is read-only and does not create any student practice attempt or start a timer.
+</div>
+
+<section class="dash-card" style="margin-top:14px">
+  <p><strong>Target duration:</strong> {{ version.duration_minutes }} minute{{ version.duration_minutes|pluralize }} (formative practice)</p>
+  <h2>Candidate instructions</h2>
+  {{ version.instructions|linebreaks }}
+  {% if version.diagram_image %}
+    {% if diagram_error %}
+      <div class="station-form-errors" role="alert"><strong>Stored diagram unavailable:</strong> {{ diagram_error }}</div>
+    {% else %}
+      <p><img src="{% url 'station_version_image' version.pk %}" alt="{{ version.diagram_alt }}" class="station-diagram"></p>
+    {% endif %}
+  {% endif %}
+</section>
+
+<div class="station-section-list">
+  {% for group in grouped_sections %}
+    <section class="station-section-card">
+      <h3>Part {{ group.section.order }}: {{ group.section.title }}</h3>
+      {% if group.section.prompt %}{{ group.section.prompt|linebreaks }}{% endif %}
+      {% if group.items %}
+        <ol class="station-checklist-preview">
+          {% for item in group.items %}
+            <li>
+              <strong>{{ item.text }}</strong>
+              {% if item.guidance %}<div class="muted-text">{{ item.guidance }}</div>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>
+
+<section class="dash-card">
+  <h2>Debrief (hidden from learners until after self-assessment)</h2>
+  {{ version.debrief|linebreaks }}
+</section>
+{% endblock %}

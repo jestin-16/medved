@@ -58,6 +58,47 @@
   {% endif %}
 </section>
 
+{% if station_summary.total %}
+<section class="dash-card" aria-labelledby="practical-stations-heading">
+  <div class="section-row">
+    <div>
+      <h2 id="practical-stations-heading">Practical stations</h2>
+      <p class="section-note">Formative OSCE/OSPE practice runs, unfinished checklists, and recent faculty feedback.</p>
+    </div>
+    <a href="{% url 'student_stations_list' %}">View all ({{ station_summary.total }}) →</a>
+  </div>
+  <div class="lesson-list">
+    {% for item in station_summary.items %}
+      <div class="lesson-row">
+        <div>
+          <strong class="lesson-title">{{ item.version.title }}</strong>
+          <div class="lesson-meta">
+            <span>{{ item.lesson.title }} · {{ item.course.title }}</span>
+            <span class="pill">v{{ item.version.version_number }} · {{ item.version.get_station_type_display }}</span>
+            {% if item.kind == 'active' %}
+              <span class="pill {% if item.is_overdue %}pill-revoked{% else %}pill-pending{% endif %}">{% if item.station_closed %}Closed station · {% endif %}{{ item.timer_display }}</span>
+            {% elif item.kind == 'checklist' %}
+              <span class="pill pill-pending">{{ item.status_label }}</span>
+            {% else %}
+              <span class="pill pill-completed">Reviewed {{ item.reviewed_at|date:"j M" }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="lesson-row-actions">
+          {% if item.kind == 'active' %}
+            <a class="button" href="{% url 'station_attempt' item.attempt.pk %}">{{ item.action_label }} →</a>
+          {% elif item.kind == 'checklist' %}
+            <a class="button secondary" href="{% url 'station_self_assess' item.attempt.pk %}">{{ item.action_label }} →</a>
+          {% else %}
+            <a class="button ghost" href="{% url 'station_result' item.attempt.pk %}">{{ item.action_label }} →</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="dash-section" aria-labelledby="enrolled-heading">
   <div class="section-row">
     <div>

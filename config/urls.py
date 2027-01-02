@@ -5,7 +5,7 @@ from django.urls import path, reverse_lazy
 from learning import study, views
 from learning.kerala import kerala_map
 from learning.views.curriculum import coverage, organ_study
-from learning.views import rubrics
+from learning.views import rubrics, stations
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -86,9 +86,22 @@ urlpatterns = [
         name="competency_bookmark_toggle",
     ),
     path("dashboard/student/revision/", views.revision_queue, name="revision_queue"),
+    path("dashboard/student/stations/", stations.student_stations_list, name="student_stations_list"),
     path("lessons/<int:pk>/assignment/", rubrics.lesson_rubric, name="lesson_rubric"),
     path("dashboard/faculty/lessons/<int:pk>/assignment/", rubrics.faculty_rubric, name="faculty_lesson_rubric"),
     path("dashboard/faculty/lessons/<int:pk>/assignment/<int:submission_id>/", rubrics.review_rubric, name="faculty_lesson_review"),
+    path("lessons/<int:pk>/stations/", stations.lesson_stations, name="lesson_stations"),
+    path("stations/<int:station_id>/start/", stations.station_start, name="station_start"),
+    path("stations/attempts/<int:attempt_id>/", stations.station_attempt, name="station_attempt"),
+    path("stations/attempts/<int:attempt_id>/finish/", stations.station_finish, name="station_finish"),
+    path("stations/attempts/<int:attempt_id>/self-assess/", stations.station_self_assess, name="station_self_assess"),
+    path("stations/attempts/<int:attempt_id>/result/", stations.station_result, name="station_result"),
+    path("stations/versions/<int:version_id>/image/", stations.station_version_image, name="station_version_image"),
+    path("dashboard/faculty/lessons/<int:pk>/stations/", stations.faculty_lesson_stations, name="faculty_lesson_stations"),
+    path("dashboard/faculty/stations/reviews/", stations.faculty_station_reviews_queue, name="faculty_station_reviews_queue"),
+    path("dashboard/faculty/lessons/<int:pk>/stations/<int:station_id>/edit/", stations.faculty_station_edit, name="faculty_station_edit"),
+    path("dashboard/faculty/lessons/<int:pk>/stations/<int:station_id>/preview/", stations.faculty_station_preview, name="faculty_station_preview"),
+    path("dashboard/faculty/lessons/<int:pk>/stations/<int:station_id>/attempts/<int:attempt_id>/review/", stations.faculty_station_review, name="faculty_station_review"),
     path("questions/<int:pk>/image/", views.question_image, name="question_image"),
     path("courses/<int:pk>/enrol/", views.enrol, name="enrol"),
     path("courses/", views.courses, name="courses"),

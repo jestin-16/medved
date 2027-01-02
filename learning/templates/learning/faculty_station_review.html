@@ -1,0 +1,92 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Faculty checklist review · {{ version.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">{{ lesson.title }} · Separate faculty checklist review</div>
+    <h1>{{ attempt.student.get_username }} · {{ version.title }} (v{{ version.version_number }})</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_station_edit' lesson.pk station.pk %}">← Back to station</a>
+</div>
+
+<p class="section-note">This faculty review is stored separately from the learner's self-assessment. It is formative feedback only and grants no grade, lesson completion, observation logbook credit, or certification.</p>
+
+<section class="dash-card" style="margin-bottom:16px">
+  <span class="station-source-badge station-source-learner">Learner self-assessment (read-only)</span>
+  <p class="muted-text">
+    Started {{ attempt.started_at|date:"j M Y, H:i" }} ·
+    Elapsed {{ attempt.elapsed_seconds }}s ·
+    {% if attempt.is_late %}Late practice{% else %}Within target time{% endif %}
+  </p>
+  {% if attempt.self_assessment %}
+    <ul class="station-summary-list">
+      {% for row in attempt.self_assessment %}
+        <li><strong>{{ row.text }}</strong> — {% if row.status == 'done' %}Completed{% else %}Missed / Needs practice{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if attempt.self_notes %}
+      <p style="margin-top:10px"><strong>Learner notes:</strong> {{ attempt.self_notes }}</p>
+    {% endif %}
+  {% else %}
+    <p class="muted-text">The learner finished the run but has not submitted self-assessment yet.</p>
+  {% endif %}
+</section>
+
+{% if existing_review %}
+  <section class="dash-card">
+    <span class="station-source-badge station-source-faculty">Faculty checklist review (final)</span>
+    <p class="muted-text">
+      Reviewer: {{ existing_review.reviewer.get_username }} ·
+      Reviewed {{ existing_review.reviewed_at|date:"j M Y, H:i" }} ·
+      Station version v{{ existing_review.station_version.version_number }}
+    </p>
+    <ul class="station-summary-list">
+      {% for row in existing_review.checklist_results %}
+        <li>
+          <strong>{{ row.text }}</strong> —
+          {% if row.status == 'met' %}Met{% elif row.status == 'needs_work' %}Needs work{% else %}Not observed{% endif %}
+          {% if row.comment %}<div class="muted-text">{{ row.comment }}</div>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <h3>Overall formative feedback</h3>
+    {{ existing_review.feedback|linebreaks }}
+  </section>
+{% elif form %}
+  <section class="dash-card form-card">
+    <span class="station-source-badge station-source-faculty">Submit separate faculty checklist review</span>
+    <p class="muted-text">Evaluating against pinned station version v{{ version.version_number }}. Once saved, this final review cannot be overwritten.</p>
+    {% if form.non_field_errors %}
+      <div class="station-form-errors" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {% for item, status_field, comment_field in form.item_rows %}
+        <fieldset class="station-checklist-item">
+          <legend>{{ forloop.counter }}. {{ item.text }}</legend>
+          {% if item.guidance %}<p class="muted-text">{{ item.guidance }}</p>{% endif %}
+          {{ status_field.errors }}
+          <div class="station-radio-group">
+            {% for choice in status_field %}
+              <label for="{{ choice.id_for_label }}">{{ choice.tag }} <span>{{ choice.choice_label }}</span></label>
+            {% endfor %}
+          </div>
+          <div class="field-row" style="margin-top:8px">
+            <label for="{{ comment_field.id_for_label }}">Optional note</label>
+            {{ comment_field.errors }}
+            {{ comment_field }}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <div class="field-row">
+        <label for="{{ form.feedback.id_for_label }}">{{ form.feedback.label }}</label>
+        {{ form.feedback.errors }}
+        {{ form.feedback }}
+      </div>
+      <button type="submit">Save final faculty feedback</button>
+    </form>
+  </section>
+{% endif %}
+{% endblock %}

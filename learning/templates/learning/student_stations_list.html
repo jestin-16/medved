@@ -1,0 +1,66 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}My practical stations{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Formative OSCE / OSPE practice</div>
+    <h1>Practical stations</h1>
+  </div>
+  <a class="button ghost" href="{% url 'student_dashboard' %}">← Dashboard</a>
+</div>
+
+<p class="section-note">Formative station runs do not alter official grades, lesson completion, spaced-repetition schedules, or certification. Opening this list never starts or finishes a run.</p>
+
+<nav class="card-actions" aria-label="Filter practical station activity">
+  <a class="button btn-sm {% if active_filter == 'all' %}secondary{% else %}ghost{% endif %}" href="{% url 'student_stations_list' %}"{% if active_filter == 'all' %} aria-current="page"{% endif %}>All</a>
+  <a class="button btn-sm {% if active_filter == 'active' %}secondary{% else %}ghost{% endif %}" href="{% url 'student_stations_list' %}?filter=active"{% if active_filter == 'active' %} aria-current="page"{% endif %}>Active runs</a>
+  <a class="button btn-sm {% if active_filter == 'checklist' %}secondary{% else %}ghost{% endif %}" href="{% url 'student_stations_list' %}?filter=checklist"{% if active_filter == 'checklist' %} aria-current="page"{% endif %}>Awaiting checklist</a>
+  <a class="button btn-sm {% if active_filter == 'feedback' %}secondary{% else %}ghost{% endif %}" href="{% url 'student_stations_list' %}?filter=feedback"{% if active_filter == 'feedback' %} aria-current="page"{% endif %}>Faculty feedback</a>
+</nav>
+
+<section class="dash-card">
+  {% for item in rows %}
+    <div class="question-item">
+      <div class="card-kicker">
+        {{ item.course.title }} · {{ item.lesson.title }} · v{{ item.version.version_number }} · {{ item.version.get_station_type_display }} ({{ item.version.duration_minutes }} min)
+        {% if item.kind == 'active' %}
+          <span class="pill {% if item.is_overdue %}pill-revoked{% else %}pill-pending{% endif %}">{% if item.station_closed %}Closed station · {% endif %}{{ item.timer_display }}</span>
+        {% elif item.kind == 'checklist' %}
+          <span class="pill pill-pending">{{ item.status_label }}</span>
+        {% else %}
+          <span class="pill pill-completed">Reviewed {{ item.reviewed_at|date:"j M Y, H:i" }}</span>
+        {% endif %}
+      </div>
+      <h3>{{ item.version.title }}</h3>
+      <div class="card-actions">
+        {% if item.kind == 'active' %}
+          <a class="button" href="{% url 'station_attempt' item.attempt.pk %}">{{ item.action_label }} →</a>
+        {% elif item.kind == 'checklist' %}
+          <a class="button secondary" href="{% url 'station_self_assess' item.attempt.pk %}">{{ item.action_label }} →</a>
+        {% else %}
+          <a class="button ghost" href="{% url 'station_result' item.attempt.pk %}">{{ item.action_label }} →</a>
+        {% endif %}
+        <a class="button ghost" href="{% url 'lesson_stations' item.lesson.pk %}">Lesson stations</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="empty-note">No practical station activity matches this filter across your enrolled published lessons.</p>
+  {% endfor %}
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="station-pagination" aria-label="Practical stations pages">
+      <span class="muted-text" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} items</span>
+      <div class="card-actions">
+        {% if page_obj.has_previous %}
+          <a class="button ghost" href="?{% if active_filter != 'all' %}filter={{ active_filter }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Previous</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a class="button ghost" href="?{% if active_filter != 'all' %}filter={{ active_filter }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next →</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}
