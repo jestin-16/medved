@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_revision": "ba81f3b47e5b18d52f650210091ea06283251d2e",
   "plan_generation_status": "complete",
-  "next_action": "See HANDOFF.md for parallel engineering and faculty review tasks. MBBS-015 remains blocked on MBBS-006.",
+  "next_action": "See HANDOFF.md. Obtain MBBS-005 source decisions and MBBS-006 faculty errata. In parallel, verify staging media persistence under MBBS-001 and review teaching assets.",
   "batches": {
     "B01": {
       "source_stem": "pages-001-020",
@@ -2078,12 +2078,12 @@
       }
     }
   },
-  "updated_at": "2027-01-01T14:11:05.903997+00:00",
+  "updated_at": "2027-01-02T08:23:00.982325+00:00",
   "branch_matches_pinned": true,
   "tasks": {
     "MBBS-001": {
       "status": "partial",
-      "evidence": "GitHub Actions run 53118862547 passed all three jobs. Staging host verification remains open."
+      "evidence": "Main CI run 53271401884 passed SQLite, PostgreSQL 15 and frontend checks. Staging media persistence still needs a witnessed test."
     },
     "MBBS-002": {
       "status": "pending",
@@ -2139,7 +2139,7 @@
     },
     "MBBS-015": {
       "status": "blocked",
-      "evidence": "Requires faculty disposition of errata under MBBS-006."
+      "evidence": "PR #3 added CSV validation and synthetic-only writes. Official ingestion remains disabled pending faculty errata decisions under MBBS-006 and a verified import path."
     },
     "MBBS-016": {
       "status": "pending",
@@ -2238,8 +2238,8 @@
       "evidence": "d94cfd7 adds five editable calculation and plotting exercises, with browser and formula tests. WHO/IAP reference data, permission and faculty verification are pending."
     },
     "MBBS-040": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "PR #2 added the reusable organ viewer, eligibility checks, asset validator and synthetic preview. Ovary and placenta studies remain unpublished pending asset and academic review."
     },
     "MBBS-041": {
       "status": "complete",
@@ -2254,8 +2254,8 @@
       "evidence": "cb6ed7a adds versioned written assignments, criteria and final manual reviews in migration 0016. Verified authoring, feedback, privacy, stale forms, no self-review and no automatic grades or certification."
     },
     "MBBS-044": {
-      "status": "pending",
-      "evidence": ""
+      "status": "partial",
+      "evidence": "PR #1 added timed formative OSCE/OSPE stations, self-assessment and separate faculty feedback. Teaching-asset acceptance and academic review remain open."
     },
     "MBBS-045": {
       "status": "complete",

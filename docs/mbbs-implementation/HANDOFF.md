@@ -1,10 +1,19 @@
 # MBBS team handoff
 
-The application is on `main` at [2054e80](https://github.com/jestin-16/medved/commit/2054e80e0893f62d770b5cc0099f7996dc26443e). Start new feature branches from the latest `origin/main`. This public planning branch also includes that application revision. Keep planning-only documents out of application pull requests.
+[Read the five-page project status and remaining work report](../../output/pdf/MEDVED-status-2027-01-02.pdf) · 2 January 2027
+
+The application snapshot is [main at 65175fe](https://github.com/jestin-16/medved/commit/65175fe8023f9a2aca85249973132e2f4544cf2d). This planning checkout includes that revision and the public roadmap. Start new application branches from the latest `origin/main`. Keep private source extracts and review records outside public Git.
+
+## Changes since the previous handoff
+
+- [PR #1](https://github.com/jestin-16/medved/pull/1) added timed formative practical stations, versioned checklists, faculty feedback, dashboard access and revision fixes. The activities award no clinical certification.
+- [PR #2](https://github.com/jestin-16/medved/pull/2) added the organ viewer, asset validator and development preview. The existing uterus study remains available. Ovary and placenta candidates await clearance.
+- [PR #3](https://github.com/jestin-16/medved/pull/3) integrated ranked search, subject filters, themed selectors and a CSV validator. Writes are limited to synthetic exercises. Official ingestion remains disabled.
+- [PR #4](https://github.com/jestin-16/medved/pull/4) integrated student shortcuts, sidebar links and keyboard focus for themed profile selectors.
 
 ## Get started
 
-From a clean development checkout, follow [the project setup](../../README.md#local-use). For an existing development database, back it up and apply migrations through `0017_simulation_charts`. The demo commands populate the existing learning flows. Official MBBS competencies await academic review and import.
+From a clean development checkout, follow [the project setup](../../README.md#local-use). For an existing development database, back up the database and media before applying migrations through `0019_practical_station_edit_revision`. Reversing 0018 drops station records. The demo commands populate the existing learning flows. Official MBBS competencies await academic review and import.
 
 For a working demonstration, follow [the browser test instructions](../../README.md#development-and-verification). The end-to-end test creates temporary synthetic data for a faculty author and learners. The standalone preview serves [five widgets](../../docs/WIDGETS.md) on localhost. Both work without the local curriculum package.
 
@@ -21,7 +30,7 @@ For a working demonstration, follow [the browser test instructions](../../README
 
 ## Pick an independent task
 
-- **Infrastructure** can finish MBBS-001 on an authorised staging host. Keep staging evidence distinct from the [main CI run](https://github.com/jestin-16/medved/actions/runs/53149703449).
+- **Infrastructure** can finish MBBS-001 on an authorised staging host. Keep staging evidence distinct from the [main CI run](https://github.com/jestin-16/medved/actions/runs/53271401884).
 - **Faculty and frontend** can review the synthetic chart and calculator previews for MBBS-036 and 039. Verify reuse terms before supplying reference curves.
 - **Clinical faculty** can use the simulation worksheet for MBBS-059. Keep drafts unpublished until reviewed. Use fictional records only.
 - **Curriculum reviewers** can address MBBS-005 through 009 using authorised materials. MBBS-015 remains blocked on MBBS-006. Record real decisions and keep private review materials outside public Git.
@@ -30,7 +39,6 @@ Coordinate ownership using the [checklist](13_MASTER_TASK_CHECKLIST.md), [task d
 
 ## Verification at handoff
 
-- 132 Django tests passed on SQLite and another 132 on PostgreSQL 15. Migration drift checks passed. A disposable PostgreSQL database migrated to 0017, rolled back to 0015 and migrated forward again.
-- 17 JavaScript tests passed. A clean build reproduced the tracked static assets. Chromium verified the widgets at 390, 768 and 1440 pixels, offline account isolation, the assessment and revision flow, manual assignment review, keyboard navigation in simulation charts and access denial for another learner.
-- The practice builder rejects stale or malformed filters, retains the edition for a topic-only filter and respects the learner's explanation preference.
-- These results cover synthetic application behaviour. Academic approval, staging verification and an import into a live database remain separate.
+[Main CI run 53271401884](https://github.com/jestin-16/medved/actions/runs/53271401884) passed 179 Django tests on SQLite, 179 on PostgreSQL 15 and 19 JavaScript tests, plus the frontend build. The final integration also passed local Chromium checks for competency search, profile focus, dashboard navigation, revision and station workflows.
+
+The [task tracker](batches/STATE.json) records 16 complete, 8 partial, 46 pending and 1 explicitly blocked task. This is a task inventory. The tasks differ in size and several depend on the blocked importer. Prioritise academic source decisions and staging persistence evidence. The [checklist](13_MASTER_TASK_CHECKLIST.md) identifies the outstanding work.

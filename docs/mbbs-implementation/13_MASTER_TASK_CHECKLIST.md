@@ -3,7 +3,7 @@
 > Full structured metadata (dependencies, parallel flags, effort estimates, target files, acceptance criteria) lives in [IMPLEMENTATION_TASKS.csv](IMPLEMENTATION_TASKS.csv).
 
 ## Stage 1 — Existing System Stabilisation (P0)
-- [ ] MBBS-001 — Verify CI matrix (SQLite + Postgres 15) and Docker media volume persistence on staging host *GitHub Actions run 53118862547 passed all three jobs. Staging host verification remains open.*
+- [ ] MBBS-001 — Verify CI matrix (SQLite + Postgres 15) and Docker media volume persistence on staging host *Main CI run 53271401884 passed SQLite, PostgreSQL 15 and frontend checks. Staging media persistence still needs a witnessed test.*
 - [ ] MBBS-002 — Audit & clean/archive 9 legacy test fixture files in `media/course_resources/2026/12/` after owner sign-off
 - [x] MBBS-003 — Add automated offline reconnection & multi-account purge smoke test in CI
 - [x] MBBS-004 — Document baseline MEDVED regression snapshot (current tests, routes, DB schema) as rollback anchor
@@ -23,7 +23,7 @@
 - [x] MBBS-014 — Add database indexes for edition/subject/topic/core/level/domain filters and competency search
 
 ## Stage 4 — Curriculum Import System (P0)
-- [ ] MBBS-015 — Build idempotent `import_mbbs_curriculum` command reading validated 10-col JSON with `--dry-run` and SHA-256 checksum *Requires faculty disposition of errata under MBBS-006.*
+- [ ] MBBS-015 — Build idempotent `import_mbbs_curriculum` command reading validated 10-col JSON with `--dry-run` and SHA-256 checksum *PR #3 added CSV validation and synthetic-only writes. Official ingestion remains disabled pending faculty errata decisions under MBBS-006 and a verified import path.*
 - [ ] MBBS-016 — Support importing all 2,001 integration rows with duplicate-host guard (flag `IM6.13` without crashing)
 - [ ] MBBS-017 — Seed KUHS 2023 / Nursing 2021 / BPT 2024 / MLT 2024 metadata alongside CBME 2018 edition cleanly
 - [ ] MBBS-018 — Write unit tests for importer (idempotency, dry-run, malformed code normalization, rollback on bad row)
@@ -56,13 +56,13 @@
 - [ ] MBBS-037 — Build Virtual Microscopy Viewer for histology/pathology/microbiology slides (`frontend/microscopy.js`) *Synthetic microscopy comparison verified. Real slide review is pending.*
 - [ ] MBBS-038 — Build Interactive Metabolic Pathway SVG Explorer (`frontend/pathway.js`) *Synthetic pathway verified. Teaching content awaits review.*
 - [ ] MBBS-039 — Build WHO/IAP Growth Chart, Partograph, Audiogram & 2×2 Epi Calculator widgets (`frontend/calculators.js`) *d94cfd7 adds five editable calculation and plotting exercises, with browser and formula tests. WHO/IAP reference data, permission and faculty verification are pending.*
-- [ ] MBBS-040 — Evaluate & integrate verified HuBMAP female pelvic organs (ovary/placenta) alongside uterus GLB
+- [ ] MBBS-040 — Evaluate & integrate verified HuBMAP female pelvic organs (ovary/placenta) alongside uterus GLB *PR #2 added the reusable organ viewer, eligibility checks, asset validator and synthetic preview. Ovary and placenta studies remain unpublished pending asset and academic review.*
 
 ## Stage 9 — Assessment Integration (P1/P2)
 - [x] MBBS-041 — Extend `Question` model for 4/5-option MCQs, image attachments, hotspot JSON & M2M `Competency` tags
 - [x] MBBS-042 — Add `PracticeSet` / Quiz builder to drill by Subject, Topic, Competency, or `Core=Y` *3016385 adds a session countdown, stale submission handling and late formative feedback. 4476d08 removes the 200-item practice filter limit. No official grade changes.*
 - [x] MBBS-043 — Add `RubricCriterion` & `RubricSubmission` for prescription audits (`PH3.1–3.5`), `FM14.1` reports & AETCOM reflections *cb6ed7a adds versioned written assignments, criteria and final manual reviews in migration 0016. Verified authoring, feedback, privacy, stale forms, no self-review and no automatic grades or certification.*
-- [ ] MBBS-044 — Add OSCE/OSPE station practice mode (multi-part checklist + timing + debrief)
+- [ ] MBBS-044 — Add OSCE/OSPE station practice mode (multi-part checklist + timing + debrief) *PR #1 added timed formative OSCE/OSPE stations, self-assessment and separate faculty feedback. Teaching-asset acceptance and academic review remain open.*
 - [x] MBBS-045 — Ensure `Attempt` JSON snapshots remain immutable when questions/rubrics are edited
 
 ## Stage 10 — Student Progress Tracking (P1/P2)
