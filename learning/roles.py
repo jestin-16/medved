@@ -224,6 +224,16 @@ def user_can_access_next(user, next_url):
                     pk=pk, step__simulation__course__instructor=user
                 ).exists()
         return True
+    if name == "lesson_stations":
+        from .services.access import student_station_lessons_qs
+
+        return student_station_lessons_qs(user).filter(pk=match.kwargs.get("pk")).exists()
+    if name in {"station_attempt", "station_self_assess", "station_result"}:
+        from .services.access import student_station_attempts_qs
+
+        return student_station_attempts_qs(user).filter(
+            pk=match.kwargs.get("attempt_id")
+        ).exists()
     if name == "report":
         if not is_faculty_user(user):
             return False

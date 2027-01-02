@@ -24,9 +24,10 @@ from ..models import (
 )
 from ..roles import is_admin_user, is_faculty_user
 from ..services.access import (
-    accessible_lesson_or_404,
     faculty_lesson_or_404,
     is_enrolled_in_course,
+    owned_station_attempt_or_404,
+    student_station_lesson_or_404,
 )
 from ..services.stations import (
     StationConflictError,
@@ -732,10 +733,7 @@ def faculty_station_review(request, pk, station_id, attempt_id):
 
 
 def _student_lesson_or_404(user, pk):
-    lesson = accessible_lesson_or_404(user, pk)
-    if lesson.course.instructor_id == user.pk or not is_enrolled_in_course(user, lesson.course):
-        raise Http404
-    return lesson
+    return student_station_lesson_or_404(user, pk)
 
 
 def _attempt_timer_info(attempt, now):
@@ -862,21 +860,7 @@ def station_start(request, station_id):
 
 
 def _owned_attempt_or_404(user, attempt_id):
-    attempt = get_object_or_404(
-        StationAttempt.objects.select_related(
-            "station", "station__lesson", "station__lesson__course", "version"
-        ),
-        pk=attempt_id,
-        student=user,
-    )
-    # Re-check active enrolment on every read and write.
-    if (
-        not attempt.station.lesson.published
-        or attempt.station.lesson.course.instructor_id == user.pk
-        or not is_enrolled_in_course(user, attempt.station.lesson.course)
-    ):
-        raise Http404
-    return attempt
+    return owned_station_attempt_or_404(user, attempt_id)
 
 
 @never_cache

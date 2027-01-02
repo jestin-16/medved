@@ -831,8 +831,8 @@ class PracticalStationTests(TestCase):
         self.assertContains(res_old, "OLDEST_FEEDBACK_ON_PAGE_3")
 
         # Bounded query count check (constant regardless of history size)
-        with self.assertNumQueries(12):
-            # session, user, accessible_lesson/enrolment, published, active,
+        with self.assertNumQueries(11):
+            # session, user, lesson+enrolment, published, active,
             # unfinished count, unfinished items, history count, history page,
             # role_context (faculty_application, userprofile)
             self.client.get(f"{self.student_list_url}?page=1")
@@ -1309,3 +1309,165 @@ class PracticalStationTests(TestCase):
         )
         self.assertEqual(r_self.status_code, 200)
         self.assertEqual(r_self.resolver_match.url_name, "faculty_dashboard")
+
+    def test_learner_station_login_redirects_and_access_checks(self):
+        pw = "local-synthetic-test-only"
+        for u in (self.s1, self.s2, self.fac, self.outsider):
+            u.set_password(pw)
+            u.save(update_fields=["password"])
+
+        login_url = reverse("login")
+
+        def login_to(user, destination):
+            self.client.logout()
+            return self.client.post(
+                login_url,
+                {"username": user.username, "password": pw, "next": destination},
+                follow=True,
+            )
+
+        st_open = self._publish(self._create_draft({"title": "Open Synthetic Station"}))
+        v1 = st_open.published_version
+        run_active, _ = start_or_resume_station_attempt(self.s1, st_open)
+        run_finished, _ = start_or_resume_station_attempt(self.s1, self._publish(self._create_draft({"title": "Finished Synthetic Station"})))
+        run_finished, _ = finish_station_attempt(run_finished)
+        run_assessed, _ = start_or_resume_station_attempt(self.s1, self._publish(self._create_draft({"title": "Assessed Synthetic Station"})))
+        run_assessed, _ = finish_station_attempt(run_assessed)
+        self.client.force_login(self.s1)
+        self.client.post(
+            reverse("station_self_assess", args=[run_assessed.pk]),
+            {"item_item-1": "done", "item_item-2": "missed", "self_notes": "PRIVATE_S1_REFLECTION"},
+        )
+
+        # Also create an active run on a station that is later updated & closed (pinned v1)
+        st_closed = self._publish(self._create_draft({"title": "Pinned Closed V1"}))
+        closed_v1 = st_closed.published_version
+        run_closed_active, _ = start_or_resume_station_attempt(self.s1, st_closed)
+        self.client.force_login(self.fac)
+        edit_closed_url = reverse("faculty_station_edit", args=[self.lesson.pk, st_closed.pk])
+        self.client.post(
+            edit_closed_url,
+            {
+                **self.valid_payload,
+                "version_token": make_station_edit_token(st_closed, closed_v1),
+                "title": "Newer Closed V2",
+                "action": "save_publish",
+            },
+        )
+        st_closed.refresh_from_db()
+        self.client.post(
+            edit_closed_url,
+            {
+                "version_token": make_station_edit_token(st_closed, st_closed.published_version),
+                "action": "close",
+            },
+        )
+        self.client.logout()
+
+        lesson_url = f"{reverse('lesson_stations', args=[self.lesson.pk])}?page=1"
+        active_url = reverse("station_attempt", args=[run_active.pk])
+        finished_attempt_url = reverse("station_attempt", args=[run_finished.pk])
+        finished_sa_url = reverse("station_self_assess", args=[run_finished.pk])
+        assessed_sa_url = reverse("station_self_assess", args=[run_assessed.pk])
+        result_url = reverse("station_result", args=[run_assessed.pk])
+        closed_active_url = reverse("station_attempt", args=[run_closed_active.pk])
+
+        attempt_snapshot = list(
+            StationAttempt.objects.order_by("pk").values_list("pk", "status", "version_id")
+        )
+
+        # 1. Valid learner destinations preserved (lesson list with query, active run, closed pinned run, result)
+        r_lesson = login_to(self.s1, lesson_url)
+        self.assertEqual(r_lesson.status_code, 200)
+        self.assertEqual(r_lesson.resolver_match.url_name, "lesson_stations")
+        self.assertEqual(r_lesson.request["QUERY_STRING"], "page=1")
+
+        r_active = login_to(self.s1, active_url)
+        self.assertEqual(r_active.status_code, 200)
+        self.assertEqual(r_active.resolver_match.url_name, "station_attempt")
+
+        r_pinned = login_to(self.s1, closed_active_url)
+        self.assertEqual(r_pinned.status_code, 200)
+        self.assertEqual(r_pinned.resolver_match.url_name, "station_attempt")
+        self.assertContains(r_pinned, "Pinned Closed V1")
+        self.assertNotContains(r_pinned, "Newer Closed V2")
+
+        r_result = login_to(self.s1, result_url)
+        self.assertEqual(r_result.status_code, 200)
+        self.assertEqual(r_result.resolver_match.url_name, "station_result")
+
+        # Normal redirects between stages of an owned attempt are preserved
+        r_stage1 = login_to(self.s1, finished_attempt_url)
+        self.assertEqual(r_stage1.status_code, 200)
+        self.assertEqual(r_stage1.resolver_match.url_name, "station_self_assess")
+
+        r_stage2 = login_to(self.s1, assessed_sa_url)
+        self.assertEqual(r_stage2.status_code, 200)
+        self.assertEqual(r_stage2.resolver_match.url_name, "station_result")
+
+        # 2. Account switch: another enrolled learner cannot land on s1's attempt URLs (no leak, direct 404)
+        for target in (active_url, finished_sa_url, result_url):
+            self.assertFalse(user_can_access_next(self.s2, target))
+            r_switch = login_to(self.s2, target)
+            self.assertEqual(r_switch.status_code, 200)
+            self.assertEqual(r_switch.resolver_match.url_name, "student_dashboard")
+            self.assertNotContains(r_switch, "PRIVATE_S1_REFLECTION")
+            self.assertNotContains(r_switch, self.s1.username)
+            self.assertEqual(self.client.get(target).status_code, 404)
+
+        # 3. Assigned instructor excluded even if also listed in course.students
+        self.course.students.add(self.fac)
+        for target in (lesson_url, active_url):
+            self.assertFalse(user_can_access_next(self.fac, target))
+            r_fac = login_to(self.fac, target)
+            self.assertEqual(r_fac.status_code, 200)
+            self.assertEqual(r_fac.resolver_match.url_name, "faculty_dashboard")
+            self.assertEqual(self.client.get(target).status_code, 404)
+        self.course.students.remove(self.fac)
+
+        # 4. Missing records fall back cleanly and remain 404 directly
+        missing_lesson_url = reverse("lesson_stations", args=[999999])
+        missing_attempt_url = reverse("station_attempt", args=[999999])
+        for target in (missing_lesson_url, missing_attempt_url):
+            self.assertFalse(user_can_access_next(self.s1, target))
+            r_missing = login_to(self.s1, target)
+            self.assertEqual(r_missing.status_code, 200)
+            self.assertEqual(r_missing.resolver_match.url_name, "student_dashboard")
+            self.assertEqual(self.client.get(target).status_code, 404)
+
+        # 5. Unpublished lesson blocks landing and direct access even for enrolled owner
+        self.lesson.published = False
+        self.lesson.save(update_fields=["published"])
+        for target in (lesson_url, active_url, finished_sa_url, result_url):
+            self.assertFalse(user_can_access_next(self.s1, target))
+            r_unpub = login_to(self.s1, target)
+            self.assertEqual(r_unpub.status_code, 200)
+            self.assertEqual(r_unpub.resolver_match.url_name, "student_dashboard")
+            self.assertEqual(self.client.get(target).status_code, 404)
+        self.lesson.published = True
+        self.lesson.save(update_fields=["published"])
+
+        # 6. Removed enrolment blocks landing and direct access for former learner
+        self.course.students.remove(self.s1)
+        for target in (lesson_url, active_url, finished_sa_url, result_url):
+            self.assertFalse(user_can_access_next(self.s1, target))
+            r_former = login_to(self.s1, target)
+            self.assertEqual(r_former.status_code, 200)
+            self.assertEqual(r_former.resolver_match.url_name, "student_dashboard")
+            self.assertEqual(self.client.get(target).status_code, 404)
+
+        # 7. Non-enrolled outsider blocked
+        self.assertFalse(user_can_access_next(self.outsider, lesson_url))
+        r_out = login_to(self.outsider, lesson_url)
+        self.assertEqual(r_out.status_code, 200)
+        self.assertEqual(r_out.resolver_match.url_name, "student_dashboard")
+        self.assertEqual(self.client.get(lesson_url).status_code, 404)
+
+        # 8. Login and GET navigation never mutate attempts, progress, or reviews
+        self.assertEqual(
+            list(StationAttempt.objects.order_by("pk").values_list("pk", "status", "version_id")),
+            attempt_snapshot,
+        )
+        self.assertEqual(Attempt.objects.count(), 0)
+        self.assertEqual(LessonProgress.objects.count(), 0)
+        self.assertEqual(StationFacultyReview.objects.count(), 0)
