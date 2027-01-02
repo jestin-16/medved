@@ -1,4 +1,5 @@
 {% extends 'learning/dashboard_base.html' %}
+{% load static %}
 {% block title %}Competency bookmarks{% endblock %}
 {% block dash_content %}
 <div class="dash-header">
@@ -22,8 +23,8 @@
 <section class="dash-card">
   <h2>Saved competencies ({{ saved_page.paginator.count }})</h2>
   {% for row in rows %}
-    <div class="lesson-row">
-      <div>
+    <div class="lesson-row competency-row">
+      <div class="competency-row-body">
         <strong>{{ row.competency.edition.slug }}:{{ row.competency.code }}</strong> — {{ row.competency.wording|truncatechars:110 }}
         <div class="lesson-meta">
           <span class="pill">{{ row.competency.subject.code }}</span>
@@ -36,7 +37,7 @@
           {% if row.is_missed %}<span class="pill pill-revoked">Missed</span>{% endif %}
         </div>
       </div>
-      <form method="post" action="{% url 'competency_bookmark_toggle' row.competency.pk %}{% querystring %}">
+      <form class="competency-row-form" method="post" action="{% url 'competency_bookmark_toggle' row.competency.pk %}{% querystring %}">
         {% csrf_token %}
         <input type="hidden" name="action" value="remove">
         <button type="submit" class="button ghost">Remove</button>
@@ -46,9 +47,9 @@
     <p class="empty-note">{% if filter_missed %}No bookmarked competencies have missed assessment evidence yet.{% else %}No competency bookmarks saved yet.{% endif %}</p>
   {% endfor %}
   {% if saved_page.has_other_pages %}
-    <nav class="card-actions" aria-label="Saved pages">
+    <nav class="pager-nav pager-nav--bottom" aria-label="Saved pages">
       {% if saved_page.has_previous %}<a href="{% querystring saved_page=saved_page.previous_page_number %}">Previous</a>{% endif %}
-      Page {{ saved_page.number }} of {{ saved_page.paginator.num_pages }}
+      <span>Page {{ saved_page.number }} of {{ saved_page.paginator.num_pages }}</span>
       {% if saved_page.has_next %}<a href="{% querystring saved_page=saved_page.next_page_number %}">Next</a>{% endif %}
     </nav>
   {% endif %}
@@ -56,12 +57,18 @@
 
 <section class="dash-card" style="margin-top:18px">
   <h2>Add a competency bookmark</h2>
-  {% include "learning/competency_search.html" with page=available_competencies %}
+  {% include "learning/competency_search.html" with page=available_competencies show_subject_filter=True %}
   <div class="lesson-list">
     {% for c in available_competencies %}
-      <div class="lesson-row">
-        <div><strong>{{ c.edition.slug }}:{{ c.code }}</strong> — {{ c.wording|truncatechars:100 }}</div>
-        <form method="post" action="{% url 'competency_bookmark_toggle' c.pk %}{% querystring %}">
+      <div class="lesson-row competency-row">
+        <div class="competency-row-body">
+          <strong>{{ c.edition.slug }}:{{ c.code }}</strong> — {{ c.wording|truncatechars:100 }}
+          <div class="lesson-meta">
+            <span class="pill">{{ c.subject.code }}</span>
+            <span class="muted-text">{{ c.edition.slug }} · {{ c.subject.name }}</span>
+          </div>
+        </div>
+        <form class="competency-row-form" method="post" action="{% url 'competency_bookmark_toggle' c.pk %}{% querystring %}">
           {% csrf_token %}
           <input type="hidden" name="action" value="save">
           <button type="submit" class="button secondary">Save</button>
@@ -71,5 +78,15 @@
       <p class="empty-note">No matching unsaved competencies.</p>
     {% endfor %}
   </div>
+  {% if available_competencies.has_other_pages %}
+    <nav class="pager-nav pager-nav--bottom" aria-label="Competency results bottom">
+      {% if available_competencies.has_previous %}<a href="{% querystring page=available_competencies.previous_page_number %}">Previous</a>{% endif %}
+      <span>Page {{ available_competencies.number }} of {{ available_competencies.paginator.num_pages }}</span>
+      {% if available_competencies.has_next %}<a href="{% querystring page=available_competencies.next_page_number %}">Next</a>{% endif %}
+    </nav>
+  {% endif %}
 </section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{% static 'learning/themed_select.js' %}?v=2" defer></script>
 {% endblock %}

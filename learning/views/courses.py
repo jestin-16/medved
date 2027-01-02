@@ -12,7 +12,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from ..forms import FacultyLessonForm
 from ..anatomy import BY_SAMPLE
 from ..atlas import resolve_bookmark
-from ..models import Attempt, Course, CurriculumLink, Lesson, LessonProgress
+from ..models import Attempt, Course, CurriculumLink, Lesson, LessonProgress, PracticalStation
 from ..roles import is_admin_user, is_faculty_user, safe_login_redirect_url
 from ..services.access import (
     accessible_lesson_or_404,
@@ -137,6 +137,13 @@ def lesson(request, pk):
             "has_assignment": (
                 enrolled and obj.published and obj.course.instructor_id != request.user.pk
                 and obj.rubrics.filter(Q(active=True) | Q(submissions__student=request.user)).exists()
+            ),
+            "has_stations": (
+                enrolled and obj.published and obj.course.instructor_id != request.user.pk
+                and obj.practical_stations.filter(
+                    Q(status=PracticalStation.STATUS_PUBLISHED, published_version__isnull=False)
+                    | Q(attempts__student=request.user)
+                ).exists()
             ),
             "study": study,
             "study_views": [resolve_bookmark(key) for key in study.unit.models] if study else [],

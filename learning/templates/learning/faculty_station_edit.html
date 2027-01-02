@@ -1,0 +1,172 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Edit station · {{ latest.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">{{ lesson.course.title }} · {{ latest.get_station_type_display }} · Latest v{{ latest.version_number }} (rev {{ station.edit_revision }})</div>
+    <h1>{{ latest.title }}</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button secondary" href="{% url 'faculty_station_preview' lesson.pk station.pk %}">Preview v{{ latest.version_number }}</a>
+    <a class="button ghost" href="{% url 'faculty_lesson_stations' lesson.pk %}">← All stations</a>
+  </div>
+</div>
+
+<div class="status-banner {% if station.status == 'published' %}status-approved{% elif station.status == 'closed' %}status-declined{% else %}status-pending{% endif %}">
+  <strong>Status: {{ station.get_status_display }}</strong>
+  {% if station.published_version %} · Live version for learners: v{{ station.published_version.version_number }} ({{ station.published_version.title }}, {{ station.published_version.duration_minutes }} min){% endif %}
+  {% if has_unpublished_draft %} · <strong>Unpublished draft v{{ latest.version_number }} saved</strong> (not yet live){% endif %}
+  {% if not lesson.published %} · Lesson is unpublished, so learners cannot access it yet.{% endif %}
+</div>
+
+{% if action_error %}
+  <div class="station-form-errors" role="alert"><strong>Action rejected:</strong> {{ action_error }}</div>
+{% endif %}
+
+{% if diagram_error and action_error != diagram_error %}
+  <div class="station-form-errors" role="alert"><strong>Stored diagram unavailable:</strong> {{ diagram_error }}</div>
+{% endif %}
+
+{% if conflict_info %}
+  <div class="station-conflict-banner" role="alert">
+    <strong>Edit conflict — nothing was overwritten.</strong>
+    <p>{{ conflict_info.message }}</p>
+    <div class="station-conflict-compare">
+      <div>
+        <div class="kicker">Your submitted form</div>
+        {% if conflict_info.submitted_title %}<p><strong>Title:</strong> {{ conflict_info.submitted_title }}</p>{% endif %}
+        <p class="muted-text">Edit token sent: {% if conflict_info.submitted_token %}<code>{{ conflict_info.submitted_token }}</code>{% else %}<em>none</em>{% endif %}</p>
+      </div>
+      <div>
+        <div class="kicker">Current saved state</div>
+        <p><strong>Title:</strong> {{ conflict_info.current_version.title }} (v{{ conflict_info.current_version.version_number }}, rev {{ conflict_info.current_station.edit_revision }})</p>
+        <p class="muted-text">
+          Status: {{ conflict_info.current_station.get_status_display }} ·
+          {{ conflict_info.current_version.duration_minutes }} min ·
+          {{ conflict_info.current_version.checklist_items|length }} checklist item{{ conflict_info.current_version.checklist_items|length|pluralize }} ·
+          Updated {{ conflict_info.current_station.updated|date:"j M Y, H:i" }}
+        </p>
+      </div>
+    </div>
+    <div class="card-actions">
+      <a class="button secondary" href="{% url 'faculty_station_edit' lesson.pk station.pk %}">Reload latest version</a>
+      <a class="button ghost" href="{% url 'faculty_station_preview' lesson.pk station.pk %}">Preview current v{{ conflict_info.current_version.version_number }}</a>
+    </div>
+  </div>
+{% endif %}
+
+{% if not conflict_info %}
+<div class="card-actions" style="margin:12px 0 18px">
+  {% if station.status != 'published' or has_unpublished_draft %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="version_token" value="{{ edit_token }}">
+      <button type="submit" name="action" value="publish">Publish v{{ latest.version_number }} to course</button>
+    </form>
+  {% endif %}
+  {% if station.status == 'published' %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="version_token" value="{{ edit_token }}">
+      <button type="submit" name="action" value="close" class="button ghost">Close station</button>
+    </form>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="dash-grid-2">
+  <section class="dash-card form-card">
+    <h2>Edit station</h2>
+    <p class="muted-text">Saving changes after publication or student runs creates a new version so past attempts, in-progress runs, debriefs, and checklists remain unchanged.</p>
+    {% if latest.diagram_image %}
+      {% if diagram_error %}
+        <div class="station-form-errors" role="alert">
+          <strong>Diagram cannot be loaded.</strong> Choose a replacement course diagram below, or uncheck <em>Keep current diagram</em> and save to switch to a text-only station.
+        </div>
+      {% else %}
+        <p>
+          <strong>Current diagram (v{{ latest.version_number }}):</strong><br>
+          <img src="{% url 'station_version_image' latest.pk %}" alt="{{ latest.diagram_alt }}" class="station-diagram station-diagram-sm" style="margin-top:6px">
+        </p>
+      {% endif %}
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {% include 'learning/includes/station_form.html' %}
+      <div class="card-actions">
+        <button type="submit" name="action" value="save">Save {% if station.status != 'draft' or station.published_version %}new version{% else %}draft{% endif %}</button>
+        <button type="submit" name="action" value="save_publish" class="button secondary">Save &amp; publish</button>
+      </div>
+    </form>
+  </section>
+
+  <div>
+    <section class="dash-card" style="margin-bottom:16px">
+      <h2>Learner runs ({{ attempts_page.paginator.count }})</h2>
+      {% for att in attempts_page %}
+        <div class="question-item">
+          <div class="card-kicker">
+            {{ att.student.get_username }} · v{{ att.version.version_number }}
+            <span class="pill {% if att.status == 'self_assessed' %}pill-completed{% else %}pill-pending{% endif %}">{{ att.get_status_display }}</span>
+            {% if att.is_late %}<span class="pill pill-revoked">Late practice</span>{% endif %}
+          </div>
+          <p class="muted-text">Started {{ att.started_at|date:"j M Y, H:i" }}{% if att.elapsed_seconds != None %} · Elapsed {{ att.elapsed_seconds }}s{% endif %}</p>
+          {% if att.status != 'in_progress' %}
+            <a class="button secondary" href="{% url 'faculty_station_review' lesson.pk station.pk att.pk %}">
+              {% if att.faculty_review %}View faculty review{% else %}Add faculty checklist review{% endif %}
+            </a>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="empty-note">No learner runs yet.</p>
+      {% endfor %}
+      {% if attempts_page.paginator.num_pages > 1 %}
+        <nav class="station-pagination" aria-label="Learner runs pages">
+          <span class="muted-text">Page {{ attempts_page.number }} of {{ attempts_page.paginator.num_pages }}</span>
+          <div class="card-actions">
+            {% if attempts_page.has_previous %}
+              <a class="button ghost" href="?page={{ attempts_page.previous_page_number }}&amp;ver_page={{ versions_page.number }}">← Previous</a>
+            {% endif %}
+            {% if attempts_page.has_next %}
+              <a class="button ghost" href="?page={{ attempts_page.next_page_number }}&amp;ver_page={{ versions_page.number }}">Next →</a>
+            {% endif %}
+          </div>
+        </nav>
+      {% endif %}
+    </section>
+
+    <section class="dash-card">
+      <h2>Version history ({{ versions_page.paginator.count }})</h2>
+      <ul class="station-summary-list">
+        {% for v in versions_page %}
+          <li>
+            <strong>v{{ v.version_number }}</strong>
+            {% if station.status == 'published' and station.published_version_id == v.pk %}
+              <span class="pill pill-completed">Live</span>
+            {% elif forloop.first and versions_page.number == 1 and has_unpublished_draft %}
+              <span class="pill pill-pending">Unpublished draft</span>
+            {% endif %}
+            — {{ v.title }} ({{ v.duration_minutes }} min, {{ v.checklist_items|length }} item{{ v.checklist_items|length|pluralize }})
+            <a href="{% url 'faculty_station_preview' lesson.pk station.pk %}?version={{ v.pk }}">Preview</a>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if versions_page.paginator.num_pages > 1 %}
+        <nav class="station-pagination" aria-label="Station version history pages">
+          <span class="muted-text">Page {{ versions_page.number }} of {{ versions_page.paginator.num_pages }}</span>
+          <div class="card-actions">
+            {% if versions_page.has_previous %}
+              <a class="button ghost" href="?page={{ attempts_page.number }}&amp;ver_page={{ versions_page.previous_page_number }}">← Newer</a>
+            {% endif %}
+            {% if versions_page.has_next %}
+              <a class="button ghost" href="?page={{ attempts_page.number }}&amp;ver_page={{ versions_page.next_page_number }}">Older →</a>
+            {% endif %}
+          </div>
+        </nav>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

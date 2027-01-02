@@ -15,7 +15,6 @@ from .models import (
     Course,
     Lesson,
     PracticeRun,
-    Question,
     Simulation,
 )
 from .views.accounts import (
@@ -34,198 +33,17 @@ def home(request):
     if "model" in request.GET:
         return redirect(f"{reverse('atlas')}?{request.GET.urlencode()}")
 
-    courses = Course.objects.only("title")
-    foundations = (
-        courses.filter(title="3D anatomy foundations").first()
-        or courses.filter(open_enrolment=True).first()
-    )
-    sample = Lesson.objects.filter(public_sample=True, published=True).only("title").first()
-
-    counts = atlas_counts()
-    sys_totals = counts["by_system"]
-    body_systems = [
-        {
-            "key": "brain",
-            "atlas_model": "brain",
-            "name": "Nervous",
-            "description": "Find the cerebellum and brainstem beneath the folds of the cerebral cortex.",
-            "parts": sys_totals.get("nervous", 0),
-            "image": "learning/thumbs/brain.webp",
-            "sub_links": [("brain", "Brain")],
-        },
-        {
-            "key": "heart",
-            "atlas_model": "heart",
-            "name": "Cardiovascular",
-            "description": "Inspect the four cardiac chambers, aortic arch, pulmonary trunk, and major systemic vessels.",
-            "parts": sys_totals.get("cardiac", 0)
-            + sys_totals.get("arterial", 0)
-            + sys_totals.get("venous", 0),
-            "image": "learning/thumbs/heart.webp",
-            "sub_links": [("heart", "Heart"), ("aorta", "Aorta")],
-        },
-        {
-            "key": "skeletal",
-            "atlas_model": "skull",
-            "name": "Skeletal",
-            "description": "Study cranial bones, thoracic cage, vertebral column, pelvis, and limb articulations.",
-            "parts": sys_totals.get("skeletal", 0),
-            "image": "learning/thumbs/skull.webp",
-            "sub_links": [
-                ("skull", "Skull"),
-                ("ribs", "Rib cage"),
-                ("spine", "Spine"),
-                ("pelvis", "Pelvis"),
-                ("hand", "Hand"),
-                ("femur", "Femur"),
-            ],
-        },
-        {
-            "key": "lungs",
-            "atlas_model": "lungs",
-            "name": "Respiratory",
-            "description": "Trace the trachea into main and segmental bronchi alongside pulmonary vasculature.",
-            "parts": sys_totals.get("respiratory", 0),
-            "image": "learning/thumbs/lungs.webp",
-            "sub_links": [("lungs", "Pulmonary tree")],
-        },
-        {
-            "key": "stomach",
-            "atlas_model": "stomach",
-            "name": "Digestive",
-            "description": "Examine the stomach curvatures, pancreatic head and tail, and internal hepatic segments.",
-            "parts": sys_totals.get("digestive", 0),
-            "image": "learning/thumbs/stomach.webp",
-            "sub_links": [
-                ("stomach", "Stomach"),
-                ("liver", "Liver"),
-                ("pancreas", "Pancreas"),
-            ],
-        },
-        {
-            "key": "muscular",
-            "atlas_model": "muscular",
-            "name": "Muscular",
-            "description": "Review superficial and deep skeletal muscle groups mapped across the trunk and limbs.",
-            "parts": sys_totals.get("muscular", 0),
-            "image": "learning/thumbs/muscular.webp",
-            "sub_links": [("muscular", "Muscles")],
-        },
-    ]
-
-    extra_systems = [
-        ("kidneys", "Urinary", "Kidneys", sys_totals.get("urinary", 0)),
-        ("eye", "Sensory", "Left eye", sys_totals.get("sensory", 0)),
-        ("spleen", "Lymphatic", "Spleen", sys_totals.get("lymphatic", 0)),
-    ]
-
-    simulations = Simulation.objects.filter(published=True, is_archived=False)
-    platform_stats = {
-        "lessons": Lesson.objects.filter(published=True).count(),
-        "courses": courses.count(),
-        "simulations": simulations.count(),
-    }
-    sample_simulation = (
-        simulations.filter(public_sample=True).only("title").order_by("pk").first()
-    )
-
-    # Public-sample MCQs for the interactive preview (never leak private-course questions)
-    sample_mcq_qs = list(
-        Question.objects.filter(
-            lesson__published=True,
-            lesson__public_sample=True,
-            question_type=Question.TYPE_MCQ,
-        )
-        .select_related("lesson")
-        .order_by("pk")[:3]
-    )
-    sample_quiz = [
-        {
-            "id": q.pk,
-            "topic": q.lesson.title,
-            "objective": q.objective,
-            "prompt": q.prompt,
-            "choices": [
-                {"key": "A", "label": q.option_a},
-                {"key": "B", "label": q.option_b},
-                {"key": "C", "label": q.option_c},
-            ],
-            "correct": q.correct,
-            "explanation": q.explanation,
-            "plane": (
-                "transverse"
-                if "transverse" in q.objective.lower()
-                or "upper and lower" in q.prompt.lower()
-                else "sagittal"
-                if "sagittal" in q.objective.lower()
-                or "left and right" in q.prompt.lower()
-                else "frontal"
-                if "frontal" in q.objective.lower()
-                or "front and back" in q.prompt.lower()
-                else ""
-            ),
-        }
-        for q in sample_mcq_qs
-    ]
-    if not sample_quiz:
-        sample_quiz = [
-            {
-                "id": 0,
-                "topic": "Heart",
-                "objective": "Identify the primary systemic outflow vessel",
-                "prompt": "Which great vessel carries oxygenated blood from the left ventricle into systemic circulation?",
-                "choices": [
-                    {"key": "A", "label": "Pulmonary trunk"},
-                    {"key": "B", "label": "Aorta"},
-                    {"key": "C", "label": "Superior vena cava"},
-                ],
-                "correct": "B",
-                "explanation": "The aorta rises from the left ventricle, arches superiorly, and descends through the thorax and abdomen to supply the systemic circulation.",
-                "plane": "",
-            },
-            {
-                "id": 1,
-                "topic": "Skull",
-                "objective": "Recognise cranial and facial bones",
-                "prompt": "Which skull bone is movable and forms the lower jaw?",
-                "choices": [
-                    {"key": "A", "label": "Mandible"},
-                    {"key": "B", "label": "Frontal bone"},
-                    {"key": "C", "label": "Parietal bone"},
-                ],
-                "correct": "A",
-                "explanation": "The mandible is the only movable bone of the skull, forming the framework of the lower jaw.",
-                "plane": "",
-            },
-            {
-                "id": 2,
-                "topic": "Brain",
-                "objective": "Locate posterior cranial fossa structures",
-                "prompt": "Which region sits beneath the cerebral hemispheres at the back of the brain?",
-                "choices": [
-                    {"key": "A", "label": "Frontal gyrus"},
-                    {"key": "B", "label": "Cerebellum"},
-                    {"key": "C", "label": "Parietal lobule"},
-                ],
-                "correct": "B",
-                "explanation": "The cerebellum lies posteriorly beneath the cerebral hemispheres and helps coordinate movement and balance.",
-                "plane": "",
-            },
-        ]
-
     return render(
         request,
         "learning/home.html",
         {
-            "counts": counts,
-            "foundations": foundations,
-            "sample": sample,
+            "counts": atlas_counts(),
             "topic_count": len(TOPICS),
-            "body_systems": body_systems,
-            "extra_systems": extra_systems,
-            "platform_stats": platform_stats,
-            "sample_simulation": sample_simulation,
-            "sample_quiz": sample_quiz,
+            "models": [
+                ("brain", TOPICS["brain"]["title"], "Rotate the brain to find the cerebellum."),
+                ("heart", TOPICS["heart"]["title"], "Trace the arch of the aorta above the heart."),
+                ("skull", TOPICS["skull"]["title"], "Find the large opening at the base of the skull."),
+            ],
         },
     )
 

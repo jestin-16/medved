@@ -8,6 +8,7 @@ from django.views.decorators.http import require_http_methods
 
 from ..curriculum import PERIOD_CHOICES, PERIODS
 from ..models import CurriculumLink
+from ..organs import UTERUS_STUDY, get_eligible_organ_studies, get_organ_study
 from ..roles import is_faculty_user
 from ..services.curriculum import owned_links, owned_materials
 
@@ -91,41 +92,28 @@ def coverage(request):
 
 
 # Geometry labels are public. Unreviewed explanations stay server-side for faculty.
-STRUCTURES = (
-    ("Body", "VH_F_body_of_uterus", "UBERON:0009853"),
-    ("Fundus", "VH_F_fundus_of_uterus", "FMA:17561"),
-    ("Cervix", "VH_F_cervix", "UBERON:0000002"),
+STRUCTURES = tuple(
+    (s.name, s.node_name, s.ontology_id) for s in UTERUS_STUDY.structures
 )
-DRAFT_NOTES = {
-    "Body": (
-        "The body is the main portion below the fundus. Its cavity is lined by endometrium, where implantation can occur. The lower segment narrows towards the cervix.",
-        "Isolate the body. Restore the other regions and follow its lower outline towards the cervix.",
-        "Which lining is associated with implantation?",
-        "The endometrium lines the uterine cavity. The outer surface model does not show its microscopic layers.",
-    ),
-    "Fundus": (
-        "The fundus is the rounded region above the openings of the uterine tubes. Its muscular wall participates in uterine contractions.",
-        "Rotate the highlighted cap into profile. Compare its curve with the broad body beneath it.",
-        "Which landmark separates the fundus from the rest of the body?",
-        "The level at which the uterine tubes enter the uterus marks the lower limit of the fundus.",
-    ),
-    "Cervix": (
-        "The cervix is the narrow lower region below the uterine body. Its canal connects the uterine cavity and vagina. Cervical mucus helps form a protective barrier.",
-        "Isolate the cervix and rotate it. Return to the whole organ and follow the narrowing from the body.",
-        "Which end of the cervical canal faces the uterine cavity?",
-        "The internal os faces the uterine cavity. The external os opens towards the vagina.",
-    ),
-}
+DRAFT_NOTES = UTERUS_STUDY.faculty_notes
 
 
 @require_http_methods(["GET", "HEAD"])
-def organ_study(request):
+def organ_study(request, slug="uterus"):
+    study = get_organ_study(slug)
+    if study is None:
+        raise Http404
     faculty = is_faculty_user(request.user)
+    eligible_studies = get_eligible_organ_studies()
+    notes = study.faculty_notes if faculty else {}
     return render(
         request,
         "learning/organ_study.html",
         {
-            "structures": STRUCTURES,
-            "notes": DRAFT_NOTES if faculty else {},
+            "study": study,
+            "structures": [(s.name, s.node_name, s.ontology_id) for s in study.structures],
+            "notes": notes,
+            "viewer_config": study.to_viewer_config(),
+            "eligible_studies": eligible_studies if len(eligible_studies) > 1 else [],
         },
     )

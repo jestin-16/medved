@@ -138,10 +138,68 @@ open(r"${PNG_PATH}", "wb").write(png)
 
   browser = await launchChromium({ width: 1440, height: 900 });
 
+  async function checkHome(signedIn) {
+    for (const width of [320, 390, 768, 881, 1040, 1440]) {
+      await browser.setViewport(width, 900);
+      const layout = await browser.evalJs(`(() => {
+        const controls = document.querySelectorAll(".site-header a, .site-header button, main a, main input, summary, footer a");
+        const header = document.querySelector(".site-header").getBoundingClientRect();
+        const links = [...document.querySelectorAll(".hv-nav a")];
+        const toggle = document.querySelector(".hv-hand input");
+        const labels = document.querySelectorAll(".hv-diagram span");
+        const visibleLabels = () => Array.from(labels).filter(label => getComputedStyle(label).visibility === "visible").length;
+        const labelCounts = [visibleLabels()];
+        toggle.click();
+        labelCounts.push(visibleLabels());
+        toggle.click();
+        labelCounts.push(visibleLabels());
+        return {
+          sections: links.map(link => link.hash),
+          inHeader: links.every(link => link.getBoundingClientRect().bottom <= header.bottom + 1),
+          labelCounts,
+          hand: document.querySelector(".hv-hand a").search,
+          fits: Array.from(controls).every(control => {
+            const rect = control.getBoundingClientRect();
+            return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth;
+          }),
+          hasMenu: !!document.querySelector("#primary-links, .nav-toggle"),
+          secondary: document.querySelector(".hv-hero-actions a:last-child").pathname,
+          models: Array.from(document.querySelectorAll(".hv-model"), a => a.search),
+        };
+      })()`);
+      assert.ok(layout.fits, `Homepage controls clipped at ${width}px (signed in: ${signedIn})`);
+      assert.equal(layout.hasMenu, false);
+      assert.deepEqual(layout.sections, ["#top", "#models", "#how-it-works", "#faq"]);
+      assert.ok(layout.inHeader, `Section navigation outside header at ${width}px`);
+      assert.deepEqual(layout.labelCounts, [2, 0, 2]);
+      assert.equal(layout.hand, "?model=hand");
+      assert.equal(layout.secondary, signedIn ? "/dashboard/" : "/library/");
+      assert.deepEqual(layout.models, ["?model=brain", "?model=heart", "?model=skull"]);
+      if (width === 320 || width === 1440) {
+        const active = await browser.evalJs(`(async () => {
+          const visited = [];
+          for (const link of document.querySelectorAll(".hv-nav a")) {
+            link.click();
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const heading = document.querySelector(link.hash + " h1, " + link.hash + " h2");
+            const top = heading.getBoundingClientRect().top;
+            if (top >= document.querySelector(".site-header").getBoundingClientRect().bottom && top < innerHeight) {
+              visited.push(document.querySelector(".hv-nav [aria-current=location]")?.hash);
+            }
+          }
+          document.querySelector(".hv-nav a").click();
+          return visited;
+        })()`);
+        assert.deepEqual(active, layout.sections);
+      }
+    }
+  }
+
   // 3. WP5 isolation: unrelated pages MUST NOT request new widget bundles
   for (const route of ["/", "/library/", "/atlas/"]) {
     browser.requests.length = 0;
     await browser.goto(`${BASE_URL}${route}`, 400);
+    if (route === "/") await checkHome(false);
     const bad = browser.requests.filter((u) =>
       /(spotter|charts|pathway|microscopy|calculators)\.bundle\.js/.test(u),
     );
@@ -201,6 +259,8 @@ open(r"${PNG_PATH}", "wb").write(png)
 
   // 5. WP3C: Account profile browser check with 0 editions
   await login("e2e_learner1", "synth-pass-not-real");
+  await browser.goto(`${BASE_URL}/`);
+  await checkHome(true);
   await browser.goto(`${BASE_URL}/account/`, 400);
   const zeroEdOpts = await browser.evalJs(
     `document.querySelectorAll('select[name="curriculum_edition"] option').length`,
@@ -236,7 +296,7 @@ print("COMP_JSON=" + json.dumps({"ed1": ed1.pk, "ed2": ed2.pk, "ph1": ph1.pk, "p
     document.querySelector('input[name="full_name"]').value = 'Synthetic Learner One';
     document.querySelector('select[name="curriculum_edition"]').value = '${COMP.ed1}';
     document.querySelector('select[name="current_phase"]').value = '${COMP.ph2}';
-    document.querySelector('form[method="post"] button[type="submit"], main form button').click();
+    document.querySelector('main form[method="post"] button[type="submit"]').click();
   })()`);
   await new Promise((r) => setTimeout(r, 600));
   const errText = await browser.evalJs(`document.body.innerText`);

@@ -206,6 +206,8 @@ class ProfileForm(forms.Form):
         self.fields["current_phase"].queryset = ProfessionalPhase.objects.select_related(
             "edition"
         ).order_by("edition__slug", "ordinal", "pk")
+        for fname in ("study_period", "curriculum_edition", "current_phase"):
+            self.fields[fname].widget.attrs["data-themed-select"] = "1"
 
     def clean(self):
         cleaned = super().clean()

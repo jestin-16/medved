@@ -10,19 +10,19 @@
   <a class="button" href="{% url 'atlas' %}"><i style="--i:url(/static/learning/icons/box.svg)"></i>Open 3D Atlas</a>
 </div>
 
-<p class="card-actions">
-  {% if study_period %}<a href="{% url 'kerala_stage' study_period.slug study_period.number %}">{{ study_period.label }} →</a>
-  {% else %}<a href="{% url 'kerala_map' %}">Kerala curriculum map →</a>{% endif %}
-  <a class="source" href="{% url 'account_profile' %}#id_study_period">{% if study_period %}Change{% else %}Choose{% endif %} study period</a>
-  <a class="source" href="{% url 'practice_sets' %}">Practice sets</a>
-  <a class="source" href="{% url 'competency_bookmarks' %}">Competency bookmarks{% if competency_bookmark_count %} ({{ competency_bookmark_count }}){% endif %}</a>
-  {% if due_revision_cards %}<a class="source" href="{% url 'revision_queue' %}"><strong>Revision due ({{ due_revision_cards|length }}) →</strong></a>{% endif %}
-</p>
+<div class="card-actions dash-quick-actions" role="navigation" aria-label="Study shortcuts">
+  {% if study_period %}<a class="button secondary" href="{% url 'kerala_stage' study_period.slug study_period.number %}">{{ study_period.label }} →</a>
+  {% else %}<a class="button secondary" href="{% url 'kerala_map' %}">Kerala curriculum map →</a>{% endif %}
+  <a class="button ghost" href="{% url 'account_profile' %}#id_study_period">{% if study_period %}Change{% else %}Choose{% endif %} study period</a>
+  <a class="button ghost" href="{% url 'practice_sets' %}">Practice sets</a>
+  <a class="button ghost" href="{% url 'competency_bookmarks' %}">Competency bookmarks{% if competency_bookmark_count %} ({{ competency_bookmark_count }}){% endif %}</a>
+  {% if due_revision_count %}<a class="button secondary" href="{% url 'revision_queue' %}">Revision due ({{ due_revision_count }}) →</a>{% endif %}
+</div>
 
-{% if due_revision_cards %}
+{% if due_revision_count %}
   <section class="dash-card" aria-labelledby="revision-due-heading">
     <div class="section-row">
-      <h2 id="revision-due-heading">Revision queue ({{ due_revision_cards|length }} due)</h2>
+      <h2 id="revision-due-heading">Revision queue ({{ due_revision_count }} due)</h2>
       <a href="{% url 'revision_queue' %}">Start review →</a>
     </div>
     <p class="section-note">Questions due for spaced-repetition practice based on missed quiz attempts.</p>
@@ -57,6 +57,47 @@
     </div>
   {% endif %}
 </section>
+
+{% if station_summary.total %}
+<section class="dash-card" aria-labelledby="practical-stations-heading">
+  <div class="section-row">
+    <div>
+      <h2 id="practical-stations-heading">Practical stations</h2>
+      <p class="section-note">Formative OSCE/OSPE practice runs, unfinished checklists, and recent faculty feedback.</p>
+    </div>
+    <a href="{% url 'student_stations_list' %}">View all ({{ station_summary.total }}) →</a>
+  </div>
+  <div class="lesson-list">
+    {% for item in station_summary.items %}
+      <div class="lesson-row">
+        <div>
+          <strong class="lesson-title">{{ item.version.title }}</strong>
+          <div class="lesson-meta">
+            <span>{{ item.lesson.title }} · {{ item.course.title }}</span>
+            <span class="pill">v{{ item.version.version_number }} · {{ item.version.get_station_type_display }}</span>
+            {% if item.kind == 'active' %}
+              <span class="pill {% if item.is_overdue %}pill-revoked{% else %}pill-pending{% endif %}">{% if item.station_closed %}Closed station · {% endif %}{{ item.timer_display }}</span>
+            {% elif item.kind == 'checklist' %}
+              <span class="pill pill-pending">{{ item.status_label }}</span>
+            {% else %}
+              <span class="pill pill-completed">Reviewed {{ item.reviewed_at|date:"j M" }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="lesson-row-actions">
+          {% if item.kind == 'active' %}
+            <a class="button" href="{% url 'station_attempt' item.attempt.pk %}">{{ item.action_label }} →</a>
+          {% elif item.kind == 'checklist' %}
+            <a class="button secondary" href="{% url 'station_self_assess' item.attempt.pk %}">{{ item.action_label }} →</a>
+          {% else %}
+            <a class="button ghost" href="{% url 'station_result' item.attempt.pk %}">{{ item.action_label }} →</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section class="dash-section" aria-labelledby="enrolled-heading">
   <div class="section-row">

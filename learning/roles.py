@@ -11,11 +11,13 @@ from .models import (
     CourseResource,
     FacultyApplication,
     Lesson,
+    PracticalStation,
     Question,
     RoleAuditEntry,
     Simulation,
     SimulationChoice,
     SimulationStep,
+    StationAttempt,
     UserProfile,
 )
 
@@ -117,6 +119,8 @@ def user_can_access_next(user, next_url):
     except Resolver404:
         return False
     name = match.url_name
+    if name in {"station_start", "station_finish"}:
+        return False
     if name in {
         "admin_dashboard",
         "admin_application_decide",
@@ -137,6 +141,11 @@ def user_can_access_next(user, next_url):
         "faculty_lesson_questions",
         "faculty_lesson_rubric",
         "faculty_lesson_review",
+        "faculty_lesson_stations",
+        "faculty_station_reviews_queue",
+        "faculty_station_edit",
+        "faculty_station_preview",
+        "faculty_station_review",
         "faculty_question_edit",
         "faculty_question_delete",
         "faculty_resources",
@@ -155,9 +164,33 @@ def user_can_access_next(user, next_url):
     }:
         if not is_faculty_user(user):
             return False
+        if name == "faculty_station_review":
+            pk = match.kwargs.get("pk")
+            station_id = match.kwargs.get("station_id")
+            attempt_id = match.kwargs.get("attempt_id")
+            qs = StationAttempt.objects.filter(
+                pk=attempt_id,
+                station_id=station_id,
+                station__lesson_id=pk,
+            ).exclude(student=user)
+            if not is_admin_user(user):
+                qs = qs.filter(station__lesson__course__instructor=user)
+            return qs.exists()
         if "pk" in match.kwargs and not is_admin_user(user):
             pk = match.kwargs["pk"]
-            if name in {"faculty_lesson_edit", "faculty_lesson_questions", "faculty_lesson_rubric", "faculty_lesson_review"}:
+            if name in {"faculty_station_edit", "faculty_station_preview"}:
+                return PracticalStation.objects.filter(
+                    pk=match.kwargs.get("station_id"),
+                    lesson_id=pk,
+                    lesson__course__instructor=user,
+                ).exists()
+            if name in {
+                "faculty_lesson_edit",
+                "faculty_lesson_questions",
+                "faculty_lesson_rubric",
+                "faculty_lesson_review",
+                "faculty_lesson_stations",
+            }:
                 return Lesson.objects.filter(pk=pk, course__instructor=user).exists()
             if name in {"faculty_question_edit", "faculty_question_delete"}:
                 return Question.objects.filter(
@@ -191,6 +224,16 @@ def user_can_access_next(user, next_url):
                     pk=pk, step__simulation__course__instructor=user
                 ).exists()
         return True
+    if name == "lesson_stations":
+        from .services.access import student_station_lessons_qs
+
+        return student_station_lessons_qs(user).filter(pk=match.kwargs.get("pk")).exists()
+    if name in {"station_attempt", "station_self_assess", "station_result"}:
+        from .services.access import student_station_attempts_qs
+
+        return student_station_attempts_qs(user).filter(
+            pk=match.kwargs.get("attempt_id")
+        ).exists()
     if name == "report":
         if not is_faculty_user(user):
             return False

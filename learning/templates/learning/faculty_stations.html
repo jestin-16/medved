@@ -1,0 +1,60 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Practical stations · {{ lesson.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">{{ lesson.course.title }} · OSCE / OSPE practice authoring</div>
+    <h1>Practical stations</h1>
+  </div>
+  <div class="card-actions">
+    <a class="button ghost" href="{% url 'faculty_lesson_questions' lesson.pk %}">← Back to questions</a>
+  </div>
+</div>
+
+<p class="section-note">Formative OSCE and OSPE stations are strictly separate from graded quizzes, lesson completion, and supervised clinical sign-offs. Use fictional diagrams and non-patient tasks only.</p>
+
+<div class="dash-grid-2">
+  <section class="dash-card">
+    <h2>Stations ({{ station_rows|length }})</h2>
+    {% for row in station_rows %}
+      <div class="question-item">
+        <div class="card-kicker">
+          {% if row.has_unpublished_draft %}
+            {{ row.station.published_version.get_station_type_display }} · Live: v{{ row.station.published_version.version_number }} · Draft: v{{ row.latest.version_number }}
+          {% elif row.latest %}
+            {{ row.latest.get_station_type_display }} · v{{ row.latest.version_number }} · {{ row.latest.duration_minutes }} min
+          {% endif %}
+          <span class="pill {% if row.station.status == 'published' %}pill-completed{% elif row.station.status == 'closed' %}pill-revoked{% else %}pill-pending{% endif %}">
+            {{ row.station.get_status_display }}
+          </span>
+        </div>
+        <h3>{% if row.latest %}{{ row.latest.title }}{% else %}Station {{ row.station.pk }}{% endif %}</h3>
+        {% if row.has_unpublished_draft %}
+          <p class="muted-text">Learners currently see live v{{ row.station.published_version.version_number }} ({{ row.station.published_version.title }}, {{ row.station.published_version.duration_minutes }} min).</p>
+        {% endif %}
+        <p class="muted-text">{{ row.attempt_count }} learner run{{ row.attempt_count|pluralize }}</p>
+        <div class="card-actions">
+          <a class="button secondary" href="{% url 'faculty_station_edit' lesson.pk row.station.pk %}">Edit &amp; manage</a>
+          <a class="button ghost" href="{% url 'faculty_station_preview' lesson.pk row.station.pk %}">Preview{% if row.has_unpublished_draft %} draft{% endif %}</a>
+        </div>
+      </div>
+    {% empty %}
+      <p class="empty-note">No practical stations yet. Create a draft station using the form.</p>
+    {% endfor %}
+  </section>
+
+  <section class="dash-card form-card">
+    <h2>Create draft station</h2>
+    {% if not lesson.published %}
+      <p class="muted-text">Learners will see published stations once this lesson is published.</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {% include 'learning/includes/station_form.html' %}
+      <button type="submit">Save draft station</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

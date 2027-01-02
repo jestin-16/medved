@@ -20,14 +20,17 @@ async function waitForJson(url, timeoutMs = 15000) {
   throw new Error(`Timed out waiting for Chromium CDP endpoint at ${url}`);
 }
 
-export async function launchChromium({ port = 0, width = 1440, height = 900 } = {}) {
+export async function launchChromium({ port = 0, width = 1440, height = 900, enableWebGL = false } = {}) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "medved-cdp-"));
   const chosenPort = port || 9222 + Math.floor(Math.random() * 500);
+  const glFlags = enableWebGL
+    ? ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+    : ["--disable-gpu"];
   const proc = spawn(
     CHROME_BIN,
     [
       "--headless=new",
-      "--disable-gpu",
+      ...glFlags,
       "--no-sandbox",
       "--disable-dev-shm-usage",
       "--disable-background-networking",

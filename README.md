@@ -19,7 +19,7 @@ uv pip install -r requirements.txt
 
 The bundled JS, fonts, icons and model files are ready to serve. The viewer needs a modern browser with WebGL 2 and gzip stream support. The 16 study views include static previews for browsers without WebGL. The local server must stay running.
 
-- Open [MEDVED Home](http://127.0.0.1:8000/) for the public overview, body system links to the 3D atlas, featured course, sample lesson and account entry points. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
+- Open [MEDVED Home](http://127.0.0.1:8000/) for three short atlas challenges and a study guide with a hand diagram. Hide the labels to practise recall, then open the hand in 3D. The full navigation is available inside the app. Legacy `/?model=<key>` links redirect to `/atlas/?model=<key>`.
 - Open the [Kerala curriculum map](http://127.0.0.1:8000/library/kerala/) to browse selected KUHS programmes. B.Sc. Nursing Semester 1 includes ten ANAT 105 practice lessons with guided 3D exploration and 30 questions. Sign in and enrol to save progress. These independent samples await faculty review. See the [sources, study periods and upgrade notes](docs/KERALA_CURRICULUM.md).
 - Open [3D Atlas](http://127.0.0.1:8000/atlas/). Press `/` to search names, FMA concepts or FJ mesh IDs. Drag to orbit, right-drag to pan, and scroll or pinch to zoom. Use the camera menu for standard directions. Select a mesh or label to inspect it, or choose a row in Parts to isolate it.
 - Open [Full body](http://127.0.0.1:8000/atlas/?model=body) in Systems to combine layers. The initial combination shows the skeleton, heart, arteries and veins. Tick other layers to add them. Each group downloads on demand. A bookmark preserves the model or system, excluding temporary camera and layer changes.
@@ -144,9 +144,17 @@ docker compose exec -T web tar -xzf - -C /app < medved_media_backup.tar.gz
 
 Start new application branches from the latest `origin/main`. The [public planning branch](https://github.com/jestin-16/medved/tree/mbbs-implementation-planning-public/docs/mbbs-implementation) contains the roadmap and task tracker. A standard checkout can run the app and its tests without the local curriculum sources.
 
-When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0017 add the catalogue, competency links, profile preferences, practice records, written assignments and simulation charts. They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
+When upgrading an existing development checkout, back up your data and run `.venv/bin/python manage.py migrate` before launching Django. Migrations 0009–0019 add the catalogue, competency links, profile preferences, practice records, written assignments, simulation charts, and formative OSCE/OSPE practical stations (with monotonic edit-revision conflict protection). They leave the existing KUHS catalogue in place. The MBBS data import awaits academic review, so a fresh database has no imported MBBS competencies.
 
-Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/` and `/dashboard/student/revision/`. Timed sets use a session countdown that survives refreshes and allows late formative feedback. Competency filters need active records, and revision cards appear after missed assessed questions become due. Use the synthetic browser tests below to exercise the flows without real student data.
+Signed-in learners can open `/practice/sets/`, `/dashboard/student/competencies/`, `/dashboard/student/revision/` and `/dashboard/student/stations/`. Timed sets use a session countdown that survives refreshes and allows late formative feedback. Competency filters need active records, and revision cards appear after missed assessed questions become due. Both the student dashboard and the queue show the full access-scoped due count (while the dashboard preview stays bounded). Deferring a revision card ("Leave due for later") hides it in-session without altering its schedule or overall due count, preserves the current page when cards remain (or clamps to the last available page when emptied), and bounds the skip list to 100 IDs. Use the synthetic browser tests below to exercise the flows without real student data.
+
+### Formative practical stations (OSCE/OSPE)
+
+From **Manage questions → Practical stations**, the assigned instructor can author, preview (read-only, no attempts created), publish, and close timed formative OSCE/OSPE stations using fictional tasks and optional authorised course diagrams. Diagrams are copied into immutable version snapshots; missing, corrupt, or unreadable diagrams (including a draft's own stored file on publish, reopen, or save-and-publish) fail safely inside an atomic transaction without leaving orphan rows, altering the live version, bumping edit revision, or leaking storage paths. Instructors can replace the diagram or uncheck *Keep current diagram* to deliberately switch to a text-only station.
+
+Editing a published or attempted station creates a new version (`v2`, `v3`, …) while earlier attempts and in-progress runs stay pinned to their original version, diagram, timer, checklist, and debrief. Every save, publish, and close requires the current edit-state token (`<version_id>:<edit_revision>`) verified under row lock; stale edits from another tab return HTTP `409 Conflict` with preserved input and a comparison banner.
+
+From the **Student dashboard**, enrolled learners see a compact **Practical stations** section (hidden when empty) prioritising active runs (**Resume**, including on closed stations), finished runs awaiting self-assessment (**Complete checklist**), and recent faculty feedback (**View feedback**). The full filterable, paginated list lives at `/dashboard/student/stations/`. From the **Faculty dashboard**, assigned instructors see a pending review count and oldest-first list of submitted runs awaiting formative checklist feedback, with a course-filtered paginated queue at `/dashboard/faculty/stations/reviews/`. Historical attempts remain reviewable if a learner's enrolment later changes; in-progress, already-reviewed, and self-review rows are excluded. Student self-assessment and separate faculty checklist reviews remain distinct and never alter quiz scores, lesson completion, revision scheduling, or certification.
 
 ### Faculty-reviewed written assignments
 
@@ -174,14 +182,37 @@ npm run build
 
 Tests run automatically with an isolated temporary `MEDIA_ROOT` via `config/test_runner.py`, so uploaded test fixtures never touch `media/`. GitHub Actions (`.github/workflows/ci.yml`) runs Django checks, migrations, and tests on both SQLite and PostgreSQL 15 plus the frontend build.
 
-For a standalone [synthetic widget preview](docs/WIDGETS.md) run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. To run browser checks on Linux, use Node 22.12+ and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`. Leave localhost ports 8769 and 8771 available.
+For a standalone [synthetic widget preview](docs/WIDGETS.md) run `python3 tests/preview/widget_preview.py` and open the printed localhost URL. For a standalone multi-organ 3D viewer preview (Uterus v1.1, an original non-anatomical synthetic fixture, rapid-switch cleanup, and fallback states), run `python3 tests/preview/organ_preview.py` and optionally pass `--eval-dir <local-folder>` to inspect permitted local GLBs outside Git and `/static/`. To validate any local GLB against its crosswalk CSV and optional upstream `raw.manifest.csv` offline:
+
+```bash
+.venv/bin/python manage.py validate_organ_asset --organ-slug uterus
+.venv/bin/python manage.py validate_organ_asset --glb /path/to/model.glb --crosswalk /path/to/crosswalk.csv --manifest /path/to/raw.manifest.csv --json
+```
+
+To run browser checks on Linux, use Node 22.12+, Python `.venv`, and Chromium. Set `CHROME_BIN` if Chromium is outside `/usr/bin/chromium`, and set `SHOTS_DIR` to store screenshots outside the repo. Leave localhost ports 8769, 8771, 8773, 8774, 8775, 8776, and 8777 available.
 
 ```bash
 node tests/browser/widgets_browser.test.mjs
 MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/e2e_browser.test.mjs
+MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/session_03_browser.test.mjs
+MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/session_04_browser.test.mjs
+MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/session_05_browser.test.mjs
+MEDVED_PYTHON="$PWD/.venv/bin/python" node tests/browser/organ_viewer_browser.test.mjs
 ```
 
 Edit browser source in `frontend/`. Run `npm ci`, `python3 tools/vendor.py` and `npm run build` to regenerate browser dependencies. Commit the generated entry bundles together with their matching `viewer.shared-<hash>.js` chunks and any licence notices. Remove obsolete shared chunks from the source tree when the hash changes. The hash keeps cached imports tied to the correct build. To rebuild geometry from the pinned revision, run `python3 tools/build_atlas.py` followed by `uv run --no-project --with numpy --with embreex python tools/shade.py`. These build steps are optional for running the existing app.
+
+### Competency search and CSV validation
+
+Competency bookmarks and practice sets support relevance-ranked search across code, wording, subject, and edition. The bookmarks catalogue filter uses edition-qualified subject keys (`<edition>:<code>`) so repeated subject codes across curriculum editions never mix results; bare subject codes remain accepted for backwards compatibility. Searchable themed dropdowns progressively enhance native `<select>` controls and load only on the bookmarks and practice-set pages.
+
+To validate a competency CSV without modifying the database (default behaviour):
+
+```bash
+.venv/bin/python manage.py import_competencies /path/to/competencies.csv
+```
+
+The validator checks UTF-8 encoding, required/duplicate headers, SHA-256 checksum, malformed codes, subject/topic sequence mapping, defect flags, and duplicates with zero writes (including zero `CurriculumImportLog` rows). Real curriculum ingestion (such as `cbme-2018`) remains disabled pending source verification and academic sign-off. Isolated tests may pass `--apply-synthetic --edition synthetic-<name>` to exercise idempotent persistence, strict atomic failure on duplicate/invalid rows (unless `--allow-partial` is passed), and preservation of existing faculty edits (unless `--update-existing` is passed).
 
 ## Sources and limits
 

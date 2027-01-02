@@ -24,7 +24,7 @@ class LearningTests(TestCase):
         cls.answers = {str(q.pk): q.correct for q in cls.lesson.questions.all()}
 
     def test_public_preview_does_not_store_scores(self):
-        self.assertContains(self.client.get("/"), "Anatomical planes")
+        self.assertContains(self.client.get(reverse("library")), "Anatomical planes")
         for user in [None, self.other]:
             if user:
                 self.client.force_login(user)

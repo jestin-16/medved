@@ -1,0 +1,64 @@
+{% extends 'learning/dashboard_base.html' %}
+{% load static %}
+{% block title %}Pending station reviews{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/stations.css' %}">{% endblock %}
+{% block dash_content %}
+<div class="dash-header">
+  <div>
+    <div class="kicker">Faculty workspace · Formative feedback</div>
+    <h1>Pending station reviews ({{ pending_count }})</h1>
+  </div>
+  <a class="button ghost" href="{% url 'faculty_dashboard' %}">← Faculty dashboard</a>
+</div>
+
+<p class="section-note">Shows submitted runs from your assigned courses that do not yet have a separate faculty checklist review (oldest first). In-progress runs, already-reviewed runs, and self-reviews are excluded. Historical attempts remain reviewable if a learner's enrolment later changes.</p>
+
+{% if courses %}
+  <form method="get" class="inline-search" aria-label="Filter pending reviews by course">
+    <label for="id_review_course" class="sr">Filter by course</label>
+    <select id="id_review_course" name="course" class="form-control" style="max-width:340px">
+      <option value="">All assigned courses</option>
+      {% for c in courses %}
+        <option value="{{ c.pk }}" {% if selected_course_id == c.pk %}selected{% endif %}>{{ c.title }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="button secondary">Filter</button>
+    {% if selected_course_id %}
+      <a class="button ghost" href="{% url 'faculty_station_reviews_queue' %}">Clear</a>
+    {% endif %}
+  </form>
+{% endif %}
+
+<section class="dash-card">
+  {% for att in page_obj %}
+    <div class="question-item">
+      <div class="card-kicker">
+        {{ att.station.lesson.course.title }} · {{ att.station.lesson.title }} · v{{ att.version.version_number }} · {{ att.version.get_station_type_display }}
+        <span class="pill {% if att.status == 'self_assessed' %}pill-completed{% else %}pill-pending{% endif %}">
+          {% if att.status == 'self_assessed' %}Self-assessed{% else %}Finished (awaiting self-assessment){% endif %}
+        </span>
+        {% if att.is_late %}<span class="pill pill-revoked">Late practice</span>{% endif %}
+      </div>
+      <h3>{{ att.version.title }}</h3>
+      <p class="muted-text">Learner: <strong>{{ att.student.username }}</strong> · Finished {{ att.finished_at|date:"j M Y, H:i" }}{% if att.elapsed_seconds != None %} · Elapsed {{ att.elapsed_seconds }}s{% endif %}</p>
+      <a class="button secondary" href="{% url 'faculty_station_review' att.station.lesson_id att.station_id att.pk %}">Review checklist →</a>
+    </div>
+  {% empty %}
+    <p class="empty-note">No submitted station attempts are currently awaiting review{% if selected_course_id %} for the selected course{% endif %}.</p>
+  {% endfor %}
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="station-pagination" aria-label="Pending station review pages">
+      <span class="muted-text" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} pending</span>
+      <div class="card-actions">
+        {% if page_obj.has_previous %}
+          <a class="button ghost" href="?{% if selected_course_id %}course={{ selected_course_id }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Previous</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a class="button ghost" href="?{% if selected_course_id %}course={{ selected_course_id }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next →</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

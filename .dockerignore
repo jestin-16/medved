@@ -9,3 +9,5 @@ tmp
 node_modules
 output
 staticfiles
+docs/mbbs-implementation
+docs/ANTIGRAVITY_MBBS_BATCHES.md
