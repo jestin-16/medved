@@ -164,6 +164,136 @@ class PracticeProgressRevisionTests(TestCase):
         self.client.force_login(self.s2)
         self.assertEqual(self.client.get(url).context["missed_count"], 0)
 
+    def test_catalogue_subject_filter_count_and_relevance_ranking(self):
+        p2 = ProfessionalPhase.objects.create(edition=self.ed, slug="p2", name="Phase II", ordinal=2)
+        pa = Subject.objects.create(edition=self.ed, phase=p2, code="PA", name="Pathology", sort_order=3)
+        fm = Subject.objects.create(edition=self.ed, phase=p2, code="FM", name="Forensic Medicine", sort_order=4)
+        t_pa1 = Topic.objects.create(subject=pa, seq=1, title="Introduction")
+        t_pa10 = Topic.objects.create(subject=pa, seq=10, title="Infections")
+        t_fm1 = Topic.objects.create(subject=fm, seq=1, title="General")
+
+        pa11 = Competency.objects.create(
+            edition=self.ed, subject=pa, topic=t_pa1, code="PA1.1",
+            wording="Describe the role of a pathologist", source_wording="Role", core_status="Y",
+        )
+        pa101 = Competency.objects.create(
+            edition=self.ed, subject=pa, topic=t_pa10, code="PA10.1",
+            wording="Describe malaria", source_wording="Malaria", core_status="Y",
+        )
+        fm11 = Competency.objects.create(
+            edition=self.ed, subject=fm, topic=t_fm1, code="FM1.1",
+            wording="Role of pathology and anatomy in patient care", source_wording="FM", core_status="Y",
+        )
+        self.an.name = "Human Anatomy"
+        self.an.save(update_fields=["name"])
+
+        self.client.force_login(self.s1)
+        url = reverse("competency_bookmarks")
+
+        # Subject filter dropdown + exact count (edition-qualified option values)
+        resp = self.client.get(url, {"subject": "PA"})
+        self.assertContains(resp, '<select id="competency-subject" name="subject"', html=False)
+        self.assertContains(resp, f"{self.ed.slug} · PA — Pathology")
+        self.assertContains(resp, "<strong>2</strong> matching competencies", html=False)
+        self.assertEqual([c.code for c in resp.context["available_competencies"]], ["PA1.1", "PA10.1"])
+
+        # Unknown subject filter returns 0 honestly
+        empty_subj = self.client.get(url, {"subject": "ZZZ"})
+        self.assertContains(empty_subj, "<strong>0</strong> matching competencies", html=False)
+        self.assertEqual(len(empty_subj.context["available_competencies"]), 0)
+
+        # Relevance ranking: exact subject name beats wording match
+        path_resp = self.client.get(url, {"q": "Pathology"})
+        self.assertEqual(
+            [c.code for c in path_resp.context["available_competencies"]],
+            [pa11.code, pa101.code, fm11.code],
+        )
+        self.assertContains(path_resp, "<strong>3</strong> matching competencies", html=False)
+
+        # Relevance ranking: exact subject code "PA" beats wording containing "pa" ("patient")
+        pa_code_resp = self.client.get(url, {"q": "PA"})
+        self.assertEqual(
+            [c.code for c in pa_code_resp.context["available_competencies"]],
+            [pa11.code, pa101.code, fm11.code],
+        )
+
+        # Relevance ranking: code dot-prefix "PA1" puts PA1.1 before PA10.1
+        pa1_resp = self.client.get(url, {"q": "PA1"})
+        self.assertEqual(
+            [c.code for c in pa1_resp.context["available_competencies"]],
+            [pa11.code, pa101.code],
+        )
+
+        # Relevance ranking: exact subject name & partial subject name beat wording match
+        ha_resp = self.client.get(url, {"q": "Human Anatomy"})
+        self.assertEqual(
+            [c.code for c in ha_resp.context["available_competencies"]],
+            [self.c1.code, self.c2.code],
+        )
+        anat_resp = self.client.get(url, {"q": "Anatomy"})
+        self.assertEqual(
+            [c.code for c in anat_resp.context["available_competencies"]],
+            [self.c1.code, self.c2.code, fm11.code],
+        )
+
+        # Exact code match ranks first
+        exact_resp = self.client.get(url, {"q": "AN1.1"})
+        self.assertEqual(
+            [c.code for c in exact_resp.context["available_competencies"]],
+            [self.c1.code],
+        )
+        self.assertContains(exact_resp, "<strong>1</strong> matching competency", html=False)
+
+        # Combined subject + query
+        combo_resp = self.client.get(url, {"subject": "PA", "q": "malaria"})
+        self.assertEqual(
+            [c.code for c in combo_resp.context["available_competencies"]],
+            [pa101.code],
+        )
+
+        # Practice sets search does NOT render the duplicate bookmark subject filter dropdown
+        ps_resp = self.client.get(reverse("practice_sets"), {"q": "Pathology"})
+        self.assertNotContains(ps_resp, 'id="competency-subject"')
+        self.assertContains(ps_resp, "<strong>3</strong> matching competencies", html=False)
+
+        # Edition-qualified subject filter isolates repeated subject codes across editions
+        alt_ed = CurriculumEdition.objects.create(
+            programme=self.ed.programme,
+            slug="alt-2025",
+            title="Alternate Synthetic Edition",
+            year=2025,
+            issuing_body="Test Body",
+        )
+        alt_p1 = ProfessionalPhase.objects.create(edition=alt_ed, slug="p1", name="Phase I", ordinal=1)
+        alt_pa = Subject.objects.create(edition=alt_ed, phase=alt_p1, code="PA", name="Pathology (Alt)", sort_order=1)
+        alt_t1 = Topic.objects.create(subject=alt_pa, seq=1, title="Alt Intro")
+        Competency.objects.create(
+            edition=alt_ed, subject=alt_pa, topic=alt_t1, code="PA1.1",
+            wording="Alternate edition pathology objective", source_wording="Alt PA", core_status="Y",
+        )
+
+        # Selecting cbme-test:PA must NOT include alt-2025:PA1.1
+        scoped_resp = self.client.get(url, {"subject": f"{self.ed.slug}:PA"})
+        self.assertContains(scoped_resp, f'value="{self.ed.slug}:PA" selected', html=False)
+        self.assertContains(scoped_resp, f'value="{alt_ed.slug}:PA"', html=False)
+        self.assertEqual(
+            [c.stable_key for c in scoped_resp.context["available_competencies"]],
+            [f"{self.ed.slug}:PA1.1", f"{self.ed.slug}:PA10.1"],
+        )
+        # Selecting alt-2025:PA must return only alt-2025:PA1.1
+        alt_resp = self.client.get(url, {"subject": f"{alt_ed.slug}:PA"})
+        self.assertEqual(
+            [c.stable_key for c in alt_resp.context["available_competencies"]],
+            [f"{alt_ed.slug}:PA1.1"],
+        )
+        # themed_select.js is loaded only on pages with themed selects
+        self.assertContains(scoped_resp, "themed_select.js")
+        self.assertContains(ps_resp, "themed_select.js")
+        home_resp = self.client.get(reverse("home"))
+        self.assertNotContains(home_resp, "themed_select.js")
+        dash_resp = self.client.get(reverse("student_dashboard"))
+        self.assertNotContains(dash_resp, "themed_select.js")
+
     def test_practice_sets_dedup_access_and_no_official_grade_mutation(self):
         self.client.force_login(self.s1)
         # Invalid topic/subject combination rejected

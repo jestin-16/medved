@@ -1,18 +1,35 @@
-<form method="get" class="field-row" role="search">
+<form method="get" class="field-row competency-search-form" role="search">
   {% if filter_missed %}<input type="hidden" name="filter" value="missed">{% endif %}
   <label for="competency-query">Find a competency by code, wording, subject or edition</label>
-  <div class="card-actions">
-    <input id="competency-query" type="search" name="q" maxlength="120" value="{{ query }}">
+  <div class="competency-search-controls">
+    <input id="competency-query" type="search" name="q" maxlength="120" value="{{ query }}" placeholder="e.g. AN1.1, Pathology, planes">
+    {% if show_subject_filter and subjects %}
+      <label class="sr" for="competency-subject">Filter by subject</label>
+      <select id="competency-subject" name="subject" aria-label="Filter by subject" data-themed-select data-searchable data-search-placeholder="Filter subjects…">
+        <option value="">All subjects</option>
+        {% for s in subjects %}
+          <option value="{{ s.filter_key }}"{% if selected_subject_key == s.filter_key|lower %} selected{% endif %}>{{ s.edition.slug }} · {{ s.code }} — {{ s.name }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
     <button class="button secondary" type="submit">Search</button>
-    {% if query %}<a href="{% querystring q=None page=None %}">Clear search</a>{% endif %}
+    {% if query or show_subject_filter and selected_subject %}
+      <a class="button ghost" href="{% if show_subject_filter %}{% querystring q=None subject=None page=None %}{% else %}{% querystring q=None page=None %}{% endif %}">Clear{% if show_subject_filter %} filters{% else %} search{% endif %}</a>
+    {% endif %}
   </div>
 </form>
-{% if page.has_other_pages %}
-  <nav class="card-actions" aria-label="Competency results">
-    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
-    Page {{ page.number }} of {{ page.paginator.num_pages }}
-    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}
-  </nav>
-{% elif not page and query %}
-  <p>No matching competencies.</p>
+<div class="competency-results-bar">
+  <span class="competency-results-count">
+    <strong>{{ page.paginator.count }}</strong> matching competenc{{ page.paginator.count|pluralize:"y,ies" }}{% if page.paginator.count and page.has_other_pages %} · Showing {{ page.start_index }}–{{ page.end_index }}{% endif %}
+  </span>
+  {% if page.has_other_pages %}
+    <nav class="pager-nav" aria-label="Competency results">
+      {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}
+    </nav>
+  {% endif %}
+</div>
+{% if not page and query %}
+  <p class="empty-note">No matching competencies.</p>
 {% endif %}
