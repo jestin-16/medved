@@ -101,14 +101,17 @@ export class Viewer {
     this.span = 2;
     this.direction = "Anterior";
     this.version = 0;
-    new ResizeObserver(() => this.resize()).observe(canvas);
+    this.disposed = false;
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(canvas);
     this.resize();
     let start;
-    canvas.addEventListener("pointerdown", (e) => {
+    this._onPointerDown = (e) => {
       start = [e.clientX, e.clientY];
-    });
-    canvas.addEventListener("pointerup", (e) => {
+    };
+    this._onPointerUp = (e) => {
       if (
+        this.disposed ||
         !start ||
         !picked ||
         e.button ||
@@ -128,7 +131,29 @@ export class Viewer {
         .intersectObjects(this.model.children)
         .find((h) => h.object.visible);
       picked(hit?.object.name);
-    });
+    };
+    canvas.addEventListener("pointerdown", this._onPointerDown);
+    canvas.addEventListener("pointerup", this._onPointerUp);
+  }
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.version++;
+    if (this.frame) {
+      cancelAnimationFrame(this.frame);
+      this.frame = null;
+    }
+    this.resizeObserver?.disconnect();
+    this.canvas.removeEventListener("pointerdown", this._onPointerDown);
+    this.canvas.removeEventListener("pointerup", this._onPointerUp);
+    this.renderer.setAnimationLoop(null);
+    this.controls.dispose();
+    for (const mesh of this.model.children) {
+      mesh.geometry?.dispose();
+      mesh.material?.dispose();
+    }
+    this.model.clear();
+    this.renderer.dispose();
   }
   draw() {
     if (this.frame) return;

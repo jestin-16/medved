@@ -17,6 +17,7 @@ urlpatterns = [
     path("library/", study.library, name="library"),
     path("dashboard/faculty/curriculum/", coverage, name="curriculum_coverage"),
     path("library/kerala/anatomy/uterus/", organ_study, name="organ_study"),
+    path("library/kerala/anatomy/<slug:slug>/", organ_study, name="organ_study_detail"),
     path("library/kerala/", kerala_map, name="kerala_map"),
     path(
         "library/kerala/<slug:programme>/<int:period>/",

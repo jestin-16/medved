@@ -1,54 +1,66 @@
 {% extends 'learning/base.html' %}
 {% load static %}
-{% block title %}Uterus · Applied Anatomy{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/organ.css' %}">{% endblock %}
+{% block title %}{{ study.page_title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'learning/organ.css' %}?v=3">{% endblock %}
 {% block content %}
-<a class="organ-back" href="{% url 'kerala_map' %}#unit-9">← Applied Anatomy · Unit IX</a>
-<h1>Uterus</h1>
-<p class="organ-lead">Explore three regions of an isolated reference organ. The surrounding pelvis and pregnancy are outside the scope of this model.</p>
-<div class="organ-study" id="organ-study" data-url="{% static 'learning/models/hra/VH_F_Uterus.glb' %}">
+<a class="organ-back" href="{% url study.back_url_name %}{{ study.back_anchor }}">{{ study.back_label }}</a>
+{% if eligible_studies %}
+<nav class="organ-switcher" aria-label="Available organ studies">
+  {% for option in eligible_studies %}
+    <a href="{% if option.slug == 'uterus' %}{% url 'organ_study' %}{% else %}{% url 'organ_study_detail' option.slug %}{% endif %}" {% if option.slug == study.slug %}aria-current="page"{% endif %}>{{ option.title }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+<h1>{{ study.title }}</h1>
+<p class="organ-lead">{{ study.lead }}</p>
+<div class="organ-study" id="organ-study" data-url="{% static study.model_static_path %}">
   <section class="organ-view" aria-label="Interactive organ">
-    <canvas id="organ-canvas" tabindex="0" aria-label="Uterus. Use arrow keys to rotate and plus or minus to zoom." aria-describedby="controls-hint"></canvas>
-    <div class="organ-badge"><span></span><b id="current-name" aria-live="polite">Body</b></div>
-    <div id="organ-message" role="status">Loading 3D model…</div>
-    <div class="organ-controls">
-      <button id="smaller" disabled aria-label="Zoom out">−</button>
-      <button id="larger" disabled aria-label="Zoom in">+</button>
-      <button id="isolate" disabled aria-pressed="false">Isolate</button>
-      <button id="restore" disabled>Reset view</button>
+    <canvas id="organ-canvas" tabindex="0" aria-label="{{ study.canvas_aria_label }}" aria-describedby="controls-hint"></canvas>
+    <div class="organ-badge"><span></span><b id="current-name" aria-live="polite">{{ structures.0.0 }}</b></div>
+    <div id="organ-message" role="status" aria-live="polite">Loading 3D model…</div>
+    <div class="organ-controls" role="group" aria-label="3D viewer controls">
+      <button type="button" id="smaller" disabled aria-label="Zoom out">−</button>
+      <button type="button" id="larger" disabled aria-label="Zoom in">+</button>
+      <button type="button" id="isolate" disabled aria-pressed="false">Isolate</button>
+      <button type="button" id="restore" disabled>Reset view</button>
     </div>
   </section>
   <section class="organ-side">
-    <div class="kicker">ANAT 105 · Structure guide</div>
-    <h2>Choose a region</h2>
+    <div class="kicker">{{ study.kicker }}</div>
+    <h2>{{ study.guide_heading }}</h2>
     <div class="organ-parts" role="group" aria-label="Regions">
     {% for name, node, identifier in structures %}
-      <button data-node="{{ node }}" data-id="{{ identifier }}" data-title="{{ name }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-        <span>0{{ forloop.counter }}</span><span>{{ name }}<small>{{ identifier }}</small></span>
+      <button type="button" data-node="{{ node }}" data-id="{{ identifier }}" data-title="{{ name }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <span>{{ forloop.counter|stringformat:"02d" }}</span><span>{{ name }}<small>{{ identifier }}</small></span>
       </button>
     {% endfor %}
     </div>
     {% if notes %}
       <div class="draft-mark">Faculty preview · Draft notes</div>
       {% for name, note in notes.items %}
-        <div data-note="{{ name }}" class="organ-note">
+        <div data-note="{{ name }}" class="organ-note"{% if not forloop.first %} hidden{% endif %}>
           <h3>{{ name }}</h3><p>{{ note.0 }}</p><p><strong>Try it</strong> · {{ note.1 }}</p>
           <details><summary>{{ note.2 }}</summary><p>{{ note.3 }}</p></details>
         </div>
       {% endfor %}
     {% else %}
-      <p>Compare the fundus, body and cervix. Isolate a region to see its shape, then restore the full view to see how it fits.</p>
+      <p>{{ study.guide_prompt }}</p>
     {% endif %}
-    <a href="https://www.ncbi.nlm.nih.gov/books/NBK470297/" rel="noopener" target="_blank">Read about uterine anatomy ↗</a>
+    {% if study.reading_url %}
+      <a href="{{ study.reading_url }}" rel="noopener" target="_blank">{{ study.reading_label }}</a>
+    {% endif %}
   </section>
 </div>
-<p id="controls-hint">Drag or use the arrow keys to rotate. Scroll, pinch or use + and − to zoom. The colours highlight study regions.</p>
+<p id="controls-hint">{{ study.controls_hint }}</p>
 <details class="organ-credit">
   <summary>Model sources and limitations</summary>
-  <p>Kristen Browne and Heidi Schlehlein (2022), <a href="https://doi.org/10.48539/HBM228.JBNJ.299">3D Reference Organ for Uterus v1.1</a>, HuBMAP Human Reference Atlas. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-  <p><a href="https://github.com/hubmapconsortium/hra-kg/tree/7950003fff8a837f252551eb777055cfd8186e6d/digital-objects/ref-organ/uterus-female/v1.1/raw">Source files at revision 7950003</a>. MEDVED rotates, colours and filters the original geometry for study. Overlapping wall surfaces are hidden. One node lacks an ontology match and is excluded from selection.</p>
-  <p>Further reading · <a href="https://www.ncbi.nlm.nih.gov/books/NBK557575/">Physiology of the uterus</a></p>
+  <p>{{ study.credit_citation_authors }}, <a href="{{ study.credit_doi_url }}">{{ study.credit_title }}</a>, {{ study.credit_publisher }}. <a href="{{ study.credit_licence_url }}">{{ study.credit_licence_name }}</a>.</p>
+  <p><a href="{{ study.credit_source_url }}">{{ study.credit_source_label }}</a>. {{ study.credit_notes }}</p>
+  {% if study.further_reading_url %}
+    <p>Further reading · <a href="{{ study.further_reading_url }}">{{ study.further_reading_label }}</a></p>
+  {% endif %}
 </details>
 <noscript>Enable JavaScript for rotation and selection. The structure list and reading links remain available.</noscript>
-<script type="module" src="{% static 'learning/organ.bundle.js' %}?v=2"></script>
+{{ viewer_config|json_script:"organ-config" }}
+<script type="module" src="{% static 'learning/organ.bundle.js' %}?v=3"></script>
 {% endblock %}

@@ -1,8 +1,10 @@
-.page-organ_study main {
+.page-organ_study main,
+.page-organ_study_detail main {
   max-width: 1120px;
   padding: 34px 0 54px;
 }
-.page-organ_study h1 {
+.page-organ_study h1,
+.page-organ_study_detail h1 {
   margin: 12px 0 6px;
   font-size: 42px;
 }
@@ -14,6 +16,30 @@
 .organ-side a {
   font-size: 14px;
   text-underline-offset: 4px;
+}
+.organ-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.organ-switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.organ-switcher a[aria-current="page"] {
+  background: var(--accent-selected);
+  border-color: var(--accent-strong);
+  color: var(--accent-ink);
 }
 .organ-study {
   display: grid;
@@ -44,13 +70,20 @@
 .organ-view canvas:active {
   cursor: grabbing;
 }
-.organ-view canvas:focus-visible {
+.organ-view canvas:focus-visible,
+.organ-controls button:focus-visible,
+.organ-parts button:focus-visible,
+.organ-retry:focus-visible,
+.organ-switcher a:focus-visible {
   outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+.organ-view canvas:focus-visible {
   outline-offset: -4px;
 }
 .organ-badge {
   position: absolute;
-  inset: 18px auto auto 18px;
+  inset: 16px auto auto 16px;
   background: #ffffffec;
   display: flex;
   gap: 8px;
@@ -59,8 +92,15 @@
   font-size: 14px;
   border-radius: 20px;
   pointer-events: none;
+  max-width: calc(100% - 32px);
+}
+.organ-badge b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .organ-badge span {
+  flex: 0 0 auto;
   width: 11px;
   height: 11px;
   background: #16a79e;
@@ -68,27 +108,56 @@
 }
 #organ-message {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 45%;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
   text-align: center;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fffffff2;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.organ-fallback-text {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--body);
+}
+.organ-retry {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-strong);
+  background: var(--accent-selected);
+  color: var(--accent-ink);
+  font-weight: 600;
+  cursor: pointer;
 }
 .organ-controls {
   position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
+  bottom: 14px;
+  left: 10px;
+  right: 10px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
 }
 .organ-controls button {
   padding: 10px 14px;
   min-width: 44px;
+  min-height: 44px;
   background: white;
   color: var(--ink);
   border: 1px solid var(--line-strong);
+  border-radius: 10px;
   box-shadow: 0 3px 10px #42280f0c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 .organ-controls button:hover,
 .organ-controls [aria-pressed="true"] {
@@ -97,9 +166,12 @@
 }
 .organ-controls button:disabled {
   opacity: 0.55;
+  cursor: not-allowed;
 }
 .organ-side {
   padding: 8px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .organ-side h2 {
   font-size: 24px;
@@ -114,18 +186,22 @@
 .organ-parts button {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   color: var(--ink);
   background: white;
   border: 1px solid var(--line);
+  border-radius: 12px;
   width: 100%;
+  min-height: 44px;
   text-align: left;
   padding: 12px 16px;
   font-size: 16px;
+  cursor: pointer;
 }
 .organ-parts button span:first-child {
   font-size: 13px;
   color: var(--accent-ink);
+  flex: 0 0 auto;
 }
 .organ-parts button:hover {
   border-color: var(--accent-strong);
@@ -146,6 +222,7 @@
 #controls-hint {
   font-size: 14px;
   color: var(--body);
+  overflow-wrap: anywhere;
 }
 .organ-side h3 {
   margin: 10px 0 0;
@@ -170,27 +247,36 @@
   cursor: pointer;
   font-weight: 600;
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .organ-study {
     grid-template-columns: 1fr;
     gap: 16px;
   }
   .organ-view {
-    height: 380px;
+    height: clamp(360px, 52vw, 440px);
+  }
+  .organ-controls {
+    bottom: 10px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
   }
   .organ-controls button {
-    padding: 9px 10px;
+    padding: 8px 12px;
     font-size: 13px;
-    min-width: 38px;
+    min-width: 44px;
+    min-height: 44px;
   }
-  .page-organ_study main {
+  .page-organ_study main,
+  .page-organ_study_detail main {
     padding-top: 18px;
   }
   .organ-lead {
     font-size: 14px;
     margin-bottom: 12px;
   }
-  .page-organ_study h1 {
+  .page-organ_study h1,
+  .page-organ_study_detail h1 {
     font-size: 33px;
   }
   .organ-side {
@@ -200,6 +286,25 @@
     font-size: 20px;
   }
   .organ-parts button {
-    padding: 9px 12px;
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 360px) {
+  .organ-view {
+    height: 340px;
+  }
+  .organ-badge {
+    inset: 12px auto auto 12px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  #organ-message {
+    left: 12px;
+    right: 12px;
+    padding: 12px;
+  }
+  .organ-controls button {
+    padding: 8px 10px;
+    font-size: 13px;
   }
 }
