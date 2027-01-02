@@ -41,7 +41,7 @@ const SHELL_ASSETS = [
   '/static/learning/offline.js',
   '/offline/'
 ];
-const PRIVATE_PREFIXES = ['/dashboard/', '/results/', '/reports/', '/account/', '/admin/', '/assistant/', '/api/', '/login/', '/signup/', '/password-reset/', '/reset/'];
+const PRIVATE_PREFIXES = ['/dashboard/', '/results/', '/reports/', '/account/', '/admin/', '/assistant/', '/api/', '/login/', '/signup/', '/password-reset/', '/reset/', '/questions/', '/practice/sets/', '/stations/'];
 
 let activeScope = 'guest';
 

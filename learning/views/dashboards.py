@@ -35,8 +35,9 @@ from ..roles import (
 )
 from ..curriculum import PERIODS
 from ..services.analytics import compute_faculty_analytics
-from ..services.revision import due_revision_cards
+from ..services.revision import due_revision_cards_qs
 from ..services.scoring import validate_and_score_simulation
+from django.utils import timezone
 
 User = get_user_model()
 
@@ -170,7 +171,10 @@ def student_dashboard(request):
         )[:10]
     )
 
-    due_cards = due_revision_cards(request.user, limit=5)
+    now = timezone.now()
+    due_qs = due_revision_cards_qs(request.user, now=now)
+    due_revision_count = due_qs.count()
+    due_cards = list(due_qs[:5]) if due_revision_count else []
 
     return render(
         request,
@@ -187,6 +191,7 @@ def student_dashboard(request):
             "recommendations": student_recommendations(request.user),
             "saved_models": saved_models,
             "due_revision_cards": due_cards,
+            "due_revision_count": due_revision_count,
             "competency_bookmark_count": request.user.competency_bookmarks.count(),
             "latest_application": request.user.faculty_applications.first(),
         },

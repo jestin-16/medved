@@ -1,47 +1,135 @@
 {% extends 'learning/dashboard_base.html' %}
+{% load static %}
 {% block title %}Revision queue{% endblock %}
+{% block extra_head %}
+{% if has_hotspot %}<link rel="stylesheet" href="{% static 'learning/widgets.css' %}">{% endif %}
+<style>
+.rev-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 12px}
+.rev-header h1{margin:2px 0 0}
+.rev-header-actions{display:flex;flex-wrap:wrap;gap:6px}
+.rev-header-actions .button{min-height:38px;padding:6px 11px;font-size:.88rem}
+.rev-defer-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--subtle);font-size:.9rem}
+.rev-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 0 4px}
+@media(max-width:600px){.rev-header h1{font-size:1.35rem;line-height:1.25}.rev-note{font-size:.85rem;margin:0}}
+</style>
+{% endblock %}
 {% block dash_content %}
-<div class="dash-header">
+<div class="rev-header">
   <div>
-    <div class="kicker">Spaced repetition (Leitner 5-box)</div>
-    <h1>Revision queue</h1>
+    <div class="kicker">Spaced repetition · Leitner 5-box</div>
+    <h1>Revision queue{% if total_due %} ({{ total_due }} due){% endif %}</h1>
   </div>
-  <div class="card-actions">
-    <a class="button secondary" href="{% url 'competency_bookmarks' %}">Competency bookmarks</a>
-    <a class="button ghost" href="{% url 'student_dashboard' %}">← Student dashboard</a>
+  <div class="rev-header-actions">
+    <a class="button secondary" href="{% url 'competency_bookmarks' %}">Bookmarks</a>
+    <a class="button ghost" href="{% url 'student_dashboard' %}">← Dashboard</a>
   </div>
 </div>
 
-<p class="section-note">Only real missed objectives from assessed quiz attempts appear here. Intervals: Box 1 (1d) → Box 2 (3d) → Box 3 (7d) → Box 4 (14d) → Box 5 (30d). Duplicate submissions do not advance cards twice.</p>
+<p class="section-note rev-note">Missed quiz objectives return at 1d, 3d, 7d, 14d, and 30d intervals. Deferring a card keeps its schedule unchanged.</p>
+
+{% if deferred_count %}
+  <div class="rev-defer-banner" role="status">
+    <span><strong>{{ deferred_count }}</strong> due card{{ deferred_count|pluralize }} deferred for later (schedule and {{ total_due }} due total unchanged) · {{ page_obj.paginator.count }} shown.</span>
+    <a class="button secondary btn-sm" href="{% url 'revision_queue' %}">Show deferred cards</a>
+  </div>
+{% endif %}
+{% if skip_limit_reached %}
+  <p class="section-note" role="status">You can defer up to 100 cards at a time in this view. Review or show deferred cards to continue through the rest.</p>
+{% endif %}
 
 {% for item in cards %}
-  <article class="dash-card" style="margin-bottom:14px">
+  <article class="dash-card revision-card" data-card-id="{{ item.card.pk }}" style="margin-bottom:14px">
     <div class="card-kicker">
       Box {{ item.card.box }} · Due {{ item.card.next_due_at|date:"j M Y, H:i" }} · {{ item.question.lesson.title }}
       {% for c in item.competencies %}<span class="pill">{{ c.edition.slug }}:{{ c.code }}</span>{% endfor %}
     </div>
     <h3>{{ item.question.prompt }}</h3>
-    <form method="post">
+    <form method="post" action="{% url 'revision_queue' %}">
       {% csrf_token %}
+      <input type="hidden" name="card_id" value="{{ item.card.pk }}">
       <input type="hidden" name="question_id" value="{{ item.question.pk }}">
+      <input type="hidden" name="question_version" value="{{ item.question.version }}">
       <input type="hidden" name="review_token" value="{{ item.review_token }}">
-      {% if item.question.question_type == 'structured' %}
-        <textarea name="answer" rows="3" required placeholder="Write your answer…"></textarea>
-      {% elif item.question.question_type == 'hotspot' %}
-        {% for s in item.question.hotspot_json.spots %}
-          <label style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="radio" name="answer" value="{{ s.id }}" required> Marker {{ forloop.counter }}{% if s.clue %} — {{ s.clue }}{% endif %}</label>
-        {% endfor %}
+      <input type="hidden" name="page" value="{{ page_obj.number }}">
+      {% if skip_param %}<input type="hidden" name="skip" value="{{ skip_param }}">{% endif %}
+      {% if item.is_hotspot %}
+        <fieldset class="revision-hotspot-fieldset" style="border:0;padding:0;margin:0">
+          <legend class="sr">{{ item.question.prompt }}</legend>
+          {% if item.question.image %}
+            <div class="quiz-hotspot-widget"
+                 data-image-url="{% url 'question_image' item.question.pk %}"
+                 data-alt="{{ item.question.image_alt }}"
+                 data-spots="{{ item.hotspot_json }}"
+                 data-field-name="answer"
+                 data-missing-message="Diagram image could not be loaded. Use 'Leave due for later' to keep this card due and move to the next card."></div>
+            <noscript>
+              <p><img src="{% url 'question_image' item.question.pk %}" alt="{{ item.question.image_alt }}" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #d4e2e2;"></p>
+            </noscript>
+          {% else %}
+            <div class="status-banner status-pending" role="alert">
+              Diagram image is currently unavailable. You can leave this card due without penalty and move to the next card.
+            </div>
+          {% endif %}
+          <div class="revision-radio-list" style="margin-top:10px">
+            {% for s in item.spots %}
+              <label for="rev-{{ item.card.pk }}-spot-{{ forloop.counter }}" style="display:flex;gap:8px;align-items:center;padding:6px 0;min-height:44px">
+                <input id="rev-{{ item.card.pk }}-spot-{{ forloop.counter }}" type="radio" name="answer" value="{{ s.id }}" required>
+                Marker {{ forloop.counter }}{% if s.clue %} — {{ s.clue }}{% endif %}
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
       {% else %}
-        {% for letter, text in item.question.options.items %}
-          <label style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="radio" name="answer" value="{{ letter }}" required> <strong>{{ letter }}:</strong> {{ text }}</label>
-        {% endfor %}
+        {% if item.question.image %}
+          <p><img src="{% url 'question_image' item.question.pk %}" alt="{{ item.question.image_alt }}" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #d4e2e2;"></p>
+        {% endif %}
+        {% if item.question.question_type == 'structured' %}
+          <label for="rev-{{ item.card.pk }}-answer" class="sr">Your answer for {{ item.question.prompt }}</label>
+          <textarea id="rev-{{ item.card.pk }}-answer" name="answer" rows="3" required placeholder="Write your answer…"></textarea>
+        {% else %}
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend class="sr">Choose an option for {{ item.question.prompt }}</legend>
+            {% for letter, text in item.question.options.items %}
+              <label for="rev-{{ item.card.pk }}-opt-{{ letter }}" style="display:flex;gap:8px;align-items:center;padding:6px 0;min-height:44px">
+                <input id="rev-{{ item.card.pk }}-opt-{{ letter }}" type="radio" name="answer" value="{{ letter }}" required>
+                <span><strong>{{ letter }}:</strong> {{ text }}</span>
+              </label>
+            {% endfor %}
+          </fieldset>
+        {% endif %}
       {% endif %}
-      <button type="submit" style="margin-top:10px">Submit review</button>
+      <div class="card-actions" style="margin-top:10px">
+        <button type="submit">Submit review</button>
+        <a class="button ghost" href="{{ item.defer_url }}">Leave due for later</a>
+      </div>
     </form>
   </article>
 {% empty %}
   <section class="dash-card">
-    <p class="empty-note">Nothing due for revision right now. Missed objectives from graded quizzes will appear here automatically.</p>
+    {% if deferred_count %}
+      <p class="empty-note">All {{ deferred_count }} due card{{ deferred_count|pluralize }} are currently deferred for later with their schedule unchanged.</p>
+      <a class="button secondary" href="{% url 'revision_queue' %}">Show deferred cards again</a>
+    {% else %}
+      <p class="empty-note">Nothing due for revision right now. Missed objectives from graded quizzes will appear here automatically.</p>
+    {% endif %}
   </section>
 {% endfor %}
+
+{% if page_obj.paginator.num_pages > 1 %}
+  <nav class="rev-pagination" aria-label="Due revision card pages">
+    <span class="muted-text" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} shown{% if deferred_count %} ({{ total_due }} due total){% endif %}</span>
+    <div class="card-actions">
+      {% if page_obj.has_previous %}
+        <a class="button ghost" href="?page={{ page_obj.previous_page_number }}{% if skip_param %}&amp;skip={{ skip_param }}{% endif %}">← Previous</a>
+      {% endif %}
+      {% if page_obj.has_next %}
+        <a class="button ghost" href="?page={{ page_obj.next_page_number }}{% if skip_param %}&amp;skip={{ skip_param }}{% endif %}">Next →</a>
+      {% endif %}
+    </div>
+  </nav>
+{% endif %}
+
+{% if has_hotspot %}
+  {% include 'learning/includes/spotter_init.html' %}
+{% endif %}
 {% endblock %}

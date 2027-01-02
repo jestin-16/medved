@@ -204,6 +204,7 @@ export function mountSpotter(container, config = {}) {
   missingNotice.setAttribute("role", "alert");
   missingNotice.hidden = true;
   missingNotice.textContent =
+    config.missingMessage ||
     "Diagram image could not be loaded. Use the accessible marker list below to continue this activity.";
 
   const feedback = document.createElement("div");
@@ -224,9 +225,12 @@ export function mountSpotter(container, config = {}) {
   altList.className = "spotter-alt-buttons";
   altListWrap.appendChild(altList);
 
-  const handleSelect = (idx, spot) => {
+  const selectSpot = (spotId, { notify = true } = {}) => {
+    const idx = state.hotspots.findIndex((s) => s.id === String(spotId));
+    if (idx === -1) return false;
+    const spot = state.hotspots[idx];
     state.activeIndex = idx;
-    if (onSelect) onSelect(spot.id, spot);
+    if (notify && onSelect) onSelect(spot.id, spot);
     if (state.mode === "quiz") {
       const res = checkSpotterAnswer(state, spot.id);
       feedback.textContent = res.message;
@@ -237,6 +241,11 @@ export function mountSpotter(container, config = {}) {
       feedback.dataset.state = "info";
     }
     render();
+    return true;
+  };
+
+  const handleSelect = (idx, spot) => {
+    selectSpot(spot.id, { notify: true });
   };
 
   const pinButtons = [];
@@ -431,9 +440,58 @@ export function mountSpotter(container, config = {}) {
   return {
     state,
     render,
+    select: selectSpot,
     destroy() {
       abort.abort();
       container.replaceChildren();
     },
   };
+}
+
+export function mountSpotterFields(root = document) {
+  if (!root || typeof document === "undefined") return [];
+  const controllers = [];
+  root.querySelectorAll(".quiz-hotspot-widget").forEach((el) => {
+    if (el.dataset.spotterMounted === "1") return;
+    el.dataset.spotterMounted = "1";
+    let parsed = { spots: [] };
+    try {
+      parsed = JSON.parse(el.dataset.spots || "{}");
+    } catch {}
+    const fieldName = el.dataset.fieldName || "";
+    const scope = el.closest("fieldset, form") || document;
+    const escapedField =
+      typeof CSS !== "undefined" && typeof CSS.escape === "function"
+        ? CSS.escape(fieldName)
+        : fieldName.replace(/"/g, '\\"');
+    const getRadios = () =>
+      Array.from(scope.querySelectorAll(`input[type="radio"][name="${escapedField}"]`));
+    const ctrl = mountSpotter(el, {
+      imageUrl: el.dataset.imageUrl,
+      alt: el.dataset.alt,
+      mode: "quiz",
+      serverGraded: true,
+      hotspots: parsed.spots || [],
+      missingMessage: el.dataset.missingMessage || undefined,
+      onSelect(spotId) {
+        const match = getRadios().find((r) => r.value === String(spotId));
+        if (match) match.checked = true;
+      },
+    });
+    if (!ctrl) return;
+    const checked = getRadios().find((r) => r.checked);
+    if (checked) ctrl.select(checked.value, { notify: false });
+    scope.addEventListener("change", (event) => {
+      const target = event.target;
+      if (
+        target &&
+        target.matches?.(`input[type="radio"][name="${escapedField}"]`) &&
+        target.checked
+      ) {
+        ctrl.select(target.value, { notify: false });
+      }
+    });
+    controllers.push(ctrl);
+  });
+  return controllers;
 }

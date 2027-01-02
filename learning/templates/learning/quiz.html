@@ -40,25 +40,7 @@
 <button type="submit">Check answers</button>
 </form>
 {% if has_hotspot %}
-<script type="module">
-  import { mountSpotter } from '{% static "learning/spotter.bundle.js" %}';
-  document.querySelectorAll('.quiz-hotspot-widget').forEach((el) => {
-    let parsed = { spots: [] };
-    try { parsed = JSON.parse(el.dataset.spots || '{}'); } catch {}
-    const fieldName = el.dataset.fieldName;
-    mountSpotter(el, {
-      imageUrl: el.dataset.imageUrl,
-      alt: el.dataset.alt,
-      mode: 'quiz',
-      serverGraded: true,
-      hotspots: parsed.spots || [],
-      onSelect(spotId) {
-        const radio = document.querySelector(`input[name="${CSS.escape(fieldName)}"][value="${CSS.escape(spotId)}"]`);
-        if (radio) radio.checked = true;
-      },
-    });
-  });
-</script>
+  {% include 'learning/includes/spotter_init.html' %}
 {% endif %}
 {% else %}<p>This lesson has no questions yet.</p>{% endif %}
 </section>
