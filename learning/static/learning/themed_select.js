@@ -416,6 +416,10 @@
 
     var instance = { wrapper: wrapper, close: close };
     buildOptions();
+
+    if (nativeSelect.id && window.location.hash === "#" + nativeSelect.id && !trigger.disabled) {
+      trigger.focus({ preventScroll: false });
+    }
   }
 
   function init() {

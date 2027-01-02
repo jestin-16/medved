@@ -32,6 +32,15 @@
       <a href="{% url 'student_dashboard' %}" class="{% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}">
         <i style="--i:url(/static/learning/icons/graduation-cap.svg)"></i>Student learning
       </a>
+      <a href="{% url 'competency_bookmarks' %}" class="{% if request.resolver_match.url_name == 'competency_bookmarks' %}active{% endif %}">
+        <i style="--i:url(/static/learning/icons/bookmark.svg)"></i>Competency bookmarks
+      </a>
+      <a href="{% url 'practice_sets' %}" class="{% if request.resolver_match.url_name == 'practice_sets' or request.resolver_match.url_name == 'practice_set_take' %}active{% endif %}">
+        <i style="--i:url(/static/learning/icons/list.svg)"></i>Practice sets
+      </a>
+      <a href="{% url 'revision_queue' %}" class="{% if request.resolver_match.url_name == 'revision_queue' %}active{% endif %}">
+        <i style="--i:url(/static/learning/icons/rotate-ccw.svg)"></i>Revision queue
+      </a>
       {% if not is_faculty %}
         <a href="{% url 'faculty_apply' %}" class="{% if request.resolver_match.url_name == 'faculty_apply' %}active{% endif %}">
           <i style="--i:url(/static/learning/icons/info.svg)"></i>Faculty application
